@@ -13,6 +13,7 @@ import Hexagons from './home/Hexagons';
 import MorphTitle from './home/MorphTitle';
 import Marquee from './home/Marquee';
 import Orbit from './home/Orbit';
+import { DiscordScene, HostingScene } from './home/Scenes';
 
 // Robtic's home: about Robtic, then its two services, each in a world of its own, told in what you can do with them.
 //   hero      a honeycomb background and a title that morphs "Your Life" ⇄ "Your Community";
@@ -23,7 +24,6 @@ import Orbit from './home/Orbit';
 // Everything shows without JavaScript; reduced motion stops the morph, the rows and the orbit.
 
 const MORPHS = ['Your Life', 'Your Community'];
-const D = '/rl/robtic/site/discord';
 
 type Item = readonly [LucideIcon, string];
 
@@ -77,50 +77,6 @@ function Pill({ item: [Icon, text] }: { item: Item }) {
     return <span className="hm-pill"><Icon size={16} aria-hidden="true" />{text}</span>;
 }
 
-/** Hosting's scene: an app with its database and cache joined to it, alive. */
-function HostingScene() {
-    return (
-        <div className="hm-scene hm-scene-h" aria-hidden="true">
-            <div className="hm-node hm-node-app">
-                <span className="hm-node-ic"><Boxes size={18} /></span>
-                <b>my-bot</b>
-                <span className="hm-live"><i />Online</span>
-                <small>Node.js · deployed from GitHub</small>
-            </div>
-            <svg className="hm-links" viewBox="0 0 400 120" preserveAspectRatio="none">
-                <path d="M200 0 C200 60 90 50 90 120" />
-                <path d="M200 0 C200 60 310 50 310 120" />
-            </svg>
-            <div className="hm-node-row">
-                <div className="hm-node"><span className="hm-node-ic"><Database size={16} /></span><b>Database</b><small>joined to my-bot</small></div>
-                <div className="hm-node"><span className="hm-node-ic"><Cpu size={16} /></span><b>Cache</b><small>joined to my-bot</small></div>
-            </div>
-            <div className="hm-log"><span>12:04</span> Ready · connected to the database</div>
-        </div>
-    );
-}
-
-/** Discord's scene: a channel where the bots are already at work. */
-function DiscordScene() {
-    return (
-        <div className="hm-scene hm-scene-d" aria-hidden="true">
-            <div className="hm-chan"># general</div>
-            <div className="hm-msg">
-                <img src={`${D}/bot-guard.webp`} alt="" width={36} height={36} loading="lazy" />
-                <div><b>Robtic Guard <em>APP</em></b><div className="hm-emb warn"><span>Raid stopped</span><p>6 scam messages removed · 1 member timed out</p></div></div>
-            </div>
-            <div className="hm-msg">
-                <img src={`${D}/bot-system.webp`} alt="" width={36} height={36} loading="lazy" />
-                <div><b>Robtic System <em>APP</em></b><div className="hm-emb"><span>Level up! 🎉</span><p>robo reached <strong>level 12</strong></p></div></div>
-            </div>
-            <div className="hm-msg">
-                <img src={`${D}/bot-ticket.webp`} alt="" width={36} height={36} loading="lazy" />
-                <div><b>Robtic Ticket <em>APP</em></b><p className="hm-btns"><i>🎫 Support</i><i>🚨 Report</i></p></div>
-            </div>
-        </div>
-    );
-}
-
 export default function HomeLanding() {
     const root = useRef<HTMLDivElement>(null);
 
@@ -158,7 +114,6 @@ export default function HomeLanding() {
                 <Hexagons className="hm-hex-spot" />
                 <div className="hm-hero-glow" aria-hidden="true" />
                 <div className="hm-hero-txt">
-                    <span className="hm-eyebrow"><i aria-hidden="true" />Hosting · Discord bots · One account</span>
                     <MorphTitle id="hm-title" lead="RobTic" texts={MORPHS} />
                     <p>Hosting for your apps and bots for your server. One account for both.</p>
                     <div className="hm-ctas">
@@ -188,7 +143,7 @@ export default function HomeLanding() {
                             <span className="hm-tag">Robtic Hosting</span>
                             <h2 id="hm-hosting">Run your bots, sites and APIs. Always on.</h2>
                             <ul className="hm-does">
-                                {HOSTING_DOES.map(([Icon, t]) => <li key={t}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
+                                {HOSTING_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
                             </ul>
                             <div className="hm-links-row">
                                 <a className="hm-solid" href="/hosting">Explore Hosting <ArrowRight size={16} aria-hidden="true" /></a>
@@ -205,7 +160,7 @@ export default function HomeLanding() {
                             <span className="hm-tag">Robtic Discord</span>
                             <h2 id="hm-discord">Everything your server needs, ready in minutes.</h2>
                             <ul className="hm-does">
-                                {DISCORD_DOES.map(([Icon, t]) => <li key={t}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
+                                {DISCORD_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
                             </ul>
                             <div className="hm-links-row">
                                 <a className="hm-solid" href="/discord">Explore Discord <ArrowRight size={16} aria-hidden="true" /></a>

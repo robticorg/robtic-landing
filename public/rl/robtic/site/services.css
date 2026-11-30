@@ -545,8 +545,6 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .hm-title { display: grid; justify-items: center; margin: 0; font-size: clamp(40px, 8.4vw, 116px); line-height: 1; font-weight: 800; }
 .hm-title-lead { background: linear-gradient(100deg, #1793ff 10%, #6fd3ff 50%, #1793ff 90%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hm-sheen 7s ease-in-out infinite; }
 @keyframes hm-sheen { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
-.hm-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; padding: 7px 16px 7px 12px; border: 1px solid rgba(120, 170, 255, .2); border-radius: 999px; background: rgba(23, 147, 255, .07); color: #b7c8e6; font-size: 14px; font-weight: 600; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.hm-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(23, 147, 255, .2); }
 /* Two shortcuts at the foot of the hero: one per service, in its own colour. */
 .hm-jump { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 14px; margin-top: 56px; }
 .hm-jump a { --acc: #10b981; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; background: rgba(9, 14, 26, .72); text-align: start; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color 200ms ease, transform 160ms var(--ease-out); }
@@ -571,7 +569,7 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .hm[data-entered] .hm-hero-txt > * { animation: hm-rise 800ms var(--ease-out) both; }
 .hm[data-entered] .hm-hero-txt > :nth-child(2) { animation-delay: 80ms; }
 .hm[data-entered] .hm-hero-txt > :nth-child(3) { animation-delay: 150ms; }
-.hm[data-entered] .hm-hero-txt > :nth-child(4) { animation-delay: 210ms; }
+
 @keyframes hm-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 /* ---- Worlds: one screen per service, each in its own light. */
@@ -589,35 +587,67 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .hm-links-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 36px; }
 .hm-note { color: var(--muted); font-size: 14.5px; }
 
-/* The scenes: small, calm pictures of each service at work (not screenshots). */
-.hm-scene { position: relative; padding: 26px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)); box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--acc) 60%, transparent); }
-.hm-node { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; row-gap: 2px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; background: #0c1524; }
+/* The scenes: short stories that play while on screen (app/home/Scenes.tsx turns steps on; CSS moves them). */
+.hm-scene { position: relative; padding: 24px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; background: rgba(255, 255, 255, .025); box-shadow: 0 40px 90px -50px color-mix(in srgb, var(--acc) 70%, transparent); }
+.hm-pop { opacity: 0; transform: translateY(10px) scale(.98); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), border-color 400ms ease; }
+.hm-pop.on { opacity: 1; transform: none; }
+
+.hm-node { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; row-gap: 2px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 14px; background: #0b1320; }
 .hm-node b { font-size: 15.5px; }
 .hm-node small { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
 .hm-node-ic { display: grid; place-items: center; grid-row: span 2; width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--acc) 16%, transparent); color: color-mix(in srgb, var(--acc) 75%, #fff); }
 .hm-node-app { border-color: color-mix(in srgb, var(--acc) 40%, transparent); }
-.hm-live { display: inline-flex; align-items: center; gap: 6px; color: #6ee7b7; font-size: 12.5px; font-weight: 700; }
-.hm-live i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16, 185, 129, .6); animation: hm-ping 2.4s ease-out infinite; }
+.hm-live { display: inline-flex; align-items: center; gap: 6px; color: #6ee7b7; font-size: 12.5px; font-weight: 700; transition: color 300ms ease; }
+.hm-live i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: hm-ping 2.4s ease-out infinite; }
+.hm-live.wait { color: #fcd34d; }
+.hm-live.wait i { background: #f59e0b; animation: hm-blink 0.9s ease-in-out infinite; }
 @keyframes hm-ping { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } }
-.hm-links { display: block; width: 100%; height: 64px; }
-.hm-links path { fill: none; stroke: color-mix(in srgb, var(--acc) 55%, transparent); stroke-width: 1.5; stroke-dasharray: 5 6; vector-effect: non-scaling-stroke; animation: hm-flow 1.6s linear infinite; }
-@keyframes hm-flow { to { stroke-dashoffset: -22; } }
+@keyframes hm-blink { 50% { opacity: .3; } }
+.hm-links { display: block; width: 100%; height: 56px; }
+.hm-links path { fill: none; stroke: color-mix(in srgb, var(--acc) 60%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 700ms var(--ease-out); }
+.hm-links path.on { stroke-dashoffset: 0; }
 .hm-node-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.hm-log { margin-top: 18px; padding: 10px 14px; border-radius: 10px; background: rgba(0, 0, 0, .3); color: #b9c6dc; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.hm-log span { color: var(--muted); margin-inline-end: 8px; }
+.hm-log { display: grid; gap: 4px; min-height: 86px; margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: rgba(0, 0, 0, .32); color: #b9c6dc; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.hm-line { margin: 0; opacity: 0; transform: translateX(-6px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
+.hm-line.on { opacity: 1; transform: none; }
+.hm-line span { display: inline-block; width: 1.2em; color: var(--muted); }
+.hm-line.ok, .hm-line.ok span { color: #6ee7b7; }
 
-.hm-scene-d { display: grid; gap: 16px; background: #1e1f24; border-color: rgba(255, 255, 255, .07); }
+.hm-scene-d { display: grid; gap: 14px; background: #1e1f24; border-color: rgba(255, 255, 255, .06); }
 .hm-chan { padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .07); color: #dbdee1; font-weight: 700; }
+/* New messages land at the bottom and push the older ones up, as in Discord; the top fades. */
+.hm-feed { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; height: 330px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%); }
+.hm-feed .hm-pop:not(.on) { display: none; }
+.hm-feed .hm-pop.on { animation: hm-msg-in 450ms var(--ease-out) both; }
+.hm-feed .hm-msg.gone { animation: hm-msg-out 500ms var(--ease-out) forwards; overflow: hidden; }
+@keyframes hm-msg-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes hm-msg-out { 0% { opacity: 1; max-height: 90px; } 40% { opacity: 0; max-height: 90px; } 100% { opacity: 0; max-height: 0; margin-bottom: -14px; } }
 .hm-msg { display: grid; grid-template-columns: 36px 1fr; gap: 12px; color: #dbdee1; font-size: 14.5px; }
 .hm-msg img { width: 36px; height: 36px; border-radius: 50%; }
 .hm-msg b { display: flex; align-items: center; gap: 6px; font-size: 14.5px; color: #fff; }
 .hm-msg b em { padding: 1px 5px; border-radius: 4px; background: #5865f2; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; }
+.hm-msg u { color: #00a8fc; }
 .hm-emb { margin-top: 6px; padding: 9px 12px; border-inline-start: 4px solid var(--acc); border-radius: 4px; background: #2b2d31; }
 .hm-emb.warn { border-color: #ed4245; }
 .hm-emb span { display: block; font-weight: 700; color: #fff; }
 .hm-emb p, .hm-msg p { margin: 2px 0 0; color: #c4c9ce; }
 .hm-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px !important; }
 .hm-btns i { padding: 5px 12px; border-radius: 4px; background: #4e5058; color: #fff; font-size: 13px; font-style: normal; font-weight: 600; }
+.hm-typing { display: flex; align-items: center; gap: 3px; height: 18px; color: #949ba4; font-size: 12.5px; opacity: 0; transition: opacity 300ms ease; }
+.hm-typing.on { opacity: 1; }
+.hm-typing i { width: 5px; height: 5px; border-radius: 50%; background: #b5bac1; animation: hm-dot 1.2s ease-in-out infinite; }
+.hm-typing i:nth-child(2) { animation-delay: .15s; } .hm-typing i:nth-child(3) { animation-delay: .3s; }
+.hm-typing span { margin-inline-start: 6px; }
+@keyframes hm-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
+
+/* The words: the three outcomes come in one after another; a soft light drifts behind each world. */
+.js .hm-world-txt.reveal .hm-does li { opacity: 0; transform: translateY(8px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--k) * 110ms + 250ms); }
+.js .hm-world-txt.reveal.is-in .hm-does li { opacity: 1; transform: none; }
+.hm-world::before { content: ""; position: absolute; width: 46vw; height: 46vw; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 18%, transparent), transparent); filter: blur(20px); pointer-events: none; animation: hm-drift 18s ease-in-out infinite alternate; }
+.hm-w-hosting::before { right: -8vw; top: 10%; }
+.hm-w-discord::before { left: -8vw; top: 14%; }
+.hm-world-in { position: relative; }
+@keyframes hm-drift { to { transform: translate(-6vw, 8vh) scale(1.12); } }
 
 /* ---- Features: two rows that slide opposite ways and pause under the pointer; the ends fade. */
 .hm-feat { padding: 120px 0 130px; overflow: clip; }
@@ -681,11 +711,11 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 @media (max-width: 600px) {
     .hm-hero { padding-bottom: 28px; }
     .hm-jump { grid-template-columns: minmax(0, 1fr); width: 100%; margin-top: 40px; gap: 10px; }
-    .hm-eyebrow { font-size: 12.5px; margin-bottom: 20px; }
     .hm-does li { font-size: 16.5px; }
     .hm-scene { padding: 18px; }
     .hm-node-row { grid-template-columns: minmax(0, 1fr); }
     .hm-links { display: none; }
+    .hm-feed { height: 300px; }
     .hm-node-row { margin-top: 12px; }
     .hm-feat { padding: 88px 0 96px; }
     .hm-pill { padding: 10px 16px; font-size: 14.5px; }
@@ -697,7 +727,7 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 
 /* Reduced motion: nothing slides, glows or orbits; one wrapped copy of each row. */
 @media (prefers-reduced-motion: reduce) {
-    .hm-hex-on, .hm-live i, .hm-links path, .hm-title-lead { animation: none; }
+    .hm-hex-on, .hm-live i, .hm-title-lead, .hm-world::before, .hm-typing i { animation: none; }
     .hm-mq { flex-wrap: wrap; justify-content: center; }
     .hm-mq-track { flex-wrap: wrap; justify-content: center; animation: none; }
     .hm-mq-track[aria-hidden] { display: none; }
