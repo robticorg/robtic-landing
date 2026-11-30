@@ -19,10 +19,10 @@ function centre(col: number, row: number): [number, number] {
     return [R + col * 1.5 * R, (col % 2 === 0 ? H / 2 : 0) + row * H];
 }
 
-export default function Hexagons({ lit = [] }: { lit?: Array<[number, number]> }) {
+export default function Hexagons({ lit = [], className = '' }: { lit?: Array<[number, number]>; className?: string }) {
     const id = useId().replace(/:/g, '');
     return (
-        <svg className="hm-hex" aria-hidden="true">
+        <svg className={`hm-hex ${className}`} aria-hidden="true">
             <defs>
                 <pattern id={`hx${id}`} width={3 * R} height={H} patternUnits="userSpaceOnUse">
                     <polygon points={corners(R, H / 2)} />

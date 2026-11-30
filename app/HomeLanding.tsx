@@ -129,7 +129,25 @@ export default function HomeLanding() {
         if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         el.dataset.motion = 'on';
         // The hero's entrance plays once the eye loading screen has gone, so it's seen.
-        return afterBoot(() => { el.dataset.entered = 'on'; });
+        // The honeycomb lights up under the pointer (a mouse only; touch has nothing to follow).
+        const hero = el.querySelector<HTMLElement>('.hm-hero')!;
+        let frame = 0;
+        const move = (e: PointerEvent) => {
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const r = hero.getBoundingClientRect();
+                hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+        };
+        const leave = () => { hero.style.removeProperty('--mx'); hero.style.removeProperty('--my'); };
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            hero.addEventListener('pointermove', move, { passive: true });
+            hero.addEventListener('pointerleave', leave);
+        }
+        const stop = afterBoot(() => { el.dataset.entered = 'on'; });
+        return () => { stop(); cancelAnimationFrame(frame); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); };
     }, []);
 
     return (
@@ -137,8 +155,10 @@ export default function HomeLanding() {
             {/* ------------------------------------------------------------------------------------------- hero */}
             <section className="hm-hero" aria-labelledby="hm-title">
                 <Hexagons lit={LIT} />
+                <Hexagons className="hm-hex-spot" />
                 <div className="hm-hero-glow" aria-hidden="true" />
                 <div className="hm-hero-txt">
+                    <span className="hm-eyebrow"><i aria-hidden="true" />Hosting · Discord bots · One account</span>
                     <MorphTitle id="hm-title" lead="RobTic" texts={MORPHS} />
                     <p>Hosting for your apps and bots for your server. One account for both.</p>
                     <div className="hm-ctas">
@@ -146,11 +166,23 @@ export default function HomeLanding() {
                         <a className="hm-ghost" href="#services">See the services</a>
                     </div>
                 </div>
+                <nav className="hm-jump" aria-label="The services">
+                    <a href="#hm-w-hosting" className="hm-jump-h">
+                        <span className="hm-jump-ic"><Boxes size={18} aria-hidden="true" /></span>
+                        <span><b>Robtic Hosting</b><small>Bots, sites and APIs, always on</small></span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                    <a href="#hm-w-discord" className="hm-jump-d">
+                        <span className="hm-jump-ic"><Gavel size={18} aria-hidden="true" /></span>
+                        <span><b>Robtic Discord</b><small>Bots that run your server for you</small></span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                </nav>
             </section>
 
             {/* ----------------------------------------------------------------------------------------- worlds */}
             <div id="services">
-                <section className="hm-world hm-w-hosting" aria-labelledby="hm-hosting">
+                <section className="hm-world hm-w-hosting" id="hm-w-hosting" aria-labelledby="hm-hosting">
                     <div className="wrap hm-world-in">
                         <div className="hm-world-txt reveal">
                             <span className="hm-tag">Robtic Hosting</span>
@@ -167,7 +199,7 @@ export default function HomeLanding() {
                     </div>
                 </section>
 
-                <section className="hm-world hm-w-discord" aria-labelledby="hm-discord">
+                <section className="hm-world hm-w-discord" id="hm-w-discord" aria-labelledby="hm-discord">
                     <div className="wrap hm-world-in">
                         <div className="hm-world-txt reveal">
                             <span className="hm-tag">Robtic Discord</span>
