@@ -140,7 +140,6 @@ export default function HomeLanding() {
                 <section className="hm-world hm-w-hosting" id="hm-w-hosting" aria-labelledby="hm-hosting">
                     <div className="wrap hm-world-in">
                         <div className="hm-world-txt reveal">
-                            <span className="hm-tag">Robtic Hosting</span>
                             <h2 id="hm-hosting">Run your bots, sites and APIs. Always on.</h2>
                             <ul className="hm-does">
                                 {HOSTING_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
@@ -157,7 +156,6 @@ export default function HomeLanding() {
                 <section className="hm-world hm-w-discord" id="hm-w-discord" aria-labelledby="hm-discord">
                     <div className="wrap hm-world-in">
                         <div className="hm-world-txt reveal">
-                            <span className="hm-tag">Robtic Discord</span>
                             <h2 id="hm-discord">Everything your server needs, ready in minutes.</h2>
                             <ul className="hm-does">
                                 {DISCORD_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
