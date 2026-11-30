@@ -1,70 +1,68 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
+import {
+    ArrowRight, Bell, Boxes, CalendarClock, Cpu, Database, GitBranch, Globe, KeyRound, Layers, Lock, Music, Gavel,
+    ShieldCheck, Sparkles, Terminal, Ticket, Trophy, UserCog, Users, Wand2, ScrollText, MessageSquareReply, Languages, Globe2,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { afterBoot } from './after-boot';
-import { useEffect, useRef, useState } from 'react';
-import type React from 'react';
-import { ArrowRight, Globe2, KeyRound, Layers, ShieldCheck } from 'lucide-react';
 import HeroCta from './HeroCta';
+import TypeOnce from './TypeOnce';
+import Hexagons from './home/Hexagons';
+import MorphTitle from './home/MorphTitle';
+import Marquee from './home/Marquee';
+import Orbit from './home/Orbit';
+import { DiscordScene, HostingScene } from './home/Scenes';
 
-// Robtic's home, minimal and told by scrolling:
-//   hero      both products as two stacked screens that fan out and settle side by side; tabs bring one forward;
-//   services  one pinned chapter per product (words left, its screen right; the Discord bots as avatars);
-//   tour      one Discord channel per bot (levels, tickets, staff, protection, voice), the list beside it lit;
-//   language  the same dashboard in English, then in Arabic, mirrored;
-//   account   one line that fills in word by word, then four quiet points;
-//   close     one line and the two actions, in the light that leads into the FAQ.
-// Scrolling only sets CSS variables and data attributes (one rAF per frame, no React renders); every value has a resting
-// default, so without JavaScript or under reduced motion all of it shows.
+// Robtic's home: about Robtic, then its two services, each in a world of its own, told in what you can do with them.
+//   hero      a honeycomb background and a title that morphs "Your Life" ⇄ "Your Community";
+//   worlds    Hosting (emerald) and Discord (blurple), each one screen: a promise, three outcomes, a small live scene;
+//   features  everything both can do, in two slow rows moving opposite ways;
+//   account   "One account. Every Robtic service." typed by the scroll, under a half orbit of Robtic characters;
+//   close     one line and the actions, into the FAQ.
+// Everything shows without JavaScript; reduced motion stops the morph, the rows and the orbit.
 
-export interface HomeService { key: string; name: string; path: string; app: string; tagline: string; text: string; shot: string }
+const MORPHS = ['Your Life', 'Your Community'];
 
-const D = '/rl/robtic/site/discord';
-const BOTS = [['system', 'Robtic System'], ['staff', 'Robtic Staff'], ['ticket', 'Robtic Ticket'], ['music', 'Robtic Voice'], ['guard', 'Robtic Guard']] as const;
-type BotKey = 'system' | 'staff' | 'ticket' | 'music' | 'guard';
-const BOT_NAME: Record<BotKey, string> = { system: 'Robtic System', staff: 'Robtic Staff', ticket: 'Robtic Ticket', music: 'Robtic Voice', guard: 'Robtic Guard' };
-interface TourMsg { bot?: BotKey; who?: string; pic?: string; body: React.ReactNode }
-interface TourStep { key: string; title: string; line: string; channel: string; messages: TourMsg[] }
+type Item = readonly [LucideIcon, string];
 
-// The tour: one Discord channel per bot, as members of the Robtic server would see it.
-const TOUR: TourStep[] = [
-    {
-        key: 'levels', title: 'Levels', line: 'XP for chat and voice, a rank card on demand.', channel: 'general',
-        messages: [
-            { who: 'robo', pic: 'm-1', body: <p>/rank</p> },
-            { bot: 'system', body: <div className="hl-emb"><span>Level 11 · 3,120 XP</span><i><s /></i><small>360 XP to level 12</small></div> },
-            { bot: 'system', body: <div className="hl-emb hl-emb-up"><span>Level up! 🎉</span><p>robo reached <strong>level 12</strong></p></div> },
-        ],
-    },
-    {
-        key: 'tickets', title: 'Tickets', line: 'Panels you design, a private channel per ticket.', channel: 'support',
-        messages: [
-            { bot: 'ticket', body: <div className="hl-emb"><span>Need a hand?</span><p>Pick what your ticket is about.</p><p className="hl-btns"><i>🎫 Support</i><i>🚨 Report</i><i>💳 Purchases</i></p></div> },
-            { bot: 'ticket', body: <p>🎫 <strong>#ticket-129</strong> opened by <strong>patrike</strong></p> },
-        ],
-    },
-    {
-        key: 'staff', title: 'Staff', line: 'Ranks, points and promotions for your team.', channel: 'staff-reports',
-        messages: [
-            { bot: 'staff', body: <p>📨 Report <strong>#128</strong> claimed by <strong>One</strong> · +2 points</p> },
-            { bot: 'staff', body: <div className="hl-emb"><span>Weekly promotions</span><p><strong>3mar</strong> → Moderator II</p></div> },
-        ],
-    },
-    {
-        key: 'guard', title: 'Protection', line: 'A raid stopped before anyone notices.', channel: 'mod-log',
-        messages: [
-            { bot: 'guard', body: <div className="hl-emb hl-emb-warn"><span>Raid stopped</span><p>6 scam messages deleted in 4 channels · 1 member timed out</p></div> },
-        ],
-    },
-    {
-        key: 'voice', title: 'Voice', line: 'Music bots that stay in your voice channels.', channel: 'music',
-        messages: [
-            { bot: 'music', body: <div className="hl-emb"><span>Now playing</span><p>Lofi beats to code to · 🔊 Lounge</p><i><s /></i></div> },
-            { who: '3mar', pic: 'm-4', body: <p>added 3 songs to the queue</p> },
-        ],
-    },
+const HOSTING_DOES: Item[] = [
+    [Database, 'Install your data directly with your app'],
+    [GitBranch, 'Deploy from GitHub in one click'],
+    [Bell, 'Get told on Discord when something breaks'],
+];
+const DISCORD_DOES: Item[] = [
+    [Gavel, 'Full moderation system to control your community'],
+    [Trophy, 'Levels and rewards that keep members active'],
+    [Ticket, 'Tickets and support that stay organised'],
 ];
 
-const ACCOUNT = ['One', 'account.', 'Every', 'Robtic', 'service.'];
+const HOSTING_ALL: Item[] = [
+    [Boxes, 'Bots, sites and APIs on one canvas'],
+    [Database, 'Your data, right beside your app'],
+    [GitBranch, 'Ship straight from GitHub'],
+    [Terminal, 'A live console in the browser'],
+    [Wand2, 'Edit your code without leaving the page'],
+    [CalendarClock, 'Backups on a schedule'],
+    [Globe, 'Your own domain, secured'],
+    [Lock, 'Secrets kept encrypted'],
+    [Users, 'Build together as a team'],
+    [Cpu, 'Resources shared the way you choose'],
+];
+const DISCORD_ALL: Item[] = [
+    [ShieldCheck, 'Stop raids before anyone notices'],
+    [Trophy, 'Levels, points and streaks'],
+    [Ticket, 'Ticket panels you design'],
+    [UserCog, 'Ranks and promotions for your staff'],
+    [ScrollText, 'Every change in your server, logged'],
+    [MessageSquareReply, 'Replies that answer for you'],
+    [Music, 'Music that stays in your voice channels'],
+    [Sparkles, 'Welcome every new member'],
+    [Languages, 'In English and Arabic'],
+    [Layers, 'One dashboard for every bot'],
+];
+
 const ACCOUNT_POINTS = [
     { icon: KeyRound, t: 'Sign in your way', d: 'Email, a passkey, GitHub or Discord.' },
     { icon: Layers, t: 'You choose', d: 'A service starts only when you start it.' },
@@ -72,237 +70,138 @@ const ACCOUNT_POINTS = [
     { icon: ShieldCheck, t: 'Secure', d: 'Two-factor, passkeys and your devices list.' },
 ];
 
-/** Where each product lives, shown in its window bar. */
-const ADDRESS: Record<string, string> = { hosting: 'robtic.org/hosting/dashboard', discord: 'robtic.org/discord/public' };
+// The few honeycomb cells that glow in turn, around (not under) the title.
+const LIT: Array<[number, number]> = [[3, 2], [6, 5], [9, 1], [13, 6], [17, 2], [20, 5], [24, 1], [27, 4], [31, 2], [34, 6], [2, 8], [29, 8]];
 
-function WinBar({ url }: { url: string }) {
-    return (
-        <div className="hl-win" aria-hidden="true">
-            <i /><i /><i />
-            <span>{url}</span>
-        </div>
-    );
+function Pill({ item: [Icon, text] }: { item: Item }) {
+    return <span className="hm-pill"><Icon size={16} aria-hidden="true" />{text}</span>;
 }
 
-function runOf(el: HTMLElement): number {
-    const box = el.getBoundingClientRect();
-    const run = el.offsetHeight - window.innerHeight;
-    return run > 0 ? Math.min(1, Math.max(0, -box.top / run)) : 0;
-}
-
-export default function HomeLanding({ services }: { services: HomeService[] }) {
+export default function HomeLanding() {
     const root = useRef<HTMLDivElement>(null);
-    const [front, setFront] = useState(services.length - 1);
-    const [swapping, setSwapping] = useState(false);
-
-    const bringForward = (i: number) => {
-        if (i === front) return;
-        setSwapping(true);
-        setFront(i);
-        window.setTimeout(() => setSwapping(false), 560);
-    };
 
     useEffect(() => {
         const el = root.current;
         if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         el.dataset.motion = 'on';
-        // A soft light under the pointer on every card (a mouse only; touch has no hover to follow).
-        const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        let spotFrame = 0;
-        let spotEv: PointerEvent | null = null;
-        const onPointer = (e: PointerEvent) => {
-            spotEv = e;
-            if (spotFrame) return;
-            spotFrame = requestAnimationFrame(() => {
-                spotFrame = 0;
-                const card = (spotEv?.target as HTMLElement | null)?.closest<HTMLElement>('[data-spot]');
-                if (!card || !spotEv) return;
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--mx', `${((spotEv.clientX - r.left) / r.width) * 100}%`);
-                card.style.setProperty('--my', `${((spotEv.clientY - r.top) / r.height) * 100}%`);
+        // The hero's entrance plays once the eye loading screen has gone, so it's seen.
+        // The honeycomb lights up under the pointer (a mouse only; touch has nothing to follow).
+        const hero = el.querySelector<HTMLElement>('.hm-hero')!;
+        let frame = 0;
+        const move = (e: PointerEvent) => {
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const r = hero.getBoundingClientRect();
+                hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                hero.style.setProperty('--my', `${e.clientY - r.top}px`);
             });
         };
-        if (fine) el.addEventListener('pointermove', onPointer, { passive: true });
-        // The hero's entrance plays once the eye loading screen has gone, so it's seen.
-        const stopBoot = afterBoot(() => { el.dataset.entered = 'on'; });
-        const q = (s: string) => el.querySelector<HTMLElement>(s)!;
-        const hero = q('.hl-hero'), svc = q('.hl-svc'), tour = q('.hl-tour'), lang = q('.hl-lang'), acc = q('.hl-acc');
-        const last = new Map<string, string>();
-        const set = (node: HTMLElement, k: string, v: string) => {
-            const key = `${node.className.split(' ')[0]}|${k}`;
-            if (last.get(key) === v) return;
-            last.set(key, v);
-            if (k.startsWith('--')) node.style.setProperty(k, v);
-            else node.dataset[k] = v;
-        };
-        let frame = 0;
-        const tick = () => {
-            frame = 0;
-            const h = hero.getBoundingClientRect();
-            set(hero, '--spread', Math.min(1, Math.max(0, -h.top / (window.innerHeight * 0.6))).toFixed(3));
-            set(svc, 'i', String(Math.min(services.length - 1, Math.floor(runOf(svc) * services.length))));
-            set(tour, 'i', String(Math.min(TOUR.length - 1, Math.floor(runOf(tour) * TOUR.length))));
-            set(lang, 'ar', runOf(lang) > 0.5 ? '1' : '0');
-            set(acc, '--fill', runOf(acc).toFixed(3));
-        };
-        const onScroll = () => { if (!frame) frame = requestAnimationFrame(tick); };
-        tick();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-        return () => { stopBoot(); el.removeEventListener('pointermove', onPointer); cancelAnimationFrame(spotFrame); cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
-    }, [services.length]);
+        const leave = () => { hero.style.removeProperty('--mx'); hero.style.removeProperty('--my'); };
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            hero.addEventListener('pointermove', move, { passive: true });
+            hero.addEventListener('pointerleave', leave);
+        }
+        const stop = afterBoot(() => { el.dataset.entered = 'on'; });
+        return () => { stop(); cancelAnimationFrame(frame); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); };
+    }, []);
 
     return (
-        <div className="hl" ref={root}>
+        <div className="hm" ref={root}>
             {/* ------------------------------------------------------------------------------------------- hero */}
-            <section className="hl-hero" aria-labelledby="hl-title">
-                <div className="hl-glow" aria-hidden="true" />
-                <div className="hl-hero-txt">
-                    <h1 id="hl-title">Tools for the people who <span>build on Discord</span>.</h1>
-                    <p>Host your own bots and apps, or add ready-made ones to your server. One account for both.</p>
-                    <div className="hl-ctas">
+            <section className="hm-hero" aria-labelledby="hm-title">
+                <Hexagons lit={LIT} />
+                <Hexagons className="hm-hex-spot" />
+                <div className="hm-hero-glow" aria-hidden="true" />
+                <div className="hm-hero-txt">
+                    <MorphTitle id="hm-title" lead="RobTic" texts={MORPHS} />
+                    <p>Hosting for your apps and bots for your server. One account for both.</p>
+                    <div className="hm-ctas">
                         <HeroCta label="Create your Robtic account" href="/auth/register" signedInLabel="Choose a service" signedInHref="#services" />
-                        <a className="hl-ghost" href="#services">See our services</a>
-                    </div>
-                    <p className="hl-fact">Robtic Hosting is free for your first month.</p>
-                </div>
-                <div className="hl-tabs" role="tablist" aria-label="Show a product">
-                    {services.map((s, i) => (
-                        <button key={s.key} type="button" role="tab" aria-selected={front === i} className={front === i ? 'on' : ''} onClick={() => bringForward(i)}>
-                            {s.name.replace('Robtic ', '')}
-                        </button>
-                    ))}
-                </div>
-                <div className={`hl-stage${swapping ? ' swapping' : ''}`}>
-                    {services.map((s, i) => (
-                        <div className={`hl-screen ${front === i ? 'is-front' : 'is-back'}`} key={s.key} data-spot>
-                            <WinBar url={ADDRESS[s.key] ?? 'robtic.org'} />
-                            <img src={s.shot} alt={`${s.name}: ${s.tagline}`} width={1600} height={1000} fetchPriority={i === services.length - 1 ? 'high' : 'auto'} />
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* --------------------------------------------------------------------------------------- services */}
-            <section className="hl-svc" id="services" data-i="0" style={{ ['--n' as string]: services.length }} aria-label="Robtic services">
-                <div className="hl-pin">
-                    <div className="wrap hl-svc-in">
-                        <div className="hl-svc-txt">
-                            {services.map((s, i) => (
-                                <article className="hl-chap" key={s.key} style={{ ['--k' as string]: i }}>
-                                    <span className="hl-svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</span>
-                                    <h2>{s.name}</h2>
-                                    <p className="hl-svc-tag">{s.tagline}</p>
-                                    <p>{s.text}</p>
-                                    {s.key === 'discord' ? (
-                                        <ul className="hl-bots" aria-label="The bots">
-                                            {BOTS.map(([k, name]) => (
-                                                <li key={k} title={name}><img src={`${D}/bot-${k}.webp`} alt={name} width={44} height={44} loading="lazy" /></li>
-                                            ))}
-                                        </ul>
-                                    ) : null}
-                                    <div className="hl-svc-links">
-                                        <a className="hl-solid" href={s.path}>Explore {s.name.replace('Robtic ', '')} <ArrowRight size={16} aria-hidden="true" /></a>
-                                        <a className="hl-ghost" href={s.app}>Open it</a>
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-                        <div className="hl-svc-shot" aria-hidden="true">
-                            {services.map((s, i) => (
-                                <div className="hl-svc-frame" key={s.key} style={{ ['--k' as string]: i }} data-spot>
-                                    <WinBar url={ADDRESS[s.key] ?? 'robtic.org'} />
-                                    <img src={s.shot} alt="" width={1600} height={1000} loading="lazy" />
-                                </div>
-                            ))}
-                        </div>
+                        <a className="hm-ghost" href="#services">See the services</a>
                     </div>
                 </div>
+                <nav className="hm-jump" aria-label="The services">
+                    <a href="#hm-w-hosting" className="hm-jump-h">
+                        <span className="hm-jump-ic"><Boxes size={18} aria-hidden="true" /></span>
+                        <span><b>Robtic Hosting</b><small>Bots, sites and APIs, always on</small></span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                    <a href="#hm-w-discord" className="hm-jump-d">
+                        <span className="hm-jump-ic"><Gavel size={18} aria-hidden="true" /></span>
+                        <span><b>Robtic Discord</b><small>Bots that run your server for you</small></span>
+                        <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                </nav>
             </section>
 
-            {/* ------------------------------------------------------------------------------------------- tour */}
-            <section className="hl-tour" data-i="0" style={{ ['--n' as string]: TOUR.length }} aria-labelledby="hl-tour-title">
-                <div className="hl-pin">
-                    <div className="wrap hl-tour-in">
-                        <div className="hl-tour-side">
-                            <h2 id="hl-tour-title">Your server, run by bots that just work.</h2>
-                            <ol className="hl-tour-list">
-                                {TOUR.map((t, i) => (
-                                    <li key={t.key} style={{ ['--k' as string]: i }}>
-                                        <b>{t.title}</b>
-                                        <span>{t.line}</span>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                        <div className="hl-tour-stage" aria-hidden="true">
-                            {TOUR.map((t, i) => (
-                                <div className="hl-frame" key={t.key} style={{ ['--k' as string]: i }} data-spot>
-                                    <div className="hl-chat">
-                                        <div className="hl-chat-head"># {t.channel}</div>
-                                        {t.messages.map((m, n) => (
-                                            <div className="hl-msg" key={n} style={{ ['--m' as string]: n }}>
-                                                <img src={m.bot ? `${D}/bot-${m.bot}.webp` : `${D}/${m.pic}.webp`} alt="" width={40} height={40} />
-                                                <div>
-                                                    <b>{m.bot ? BOT_NAME[m.bot] : m.who}{m.bot ? <em>APP</em> : null}</b>
-                                                    {m.body}
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* --------------------------------------------------------------------------------------- language */}
-            <section className="hl-lang" data-ar="0" aria-labelledby="hl-lang-title">
-                <div className="hl-pin">
-                    <div className="wrap hl-lang-in">
-                        <h2 id="hl-lang-title">
-                            <span className="en">In English.</span>
-                            <span className="ar" lang="ar" dir="rtl">وبالعربية.</span>
-                        </h2>
-                        <p>Every dashboard and every bot speaks both, right to left included. Each server picks its own.</p>
-                        <div className="hl-lang-shot" aria-hidden="true" data-spot>
-                            <WinBar url={ADDRESS.discord!} />
-                            <div className="hl-lang-imgs">
-                                <img className="en" src="/rl/robtic/site/discord-home.webp" alt="" width={1600} height={1000} loading="lazy" />
-                                <img className="ar" src="/rl/robtic/site/discord-home-ar.webp" alt="" width={1600} height={1000} loading="lazy" />
+            {/* ----------------------------------------------------------------------------------------- worlds */}
+            <div id="services">
+                <section className="hm-world hm-w-hosting" id="hm-w-hosting" aria-labelledby="hm-hosting">
+                    <div className="wrap hm-world-in">
+                        <div className="hm-world-txt reveal">
+                            <h2 id="hm-hosting">Run your bots, sites and APIs. Always on.</h2>
+                            <ul className="hm-does">
+                                {HOSTING_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
+                            </ul>
+                            <div className="hm-links-row">
+                                <a className="hm-solid" href="/hosting">Explore Hosting <ArrowRight size={16} aria-hidden="true" /></a>
+                                <span className="hm-note">Free for your first month</span>
                             </div>
                         </div>
+                        <div className="reveal"><HostingScene /></div>
                     </div>
+                </section>
+
+                <section className="hm-world hm-w-discord" id="hm-w-discord" aria-labelledby="hm-discord">
+                    <div className="wrap hm-world-in">
+                        <div className="hm-world-txt reveal">
+                            <h2 id="hm-discord">Everything your server needs, ready in minutes.</h2>
+                            <ul className="hm-does">
+                                {DISCORD_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
+                            </ul>
+                            <div className="hm-links-row">
+                                <a className="hm-solid" href="/discord">Explore Discord <ArrowRight size={16} aria-hidden="true" /></a>
+                            </div>
+                        </div>
+                        <div className="reveal"><DiscordScene /></div>
+                    </div>
+                </section>
+            </div>
+
+            {/* --------------------------------------------------------------------------------------- features */}
+            <section className="hm-feat" aria-labelledby="hm-feat-title">
+                <div className="wrap reveal">
+                    <h2 id="hm-feat-title">Everything you need, nothing you don&apos;t.</h2>
+                </div>
+                <div className="hm-feat-rows">
+                    <Marquee label="What Robtic Hosting does" seconds={60}>{HOSTING_ALL.map((it) => <Pill key={it[1]} item={it} />)}</Marquee>
+                    <Marquee label="What Robtic Discord does" seconds={60} reverse>{DISCORD_ALL.map((it) => <Pill key={it[1]} item={it} />)}</Marquee>
                 </div>
             </section>
 
             {/* ---------------------------------------------------------------------------------------- account */}
-            <section className="hl-acc" id="account" aria-labelledby="hl-acc-title">
-                <div className="hl-pin">
-                    <h2 id="hl-acc-title">
-                        {ACCOUNT.map((w, i) => <span key={i} style={{ ['--k' as string]: i / ACCOUNT.length }}>{w} </span>)}
-                    </h2>
-                    <ul className="hl-points">
-                        {ACCOUNT_POINTS.map(({ icon: Icon, t, d }, i) => (
-                            <li key={t} style={{ ['--k' as string]: i }}>
-                                <span className="hl-pt-ic"><Icon size={18} aria-hidden="true" /></span>
-                                <b>{t}</b>
-                                <span>{d}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
+            <TypeOnce className="hm-acc" id="hm-acc-title" plain="One account." em="Every Robtic service.">
+                <Orbit />
+                <ul className="hm-points">
+                    {ACCOUNT_POINTS.map(({ icon: Icon, t, d }) => (
+                        <li key={t}>
+                            <span className="hm-pt-ic"><Icon size={18} aria-hidden="true" /></span>
+                            <b>{t}</b>
+                            <span>{d}</span>
+                        </li>
+                    ))}
+                </ul>
+            </TypeOnce>
 
             {/* ------------------------------------------------------------------------------------------ close */}
-            <section className="hl-close" aria-labelledby="hl-close-title">
-                <div className="hl-close-glow" aria-hidden="true" />
-                <h2 id="hl-close-title">Pick a service. Start today.</h2>
-                <div className="hl-ctas">
+            <section className="hm-close" aria-labelledby="hm-close-title">
+                <div className="hm-close-glow" aria-hidden="true" />
+                <h2 id="hm-close-title">Pick a service. Start today.</h2>
+                <div className="hm-ctas">
                     <HeroCta label="Create your Robtic account" href="/auth/register" signedInLabel="Choose a service" signedInHref="#services" />
-                    <a className="hl-ghost" href="/hosting">Robtic Hosting</a>
-                    <a className="hl-ghost" href="/discord">Robtic Discord</a>
+                    <a className="hm-ghost" href="/hosting">Robtic Hosting</a>
+                    <a className="hm-ghost" href="/discord">Robtic Discord</a>
                 </div>
             </section>
         </div>

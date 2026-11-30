@@ -43,13 +43,7 @@ export default function Home() {
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, faqLd(ROBTIC_FAQ.slice(0, 6))]) }} />
-            <HomeLanding
-                services={SERVICE_ORDER.map((k) => {
-                    const s = SERVICES[k];
-                    // The newest dashboard picture for Discord (the server home); Hosting's panel as it is.
-                    return { key: k, name: s.name, path: s.path, app: s.app, tagline: s.tagline, text: s.text, shot: k === 'discord' ? '/rl/robtic/site/discord-home.webp' : s.image };
-                })}
-            />
+            <HomeLanding />
 
             <section className="block faq-sec" id="faq">
                 <div className="wrap reveal">
