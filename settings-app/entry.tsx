@@ -11,6 +11,7 @@ import SettingsPopup, { SECTIONS, type Section } from './Popup';
 import css from './settings.css' with { type: 'text' };
 import AccountSettings from './sections/Account';
 import NotificationSettings from './sections/Notifications';
+import DeveloperSettings from './sections/Developer';
 import SecuritySettings from './sections/Security';
 import Connections from './sections/Connections';
 import DevicesPage from './sections/Devices';
@@ -23,6 +24,7 @@ type Options = { theme?: Theme; section?: Section | string; params?: Record<stri
 const RENDER: Record<Section, () => React.ReactNode> = {
     account: () => <AccountSettings />,
     notifications: () => <NotificationSettings />,
+    developer: () => <DeveloperSettings />,
     security: () => <SecuritySettings />,
     connections: () => <Connections />,
     devices: () => <DevicesPage />,
