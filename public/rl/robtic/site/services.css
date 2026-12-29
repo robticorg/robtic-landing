@@ -523,13 +523,9 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
    picture holds on a wide monitor, a low laptop and a tall phone. */
 .hh { --w: min(104vw, calc((100svh - 88px) * 0.891), 1180px); --tint: 74, 144, 255; position: relative; display: grid; justify-items: center; align-items: center; height: 100vh; height: 100svh; min-height: 460px; padding-top: 56px; overflow: hidden; background: var(--bg); isolation: isolate; }
 .hh::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 26%; background: linear-gradient(180deg, transparent, var(--bg) 88%); pointer-events: none; }
-.hh-city { position: absolute; inset: 0; z-index: -1; }
-.hh-side { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
-.hh-left { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
-.hh-right { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 62%, transparent); mask-image: linear-gradient(270deg, #000 62%, transparent); }
-.hh-side img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
-.hh-left img { object-position: 0 0; transform-origin: 0 100%; }
-.hh-right img { object-position: 100% 0; transform-origin: 100% 100%; }
+/* The sky starts under the top bar's middle, so the moon never sits behind its buttons. */
+.hh-city { position: absolute; inset: 40px 0 0; z-index: -1; -webkit-mask-image: linear-gradient(180deg, transparent, #000 90px); mask-image: linear-gradient(180deg, transparent, #000 90px); }
+.hh-city img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 100%; }
 .hh-glow { position: absolute; z-index: -1; left: 50%; top: 50%; width: calc(var(--w) * 1.9); height: calc(var(--w) * 1.5); margin: calc(var(--w) * -.82) 0 0 calc(var(--w) * -.95); background: radial-gradient(closest-side, rgba(var(--tint), .2), rgba(var(--tint), .07) 48%, transparent); }
 .hh-stage { position: relative; left: 50%; justify-self: start; margin-left: calc(var(--w) * -.5); width: var(--w); aspect-ratio: 1065 / 1195; }
 .hh-bot { position: absolute; inset: 0; }
@@ -538,27 +534,23 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .hh-glass { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .92), 0 0 0 7px rgba(255, 255, 255, .07), 0 0 60px rgba(var(--tint), .45); }
 .hh-glass img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; will-change: transform; }
 .hh-title { position: absolute; z-index: 2; left: 50%; top: 76%; margin: 0; transform: translate(-50%, -50%); color: #fff; font-size: min(8.6vw, 17.5svh, 210px); font-weight: 800; line-height: .98; letter-spacing: -.035em; text-align: center; white-space: nowrap; text-shadow: 0 2px 40px rgba(7, 11, 20, .9), 0 0 12px rgba(7, 11, 20, .55); }
-@media (orientation: portrait) { .hh-title { font-size: min(9.8vw, 17.5svh); } }
+@media (orientation: portrait) { .hh-city img { object-position: 50% 22%; } .hh-title { font-size: min(9.8vw, 17.5svh); } }
 @media (max-width: 760px) and (orientation: portrait) {
     .hh { padding-top: 24px; }
     .hh-title { top: 80%; font-size: min(14.6vw, 104px); }
     .hh-title span { display: block; }
-    .hh-side img { width: auto; max-width: none; height: 100%; }
-    .hh-left img { margin-left: -22vw; }
-    .hh-right img { float: right; margin-right: -22vw; }
     .hh-lens { width: 36%; }
 }
 /* The entrance, once: the towers, then the light finds the character's edge, then the words, then the lens opens. */
 .hm[data-motion]:not([data-entered]) :is(.hh-city, .hh-glow, .hh-dark, .hh-title, .hh-glass) { opacity: 0; }
 .hm[data-entered] .hh-city { animation: hh-in 1600ms ease both; }
-.hm[data-entered] .hh-left img { animation: hh-rise 1900ms var(--ease-out) both; }
-.hm[data-entered] .hh-right img { animation: hh-rise 1900ms 90ms var(--ease-out) both; }
+.hm[data-entered] .hh-city img { animation: hh-near 2400ms var(--ease-out) both; }
 .hm[data-entered] .hh-dark { animation: hh-in 1300ms 350ms ease both; }
 .hm[data-entered] .hh-title { animation: hh-words 900ms 750ms var(--ease-out) both; }
 .hm[data-entered] .hh-glass { animation: hh-open 900ms 1250ms var(--ease-out) both; }
 .hm[data-entered] .hh-glow { animation: hh-in 1800ms 300ms ease both, hh-breathe 9s 2100ms ease-in-out infinite; }
 @keyframes hh-in { from { opacity: 0; } }
-@keyframes hh-rise { from { transform: translateY(5%) scale(1.04); } }
+@keyframes hh-near { from { transform: scale(1.07); } }
 @keyframes hh-words { from { opacity: 0; transform: translate(-50%, calc(-50% + 26px)); } }
 @keyframes hh-open { from { opacity: 0; transform: scale(.35); } }
 @keyframes hh-breathe { 50% { opacity: .62; } }

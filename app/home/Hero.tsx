@@ -98,10 +98,10 @@ export default function Hero() {
 
     return (
         <section className="hh" ref={root} aria-labelledby="hh-title">
-            <div className="hh-city" aria-hidden="true">
-                <span className="hh-side hh-left"><img src={`${ART}/city-left.webp`} alt="" width={1280} height={1440} /></span>
-                <span className="hh-side hh-right"><img src={`${ART}/city-right.webp`} alt="" width={1280} height={1440} /></span>
-            </div>
+            <picture className="hh-city" aria-hidden="true">
+                <source media="(orientation: portrait)" srcSet={`${ART}/city-tall.webp`} width={1080} height={1920} />
+                <img src={`${ART}/city-wide.webp`} alt="" width={2560} height={1448} fetchPriority="high" />
+            </picture>
             <div className="hh-glow" aria-hidden="true" />
             <div className="hh-stage" ref={stage}>
                 <div className="hh-bot" aria-hidden="true">
