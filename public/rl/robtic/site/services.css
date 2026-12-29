@@ -585,8 +585,7 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 @keyframes hh-wake { from { transform: scaleY(0); } }
 /* ---------- The character with open hands (app/home/Keeper.tsx, moved by home/scene.ts) ----------
    The first screen stays still for 3.5 more screens of scrolling. With reduced motion
-   this is a still picture under the hero. The sections after it join in the colour the one before ends in (--join-*). */
-.hm { --join-1: var(--bg); --join-2: #0a1230; }
+   this is a still picture under the hero. */
 .hk { --rw: min(94vw, calc(var(--h) * .92)); position: relative; height: 100svh; min-height: 460px; overflow: hidden; }
 .hk::after { content: ""; position: absolute; z-index: 3; inset: auto 0 0; height: 9%; background: linear-gradient(180deg, transparent, var(--bg) 96%); pointer-events: none; }
 .hk::before { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(var(--rw) * 1.7); height: calc(var(--rw) * .8); margin-left: calc(var(--rw) * -.85); background: radial-gradient(closest-side, rgba(38, 120, 255, .3), transparent); }
@@ -661,80 +660,54 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 
 @keyframes hm-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-/* ---- Worlds: one screen per service, each in its own light. */
-.hm-world { --acc: var(--blue); --acc-2: var(--blue); position: relative; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; padding: 96px 0; overflow: clip; }
-.hm-w-hosting { --acc: #10b981; --acc-2: #1793ff; --glow: rgba(16, 185, 129, .6); background: radial-gradient(56% 46% at 85% 50%, rgba(16, 185, 129, .18), transparent), linear-gradient(180deg, var(--join-1), #06201f 50%, var(--join-2)); }
-.hm-w-discord { --acc: #5865f2; --acc-2: #8b9bff; --glow: rgba(88, 101, 242, .7); background: radial-gradient(56% 46% at 15% 50%, rgba(88, 101, 242, .24), transparent), linear-gradient(180deg, var(--join-2), #0f1036 50%, var(--bg)); }
-.hm-world-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; }
-.hm-w-discord .hm-world-in > :first-child { order: 2; }
-.hm-world h2 { margin: 0; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; font-weight: 800; text-wrap: balance; }
-.hm-does { display: grid; gap: 14px; margin: 32px 0 0; padding: 0; list-style: none; }
-.hm-does li { display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 600; }
-.hm-does li > span { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: color-mix(in srgb, var(--acc) 16%, transparent); color: color-mix(in srgb, var(--acc) 70%, #fff); }
-.hm-links-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 36px; }
-.hm-note { color: var(--muted); font-size: 14.5px; }
-
-/* The scenes: short stories that play while on screen (app/home/Scenes.tsx turns steps on; CSS moves them). */
-.hm-scene { position: relative; padding: 24px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; background: rgba(255, 255, 255, .025); box-shadow: 0 40px 90px -50px color-mix(in srgb, var(--acc) 70%, transparent); }
-.hm-pop { opacity: 0; transform: translateY(10px) scale(.98); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), border-color 400ms ease; }
-.hm-pop.on { opacity: 1; transform: none; }
-
-.hm-node { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; row-gap: 2px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 14px; background: #0b1320; }
-.hm-node b { font-size: 15.5px; }
-.hm-node small { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
-.hm-node-ic { display: grid; place-items: center; grid-row: span 2; width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--acc) 16%, transparent); color: color-mix(in srgb, var(--acc) 75%, #fff); }
-.hm-node-app { border-color: color-mix(in srgb, var(--acc) 40%, transparent); }
-.hm-live { display: inline-flex; align-items: center; gap: 6px; color: #6ee7b7; font-size: 12.5px; font-weight: 700; transition: color 300ms ease; }
-.hm-live i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: hm-ping 2.4s ease-out infinite; }
-.hm-live.wait { color: #fcd34d; }
-.hm-live.wait i { background: #f59e0b; animation: hm-blink 0.9s ease-in-out infinite; }
-@keyframes hm-ping { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, .55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } }
-@keyframes hm-blink { 50% { opacity: .3; } }
-.hm-links { display: block; width: 100%; height: 56px; }
-.hm-links path { fill: none; stroke: color-mix(in srgb, var(--acc) 60%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 700ms var(--ease-out); }
-.hm-links path.on { stroke-dashoffset: 0; }
-.hm-node-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.hm-log { display: grid; gap: 4px; min-height: 86px; margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: rgba(0, 0, 0, .32); color: #b9c6dc; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.hm-line { margin: 0; opacity: 0; transform: translateX(-6px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
-.hm-line.on { opacity: 1; transform: none; }
-.hm-line span { display: inline-block; width: 1.2em; color: var(--muted); }
-.hm-line.ok, .hm-line.ok span { color: #6ee7b7; }
-
-.hm-scene-d { display: grid; gap: 14px; background: #1e1f24; border-color: rgba(255, 255, 255, .06); }
-.hm-chan { padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .07); color: #dbdee1; font-weight: 700; }
-/* New messages land at the bottom and push the older ones up, as in Discord; the top fades. */
-.hm-feed { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; height: 330px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%); }
-.hm-feed .hm-pop:not(.on) { display: none; }
-.hm-feed .hm-pop.on { animation: hm-msg-in 450ms var(--ease-out) both; }
-.hm-feed .hm-msg.gone { animation: hm-msg-out 500ms var(--ease-out) forwards; overflow: hidden; }
-@keyframes hm-msg-in { from { opacity: 0; transform: translateY(14px); } }
-@keyframes hm-msg-out { 0% { opacity: 1; max-height: 90px; } 40% { opacity: 0; max-height: 90px; } 100% { opacity: 0; max-height: 0; margin-bottom: -14px; } }
-.hm-msg { display: grid; grid-template-columns: 36px 1fr; gap: 12px; color: #dbdee1; font-size: 14.5px; }
-.hm-msg img { width: 36px; height: 36px; border-radius: 50%; }
-.hm-msg b { display: flex; align-items: center; gap: 6px; font-size: 14.5px; color: #fff; }
-.hm-msg b em { padding: 1px 5px; border-radius: 4px; background: #5865f2; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; }
-.hm-msg u { color: #00a8fc; }
-.hm-emb { margin-top: 6px; padding: 9px 12px; border-inline-start: 4px solid var(--acc); border-radius: 4px; background: #2b2d31; }
-.hm-emb.warn { border-color: #ed4245; }
-.hm-emb span { display: block; font-weight: 700; color: #fff; }
-.hm-emb p, .hm-msg p { margin: 2px 0 0; color: #c4c9ce; }
-.hm-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px !important; }
-.hm-btns i { padding: 5px 12px; border-radius: 4px; background: #4e5058; color: #fff; font-size: 13px; font-style: normal; font-weight: 600; }
-.hm-typing { display: flex; align-items: center; gap: 3px; height: 18px; color: #949ba4; font-size: 12.5px; opacity: 0; transition: opacity 300ms ease; }
-.hm-typing.on { opacity: 1; }
-.hm-typing i { width: 5px; height: 5px; border-radius: 50%; background: #b5bac1; animation: hm-dot 1.2s ease-in-out infinite; }
-.hm-typing i:nth-child(2) { animation-delay: .15s; } .hm-typing i:nth-child(3) { animation-delay: .3s; }
-.hm-typing span { margin-inline-start: 6px; }
-@keyframes hm-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
-
-/* The words: the three outcomes come in one after another; a soft light drifts behind each world. */
-.js .hm-world-txt.reveal .hm-does li { opacity: 0; transform: translateY(8px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--k) * 110ms + 250ms); }
-.js .hm-world-txt.reveal.is-in .hm-does li { opacity: 1; transform: none; }
-.hm-world::before { content: ""; position: absolute; width: min(46vw, 76svh); height: min(46vw, 76svh); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 18%, transparent), transparent); filter: blur(20px); pointer-events: none; animation: hm-drift 18s ease-in-out infinite alternate; }
-.hm-w-hosting::before { right: -8vw; top: 10%; }
-.hm-w-discord::before { left: -8vw; top: 14%; }
-.hm-world-in { position: relative; }
-@keyframes hm-drift { to { transform: translate(-6vw, 8vh) scale(1.12); } }
+/* ---- Services (app/home/Services.tsx): the data center on the left, the community on the right, the ways in between.
+   The pictures end in black, and "lighten" lets the page's own dark through, so they have no edge. */
+.sv { --s: min(58vw, 112svh); position: relative; display: grid; place-items: center; min-height: 100vh; min-height: max(100svh, 480px); overflow: clip; isolation: isolate; background: var(--bg); }
+.sv-side { position: absolute; z-index: -1; top: 50%; width: var(--s); height: var(--s); margin-top: calc(var(--s) / -2); mix-blend-mode: lighten; transition: opacity 500ms ease, filter 500ms ease; -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent); }
+.sv-side img { display: block; width: 100%; height: 100%; }
+.sv-hosting { left: calc(var(--s) * -.07); }
+.sv-discord { --s: min(54vw, 106svh); right: calc(var(--s) * -.08); }
+.sv-mid { position: relative; padding: 0 20px; text-align: center; }
+.sv-mid::before { content: ""; position: absolute; z-index: -1; inset: -30% -14%; background: radial-gradient(closest-side, rgba(7, 11, 20, .82) 35%, transparent); }
+.sv h2 { margin: 0; font-size: clamp(36px, min(4vw, 8.6svh), 92px); line-height: 1.06; font-weight: 800; }
+.sv h2 span { display: block; }
+.sv-go { display: flex; justify-content: center; gap: 14px; margin-top: clamp(24px, 4.4svh, 44px); }
+.sv-go .hm-solid { min-width: min(178px, 14vw); min-height: 52px; white-space: nowrap; }
+.sv-go .hm-solid svg { transition: transform 200ms var(--ease-out); }
+.sv-go .sv-h { --glow: rgba(16, 185, 129, .8); background: #1fc98f; color: #03130d; }
+.sv-go .sv-d { --glow: rgba(88, 101, 242, .9); background: #5865f2; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .sv-go .hm-solid:hover svg { transform: translateX(3px); } }
+.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-hosting, .sv:has(.sv-d:is(:hover, :focus-visible)) .sv-discord { filter: brightness(1.3); }
+.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-discord, .sv:has(.sv-d:is(:hover, :focus-visible)) .sv-hosting { opacity: .35; }
+@media (max-width: 900px) and (orientation: portrait) {
+    /* Upright: the data center above the words, the community below them. */
+    .sv-side { margin: 0; }
+    .sv-hosting { --s: min(140vw, 66svh); top: calc(var(--s) * -.1); left: calc(var(--s) * -.03); }
+    .sv-discord { --s: min(116vw, 60svh); top: auto; bottom: calc(var(--s) * -.12); right: calc(var(--s) * -.05); }
+    .sv-mid { padding-top: 1svh; }
+    .sv h2 { font-size: clamp(32px, min(10.4vw, 5.6svh), 68px); }
+    .sv-go { gap: 10px; margin-top: 20px; }
+    .sv-go .hm-solid { min-width: 0; padding: 0 18px; font-size: 15px; }
+}
+@media (max-width: 350px) { .sv-mid { padding-inline: 8px; } .sv-go { gap: 8px; } .sv-go .hm-solid { padding: 0 12px; font-size: 14px; } }
+@media (prefers-reduced-motion: no-preference) {
+    .sv-discord img { animation: sv-float 7s ease-in-out infinite alternate; }
+    /* The racks at work: two brighter copies, each over other racks, fade in and out in turn. */
+    .sv-hosting::before, .sv-hosting::after { content: ""; position: absolute; inset: 0; background: url(hero/datacenter.webp) 0 0 / 100% 100%; filter: brightness(1.75) saturate(1.15); -webkit-mask-image: linear-gradient(90deg, #000 7%, transparent 10%, transparent 21%, #000 24%, #000 32%, transparent 34%, transparent 40%, #000 42%, #000 47%, transparent 49%); mask-image: linear-gradient(90deg, #000 7%, transparent 10%, transparent 21%, #000 24%, #000 32%, transparent 34%, transparent 40%, #000 42%, #000 47%, transparent 49%); animation: sv-work 3.4s ease-in-out infinite alternate; }
+    .sv-hosting::after { -webkit-mask-image: linear-gradient(90deg, transparent 7%, #000 10%, #000 21%, transparent 24%, transparent 32%, #000 34%, #000 40%, transparent 42%, transparent 47%, #000 49%, #000 62%); mask-image: linear-gradient(90deg, transparent 7%, #000 10%, #000 21%, transparent 24%, transparent 32%, #000 34%, #000 40%, transparent 42%, transparent 47%, #000 49%, #000 62%); animation-delay: -3.4s; }
+    /* The two sides come in from the edges as the section is reached. */
+    @supports (animation-timeline: view()) {
+        .sv { view-timeline: --sv block; }
+        .sv-side { animation: sv-left linear both; animation-timeline: --sv; animation-range: entry 15% entry 92%; }
+        .sv-discord { animation-name: sv-right; }
+        .sv-mid { animation: sv-mid linear both; animation-timeline: --sv; animation-range: entry 45% entry 88%; }
+    }
+}
+@keyframes sv-left { from { transform: translateX(-34%); } }
+@keyframes sv-right { from { transform: translateX(34%); } }
+@keyframes sv-mid { from { opacity: 0; transform: translateY(34px) scale(.96); } }
+@keyframes sv-float { from { transform: translateY(-1.2%); } to { transform: translateY(1.2%); } }
+@keyframes sv-work { 0%, 20% { opacity: 0; } 85%, 100% { opacity: .8; } }
 
 /* ---- Features: two rows that slide opposite ways and pause under the pointer; the ends fade. */
 .hm-feat { padding: 120px 0 130px; overflow: clip; }
@@ -789,19 +762,10 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 
 /* ---- Smaller screens. */
 @media (max-width: 960px) {
-    .hm-world { min-height: 0; padding: 96px 0; }
-    .hm-world-in { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-    .hm-w-discord .hm-world-in > :first-child { order: 0; }
     .hm-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hm-orbit { --s: .72; }
 }
 @media (max-width: 600px) {
-    .hm-does li { font-size: 16.5px; }
-    .hm-scene { padding: 18px; }
-    .hm-node-row { grid-template-columns: minmax(0, 1fr); }
-    .hm-links { display: none; }
-    .hm-feed { height: 300px; }
-    .hm-node-row { margin-top: 12px; }
     .hm-feat { padding: 88px 0 96px; }
     .hm-pill { padding: 10px 16px; font-size: 14.5px; }
     .hm-orbit { --s: .46; }

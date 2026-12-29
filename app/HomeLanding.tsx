@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import {
-    ArrowRight, Bell, Boxes, CalendarClock, Cpu, Database, GitBranch, Globe, KeyRound, Layers, Lock, Music, Gavel,
-    ShieldCheck, Sparkles, Terminal, Ticket, Trophy, UserCog, Users, Wand2, ScrollText, MessageSquareReply, Languages, Globe2,
+    Boxes, CalendarClock, Cpu, Database, GitBranch, Globe, KeyRound, Layers, Lock, Music, ShieldCheck, Sparkles,
+    Terminal, Ticket, Trophy, UserCog, Users, Wand2, ScrollText, MessageSquareReply, Languages, Globe2,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { afterBoot } from './after-boot';
@@ -12,12 +12,12 @@ import TypeOnce from './TypeOnce';
 import Hero from './home/Hero';
 import Marquee from './home/Marquee';
 import Orbit from './home/Orbit';
-import { DiscordScene, HostingScene } from './home/Scenes';
+import Services from './home/Services';
 
-// Robtic's home: about Robtic, then its two services, each in a world of its own, told in what you can do with them.
+// Robtic's home: about Robtic, then its two services and what you can do with them.
 //   hero      the character behind a night city, drawn as the page loads; scrolling sends him down, clears the city and
 //             brings him back holding what Robtic does (home/Hero.tsx);
-//   worlds    Hosting (emerald) and Discord (blurple), each one screen: a promise, three outcomes, a small live scene;
+//   services  one screen: a data center on the left, a Discord community on the right, the way into each between them;
 //   features  everything both can do, in two slow rows moving opposite ways;
 //   account   "One account. Every Robtic service." typed by the scroll, under a half orbit of Robtic characters;
 //   close     one line and the actions, into the FAQ.
@@ -25,17 +25,6 @@ import { DiscordScene, HostingScene } from './home/Scenes';
 
 
 type Item = readonly [LucideIcon, string];
-
-const HOSTING_DOES: Item[] = [
-    [Database, 'Install your data directly with your app'],
-    [GitBranch, 'Deploy from GitHub in one click'],
-    [Bell, 'Get told on Discord when something breaks'],
-];
-const DISCORD_DOES: Item[] = [
-    [Gavel, 'Full moderation system to control your community'],
-    [Trophy, 'Levels and rewards that keep members active'],
-    [Ticket, 'Tickets and support that stay organised'],
-];
 
 const HOSTING_ALL: Item[] = [
     [Boxes, 'Bots, sites and APIs on one canvas'],
@@ -91,39 +80,8 @@ export default function HomeLanding() {
             {/* ------------------------------------------------------------------------------------------- hero */}
             <Hero />
 
-            {/* ----------------------------------------------------------------------------------------- worlds */}
-            <div id="services">
-                <section className="hm-world hm-w-hosting" id="hm-w-hosting" aria-labelledby="hm-hosting">
-                    <div className="wrap hm-world-in">
-                        <div className="hm-world-txt reveal">
-                            <h2 id="hm-hosting">Run your bots, sites and APIs. Always on.</h2>
-                            <ul className="hm-does">
-                                {HOSTING_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
-                            </ul>
-                            <div className="hm-links-row">
-                                <a className="hm-solid" href="/hosting">Explore Hosting <ArrowRight size={16} aria-hidden="true" /></a>
-                                <span className="hm-note">Free for your first month</span>
-                            </div>
-                        </div>
-                        <div className="reveal"><HostingScene /></div>
-                    </div>
-                </section>
-
-                <section className="hm-world hm-w-discord" id="hm-w-discord" aria-labelledby="hm-discord">
-                    <div className="wrap hm-world-in">
-                        <div className="hm-world-txt reveal">
-                            <h2 id="hm-discord">Everything your server needs, ready in minutes.</h2>
-                            <ul className="hm-does">
-                                {DISCORD_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
-                            </ul>
-                            <div className="hm-links-row">
-                                <a className="hm-solid" href="/discord">Explore Discord <ArrowRight size={16} aria-hidden="true" /></a>
-                            </div>
-                        </div>
-                        <div className="reveal"><DiscordScene /></div>
-                    </div>
-                </section>
-            </div>
+            {/* --------------------------------------------------------------------------------------- services */}
+            <Services />
 
             {/* --------------------------------------------------------------------------------------- features */}
             <section className="hm-feat" aria-labelledby="hm-feat-title">
