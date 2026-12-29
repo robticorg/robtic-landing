@@ -6,9 +6,14 @@ import { ORIGIN } from '@/lib/site';
 // "Robtic", "Robtic Hosting" and "Robtic Discord" each find their own landing page, and each link share its own card.
 
 export const SHARE = {
-    home: { url: '/rl/robtic/og/og-home.png', alt: 'Robtic: tools for the people who build on Discord' },
-    hosting: { url: '/rl/robtic/og/og-hosting.png', alt: 'Robtic Hosting: hosting for Discord bots and the apps around them' },
-    discord: { url: '/rl/robtic/og/og-discord.png', alt: 'Robtic Discord: Discord bots, set up from one dashboard' },
+    home: { url: '/rl/robtic/og/card-home.jpg', alt: 'Robtic: build it, run it, all on Robtic' },
+    hosting: { url: '/rl/robtic/og/card-hosting.jpg', alt: 'Robtic Hosting: hosting for Discord bots, sites and APIs' },
+    plans: { url: '/rl/robtic/og/card-plans.jpg', alt: 'Robtic Hosting: plans that grow with your bots' },
+    discord: { url: '/rl/robtic/og/card-discord.jpg', alt: 'Robtic Discord: Discord bots, set up from one dashboard' },
+    faq: { url: '/rl/robtic/og/card-faq.jpg', alt: 'Robtic: questions, answered' },
+    gift: { url: '/rl/robtic/og/card-gift.jpg', alt: 'A gift for you from Robtic Hosting' },
+    claimed: { url: '/rl/robtic/og/card-claimed.jpg', alt: 'This Robtic Hosting gift was claimed' },
+    pay: { url: '/rl/robtic/og/card-pay.jpg', alt: 'Your Robtic payment' },
 } as const;
 
 export function pageMeta({
