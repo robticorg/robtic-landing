@@ -518,6 +518,51 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .dl[data-motion]:not([data-entered]) .dl-hero-txt > *, .dl[data-motion]:not([data-entered]) .dl-stage { opacity: 0; }
 
 /* Buttons: one white pill (the main action), one quiet ghost. */
+/* ---------- Home hero (app/home/Hero.tsx) ----------
+   Everything is sized from the character (--w), and the character from the shorter side of the screen, so the same
+   picture holds on a wide monitor, a low laptop and a tall phone. */
+.hh { --w: min(104vw, calc((100svh - 88px) * 0.891), 1180px); --tint: 74, 144, 255; position: relative; display: grid; justify-items: center; align-items: center; height: 100vh; height: 100svh; min-height: 460px; padding-top: 56px; overflow: hidden; background: var(--bg); isolation: isolate; }
+.hh::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 26%; background: linear-gradient(180deg, transparent, var(--bg) 88%); pointer-events: none; }
+.hh-city { position: absolute; inset: 0; z-index: -1; }
+.hh-side { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+.hh-left { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
+.hh-right { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 62%, transparent); mask-image: linear-gradient(270deg, #000 62%, transparent); }
+.hh-side img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+.hh-left img { object-position: 0 0; transform-origin: 0 100%; }
+.hh-right img { object-position: 100% 0; transform-origin: 100% 100%; }
+.hh-glow { position: absolute; z-index: -1; left: 50%; top: 50%; width: calc(var(--w) * 1.9); height: calc(var(--w) * 1.5); margin: calc(var(--w) * -.82) 0 0 calc(var(--w) * -.95); background: radial-gradient(closest-side, rgba(var(--tint), .2), rgba(var(--tint), .07) 48%, transparent); }
+.hh-stage { position: relative; left: 50%; justify-self: start; margin-left: calc(var(--w) * -.5); width: var(--w); aspect-ratio: 1065 / 1195; }
+.hh-bot { position: absolute; inset: 0; }
+.hh-dark { display: block; width: 100%; height: 100%; }
+.hh-lens { position: absolute; top: 0; left: 0; width: 31%; aspect-ratio: 1; will-change: transform; transform: translate3d(164%, 78%, 0); }
+.hh-glass { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .92), 0 0 0 7px rgba(255, 255, 255, .07), 0 0 60px rgba(var(--tint), .45); }
+.hh-glass img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; will-change: transform; }
+.hh-title { position: absolute; z-index: 2; left: 50%; top: 76%; margin: 0; transform: translate(-50%, -50%); color: #fff; font-size: min(8.6vw, 17.5svh, 210px); font-weight: 800; line-height: .98; letter-spacing: -.035em; text-align: center; white-space: nowrap; text-shadow: 0 2px 40px rgba(7, 11, 20, .9), 0 0 12px rgba(7, 11, 20, .55); }
+@media (orientation: portrait) { .hh-title { font-size: min(9.8vw, 17.5svh); } }
+@media (max-width: 760px) and (orientation: portrait) {
+    .hh { padding-top: 24px; }
+    .hh-title { top: 80%; font-size: min(14.6vw, 104px); }
+    .hh-title span { display: block; }
+    .hh-side img { width: auto; max-width: none; height: 100%; }
+    .hh-left img { margin-left: -22vw; }
+    .hh-right img { float: right; margin-right: -22vw; }
+    .hh-lens { width: 36%; }
+}
+/* The entrance, once: the towers, then the light finds the character's edge, then the words, then the lens opens. */
+.hm[data-motion]:not([data-entered]) :is(.hh-city, .hh-glow, .hh-dark, .hh-title, .hh-glass) { opacity: 0; }
+.hm[data-entered] .hh-city { animation: hh-in 1600ms ease both; }
+.hm[data-entered] .hh-left img { animation: hh-rise 1900ms var(--ease-out) both; }
+.hm[data-entered] .hh-right img { animation: hh-rise 1900ms 90ms var(--ease-out) both; }
+.hm[data-entered] .hh-dark { animation: hh-in 1300ms 350ms ease both; }
+.hm[data-entered] .hh-title { animation: hh-words 900ms 750ms var(--ease-out) both; }
+.hm[data-entered] .hh-glass { animation: hh-open 900ms 1250ms var(--ease-out) both; }
+.hm[data-entered] .hh-glow { animation: hh-in 1800ms 300ms ease both, hh-breathe 9s 2100ms ease-in-out infinite; }
+@keyframes hh-in { from { opacity: 0; } }
+@keyframes hh-rise { from { transform: translateY(5%) scale(1.04); } }
+@keyframes hh-words { from { opacity: 0; transform: translate(-50%, calc(-50% + 26px)); } }
+@keyframes hh-open { from { opacity: 0; transform: scale(.35); } }
+@keyframes hh-breathe { 50% { opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .hh *, .hh-glow { animation: none !important; } }
 .hm-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 .hm-ctas .btn-primary, .hm-solid, .hm-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px;
@@ -531,44 +576,7 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 }
 .hm-ctas .btn-primary:active, .hm-solid:active, .hm-ghost:active { transform: scale(0.97); }
 
-/* ---- Hero: the honeycomb, fading out from the middle; a few cells glow in turn. */
-.hm-hero { --mx: 50%; --my: -400px; position: relative; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--bar) + 40px) 20px 40px; text-align: center; overflow: clip; }
-.hm-hex { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 20%, transparent 78%); mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 20%, transparent 78%); }
-.hm-hex pattern polygon { fill: none; stroke: rgba(120, 170, 255, .13); stroke-width: 1; }
-/* A brighter copy of the honeycomb, seen only in a circle under the pointer. */
-.hm-hex-spot { -webkit-mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000, transparent 75%); mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000, transparent 75%); }
-.hm-hex-spot pattern polygon { stroke: rgba(90, 175, 255, .55); }
-.hm-hex-on { fill: rgba(23, 147, 255, .0); stroke: rgba(23, 147, 255, .0); animation: hm-cell 9s ease-in-out infinite; }
-@keyframes hm-cell { 0%, 70%, 100% { fill: rgba(23, 147, 255, 0); stroke: rgba(23, 147, 255, 0); } 82% { fill: rgba(23, 147, 255, .16); stroke: rgba(80, 170, 255, .55); } }
-.hm-hero-glow { position: absolute; inset: 0; background: radial-gradient(40% 36% at 50% 44%, rgba(23, 147, 255, .2), transparent 70%), linear-gradient(180deg, transparent 70%, var(--bg)); pointer-events: none; }
-.hm-hero-txt { position: relative; max-width: 900px; }
-.hm-title { display: grid; justify-items: center; margin: 0; font-size: clamp(40px, 8.4vw, 116px); line-height: 1; font-weight: 800; }
-.hm-title-lead { background: linear-gradient(100deg, #1793ff 10%, #6fd3ff 50%, #1793ff 90%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hm-sheen 7s ease-in-out infinite; }
-@keyframes hm-sheen { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 /* Two shortcuts at the foot of the hero: one per service, in its own colour. */
-.hm-jump { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 14px; margin-top: 56px; }
-.hm-jump a { --acc: #10b981; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; background: rgba(9, 14, 26, .72); text-align: start; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color 200ms ease, transform 160ms var(--ease-out); }
-.hm-jump a.hm-jump-d { --acc: #5865f2; }
-.hm-jump b { display: block; font-size: 15px; }
-.hm-jump small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
-.hm-jump a > svg { color: var(--muted); transition: transform 200ms var(--ease-out), color 200ms ease; }
-.hm-jump-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: color-mix(in srgb, var(--acc) 18%, transparent); color: color-mix(in srgb, var(--acc) 70%, #fff); }
-@media (hover: hover) and (pointer: fine) {
-    .hm-jump a:hover { border-color: color-mix(in srgb, var(--acc) 50%, transparent); }
-    .hm-jump a:hover > svg { transform: translateX(3px); color: #fff; }
-}
-.hm-jump a:active { transform: scale(0.98); }
-.hm[data-motion]:not([data-entered]) .hm-jump { opacity: 0; }
-.hm[data-entered] .hm-jump { animation: hm-rise 900ms 260ms var(--ease-out) both; }
-/* The morph: two copies on top of each other, melted by the threshold filter. */
-.hm-morph { position: relative; display: block; width: min(92vw, 12ch); height: 1.12em; filter: url(#hm-threshold) blur(0.6px); }
-.hm-morph > span { position: absolute; inset: 0; display: block; white-space: nowrap; }
-.hm-morph-defs { position: absolute; width: 0; height: 0; }
-.hm-hero-txt > p { max-width: 520px; margin: 26px auto 0; color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; text-wrap: balance; }
-.hm[data-motion]:not([data-entered]) .hm-hero-txt > * { opacity: 0; }
-.hm[data-entered] .hm-hero-txt > * { animation: hm-rise 800ms var(--ease-out) both; }
-.hm[data-entered] .hm-hero-txt > :nth-child(2) { animation-delay: 80ms; }
-.hm[data-entered] .hm-hero-txt > :nth-child(3) { animation-delay: 150ms; }
 
 @keyframes hm-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
@@ -707,8 +715,6 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
     .hm-orbit { --s: .72; }
 }
 @media (max-width: 600px) {
-    .hm-hero { padding-bottom: 28px; }
-    .hm-jump { grid-template-columns: minmax(0, 1fr); width: 100%; margin-top: 40px; gap: 10px; }
     .hm-does li { font-size: 16.5px; }
     .hm-scene { padding: 18px; }
     .hm-node-row { grid-template-columns: minmax(0, 1fr); }
@@ -725,7 +731,6 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 
 /* Reduced motion: nothing slides, glows or orbits; one wrapped copy of each row. */
 @media (prefers-reduced-motion: reduce) {
-    .hm-hex-on, .hm-live i, .hm-title-lead, .hm-world::before, .hm-typing i { animation: none; }
     .hm-mq { flex-wrap: wrap; justify-content: center; }
     .hm-mq-track { flex-wrap: wrap; justify-content: center; animation: none; }
     .hm-mq-track[aria-hidden] { display: none; }

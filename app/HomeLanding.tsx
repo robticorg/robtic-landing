@@ -9,21 +9,19 @@ import type { LucideIcon } from 'lucide-react';
 import { afterBoot } from './after-boot';
 import HeroCta from './HeroCta';
 import TypeOnce from './TypeOnce';
-import Hexagons from './home/Hexagons';
-import MorphTitle from './home/MorphTitle';
+import Hero from './home/Hero';
 import Marquee from './home/Marquee';
 import Orbit from './home/Orbit';
 import { DiscordScene, HostingScene } from './home/Scenes';
 
 // Robtic's home: about Robtic, then its two services, each in a world of its own, told in what you can do with them.
-//   hero      a honeycomb background and a title that morphs "Your Life" ⇄ "Your Community";
+//   hero      the character in the dark between two rows of towers, one line of words (home/Hero.tsx);
 //   worlds    Hosting (emerald) and Discord (blurple), each one screen: a promise, three outcomes, a small live scene;
 //   features  everything both can do, in two slow rows moving opposite ways;
 //   account   "One account. Every Robtic service." typed by the scroll, under a half orbit of Robtic characters;
 //   close     one line and the actions, into the FAQ.
 // Everything shows without JavaScript; reduced motion stops the morph, the rows and the orbit.
 
-const MORPHS = ['Your Life', 'Your Community'];
 
 type Item = readonly [LucideIcon, string];
 
@@ -70,8 +68,6 @@ const ACCOUNT_POINTS = [
     { icon: ShieldCheck, t: 'Secure', d: 'Two-factor, passkeys and your devices list.' },
 ];
 
-// The few honeycomb cells that glow in turn, around (not under) the title.
-const LIT: Array<[number, number]> = [[3, 2], [6, 5], [9, 1], [13, 6], [17, 2], [20, 5], [24, 1], [27, 4], [31, 2], [34, 6], [2, 8], [29, 8]];
 
 function Pill({ item: [Icon, text] }: { item: Item }) {
     return <span className="hm-pill"><Icon size={16} aria-hidden="true" />{text}</span>;
@@ -85,55 +81,14 @@ export default function HomeLanding() {
         if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         el.dataset.motion = 'on';
         // The hero's entrance plays once the eye loading screen has gone, so it's seen.
-        // The honeycomb lights up under the pointer (a mouse only; touch has nothing to follow).
-        const hero = el.querySelector<HTMLElement>('.hm-hero')!;
-        let frame = 0;
-        const move = (e: PointerEvent) => {
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-                frame = 0;
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                hero.style.setProperty('--my', `${e.clientY - r.top}px`);
-            });
-        };
-        const leave = () => { hero.style.removeProperty('--mx'); hero.style.removeProperty('--my'); };
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-            hero.addEventListener('pointermove', move, { passive: true });
-            hero.addEventListener('pointerleave', leave);
-        }
         const stop = afterBoot(() => { el.dataset.entered = 'on'; });
-        return () => { stop(); cancelAnimationFrame(frame); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); };
+        return stop;
     }, []);
 
     return (
         <div className="hm" ref={root}>
             {/* ------------------------------------------------------------------------------------------- hero */}
-            <section className="hm-hero" aria-labelledby="hm-title">
-                <Hexagons lit={LIT} />
-                <Hexagons className="hm-hex-spot" />
-                <div className="hm-hero-glow" aria-hidden="true" />
-                <div className="hm-hero-txt">
-                    <MorphTitle id="hm-title" lead="RobTic" texts={MORPHS} />
-                    <p>Hosting for your apps and bots for your server. One account for both.</p>
-                    <div className="hm-ctas">
-                        <HeroCta label="Create your Robtic account" href="/auth/register" signedInLabel="Choose a service" signedInHref="#services" />
-                        <a className="hm-ghost" href="#services">See the services</a>
-                    </div>
-                </div>
-                <nav className="hm-jump" aria-label="The services">
-                    <a href="#hm-w-hosting" className="hm-jump-h">
-                        <span className="hm-jump-ic"><Boxes size={18} aria-hidden="true" /></span>
-                        <span><b>Robtic Hosting</b><small>Bots, sites and APIs, always on</small></span>
-                        <ArrowRight size={16} aria-hidden="true" />
-                    </a>
-                    <a href="#hm-w-discord" className="hm-jump-d">
-                        <span className="hm-jump-ic"><Gavel size={18} aria-hidden="true" /></span>
-                        <span><b>Robtic Discord</b><small>Bots that run your server for you</small></span>
-                        <ArrowRight size={16} aria-hidden="true" />
-                    </a>
-                </nav>
-            </section>
+            <Hero />
 
             {/* ----------------------------------------------------------------------------------------- worlds */}
             <div id="services">
