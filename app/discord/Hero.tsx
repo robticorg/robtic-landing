@@ -3,12 +3,13 @@
 import { useEffect, useRef } from 'react';
 import { useEyes } from '../home/eyes';
 import Keeper, { KEEPER_EYES } from './Keeper';
+import { CITY, Layer } from './Night';
 import { NAME, NAME_BOX } from '../robtic-name';
 import { EYES, LINES, OUTLINE, SIZE } from './robot-lines';
 import { useScene } from '../home/scene';
 
 // Robtic Discord's opening: the character stands behind the city, and its eyes follow the visitor.
-//   layers   the sky with the moon, the name as a giant faint outline, the character, then the city as its own cut-out picture: whatever stands
+//   layers   the sky with the moon (Night.tsx, behind the whole page), the name as a giant faint outline, the character, then the city as its own cut-out picture: whatever stands
 //            in front of the character simply covers it.
 //   opening  this page's loading screen is this same character, drawn line by line (html[data-intro="draw"], set in
 //            app/layout.tsx before the first paint). When the drawing and the pictures are ready it turns to "open":
@@ -22,15 +23,6 @@ const WAIT = 4500; // the drawing never waits longer than this for slow pictures
 
 const HERO_EYES = { bot: '.hh-bot', pupil: '.hh-pupil', lid: '.hh-eye', reach: 25, middle: [0.48, 0.4] } as const;
 
-function Layer({ name, size }: { name: 'sky' | 'city'; size: readonly [number, number, number, number] }) {
-    return (
-        <picture className={`hh-layer hh-${name}`} aria-hidden="true">
-            <source media="(orientation: portrait)" srcSet={`${ART}/${name}-tall.webp`} width={size[2]} height={size[3]} />
-            <img src={`${ART}/${name}-wide.webp`} alt="" width={size[0]} height={size[1]} fetchPriority="high" />
-        </picture>
-    );
-}
-
 export default function Hero({ addHref }: { addHref: string }) {
     const root = useRef<HTMLElement>(null);
     useScene(root);
@@ -42,7 +34,7 @@ export default function Hero({ addHref }: { addHref: string }) {
         const open = () => { if (html.dataset.intro === 'draw') html.dataset.intro = 'open'; };
         if (window.scrollY > window.innerHeight / 2) { open(); return; } // refreshed further down the page
         const drawn = Promise.all(hero.querySelector('.hh-lines')!.getAnimations({ subtree: true }).map((a) => a.finished));
-        const loaded = Promise.all([...hero.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
+        const loaded = Promise.all([...hero.parentElement!.querySelectorAll<HTMLImageElement>(':is(.nt-sky, .hh) img')].map((i) => i.decode().catch(() => {})));
         const late = window.setTimeout(open, WAIT);
         Promise.all([drawn, loaded]).then(open, open);
         return () => window.clearTimeout(late);
@@ -56,7 +48,6 @@ export default function Hero({ addHref }: { addHref: string }) {
         <section className="hh" ref={root} aria-labelledby="hh-title">
             <div className="hh-pin">
                 <div className="hh-view">
-                    <div className="hh-sky-in"><Layer name="sky" size={[1920, 1086, 900, 1592]} /></div>
                     <div className="hh-stage">
                         <h1 id="hh-title" className="hh-title">
                             <svg viewBox={NAME_BOX.join(' ')} role="img" aria-label="RobTic Discord">
@@ -91,7 +82,7 @@ export default function Hero({ addHref }: { addHref: string }) {
                             </svg>
                         </div>
                     </div>
-                    <div className="hh-away"><Layer name="city" size={[2560, 1448, 1080, 1910]} /></div>
+                    <div className="hh-away"><Layer name="city" size={CITY} /></div>
                 </div>
                 <Keeper addHref={addHref} />
             </div>

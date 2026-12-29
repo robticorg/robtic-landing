@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { ListMusic, Pause, ShieldCheck, SkipForward, Ticket } from 'lucide-react';
 import { D, Msg, step } from '../home/cards';
 
-// The first thing in the square: one server, five channels, and in each one a Robtic bot at its work. The bots are
+// The first thing after the opening: one server, five channels, and in each one a Robtic bot at its work. The bots are
 // clicked, never timed; a channel's messages come in once when it opens.
 
 const TOP = [['m-1', 'Lina', '420'], ['m-4', 'Yusuf', '340'], ['m-2', 'Omar', '215']] as const;

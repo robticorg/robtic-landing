@@ -368,8 +368,8 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .rx-ds-profile .pav img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
 /* ======================================================================================================== discord (dl)
-   Robtic Discord's page (app/discord/DiscordLanding.tsx): its opening, then the town's square (.rm) with the bots at
-   work, the dashboard, the steps and the last line. */
+   Robtic Discord's page (app/discord/DiscordLanding.tsx): its opening, then the bots at work, the dashboard, the steps
+   and the last line, all under one sky (.nt). */
 .dl { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
 .dl-add { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #fff; color: #070b14; font-weight: 700; font-size: 16px; box-shadow: 0 10px 30px -12px rgba(23, 147, 255, .7); transition: transform 160ms var(--ease-out), box-shadow 200ms ease; }
 @media (hover: hover) and (pointer: fine) { .dl-add:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -14px rgba(23, 147, 255, .85); } }
@@ -378,13 +378,12 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 /* ---------- The Discord page's opening (app/discord/Hero.tsx) ----------
    The name and the character stand on the bottom of the screen, both sized from the screen's height and width, so
    nothing is cut on a low laptop, a tall phone or a wide monitor. */
-.hh { --h: max(100svh, 460px); --f: min(24vw, calc(var(--h) * .38)); --lap: -.25; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; background: var(--bg); isolation: isolate; }
+.hh { --h: max(100svh, 460px); --f: min(24vw, calc(var(--h) * .38)); --lap: -.25; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; isolation: isolate; }
 .hh-view { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
-.hh-view::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
+.hh-away::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
 /* The sky starts under the top bar's middle, so the moon never sits behind its buttons. */
 .hh-layer { position: absolute; inset: 40px 0 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 90px); mask-image: linear-gradient(180deg, transparent, #000 90px); }
 .hh-layer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.hh-sky-in { position: absolute; inset: 0; }
 .hh-away { position: absolute; z-index: 3; inset: 0; transform-origin: 50% 100%; pointer-events: none; }
 .hh-city img { object-position: 50% 100%; }
 .hh-stage { position: absolute; left: 0; right: 0; bottom: var(--foot); display: flex; flex-direction: column; align-items: center; }
@@ -418,7 +417,7 @@ html[data-intro="draw"] :is(.hh-layer, .hh-title, .hh-body, .hh-eyes) { opacity:
 html[data-intro="draw"] .hh-title { visibility: hidden; } /* the scene sets its opacity: only the character is drawn while loading */
 html[data-intro="draw"] .bar { opacity: 0; }
 html[data-intro="draw"] .hh-bot::before { opacity: 0; }
-html[data-intro="draw"] .hh-view::after { opacity: 0; }
+html[data-intro="draw"] .hh-away::after { opacity: 0; }
 html[data-intro="draw"] .hh-lines { opacity: 1; }
 html:is([data-intro="draw"], [data-intro="open"]) .hh-lines > * { stroke-dasharray: 1 1.2; animation: hh-draw 900ms calc(650ms + var(--i, 0) * 26ms) cubic-bezier(.45, 0, .2, 1) both; }
 html:is([data-intro="draw"], [data-intro="open"]) .hh-lines .o { animation-duration: 1900ms; animation-delay: 100ms; }
@@ -498,7 +497,9 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 @keyframes hk-float { from { transform: translateY(-2.5%); } to { transform: translateY(2.5%); } }
 @keyframes hk-dot { 0%, 60%, 100% { opacity: .62; } 30% { opacity: 0; } }
 .hk-words .dl-add { margin-top: calc(var(--h) * .024); }
-@media (prefers-reduced-motion: no-preference) { .js .hh + .rm { position: relative; z-index: 1; margin-top: -110vh; margin-top: -110svh; } }
+.nt-art { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent); mask-image: linear-gradient(180deg, #000 84%, transparent); }
+.nt-sky, .nt-city { position: absolute; inset: 0; } .nt-city { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .js .hh + .hl { z-index: 1; margin-top: -70vh; margin-top: -70svh; } }
 
 /* The bots at work (app/discord/Talk.tsx): who, then their channel. */
 .dt-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
@@ -530,7 +531,8 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 
 /* The dashboard (app/discord/Dashboard.tsx) and the steps (app/discord/Steps.tsx): what is only theirs. */
 @media (min-width: 1181px) { .dd .ft-discord .ft-big { grid-column: 1 / 3; } }
-.dl .rh-close h2 { max-width: none; font-size: clamp(40px, 6.3vw, 104px); }
+.dl .rh-close h2 { max-width: none; font-size: clamp(38px, 5.2vw, 96px); }
+.dl .dt::before { display: none; }
 .dd-say { display: grid; gap: 12px; width: 100%; } .dd-say p { justify-self: start; margin: 0; padding: 12px 17px; border-radius: 17px 17px 17px 5px; background: linear-gradient(180deg, #2b3270, #1e2352); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 22px 36px -18px #000; font-size: 16px; font-weight: 600; } .dd-say p + p { justify-self: end; border-radius: 17px 17px 5px 17px; background: linear-gradient(180deg, #7079ee, #4e55c4); }
 .dd-own .ft-swap > * { gap: 13px; font-size: 17px; color: #fff; } .dd-own img { width: 54px; height: 54px; border-radius: 50%; }
 .dd-doc { gap: 13px; } .dd-doc p svg { color: #aab1ff; } .dd-doc > i { height: 9px; border-radius: 9px; background: rgba(200, 210, 255, .22); }

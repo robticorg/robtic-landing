@@ -37,7 +37,7 @@ export default function HostingLanding({ appHref, plans }: { appHref: string; pl
             {/* -------------------------------------------------------------------------------------------- hero */}
             <House appHref={appHref} />
 
-            <Room art="hall">
+            <Room>
                 <Bring />
 
                 <Runs />
