@@ -1146,3 +1146,11 @@ button.rhp-btn[disabled] { opacity: .6; cursor: default; transform: none; }
 .tw-pin[data-pin][data-done] .rh-ctas, .tw-pin[data-pin] .rh-ctas:focus-within { opacity: 1; transform: none; pointer-events: auto; }
 .tw-stick { display: grid; justify-items: center; }
 @media (max-width: 600px) { .tw-pin[data-pin] { height: 240vh; } }
+
+/* ---- Winter (lib/season.ts sets data-season on the page): the same pictures with their winter twins, and the snow. */
+[data-season="winter"] .sv-clouds { background-image: url(winter/isles-wide.webp); }
+[data-season="winter"] .ft-isle { background-image: url(winter/isle-hosting.webp); }
+[data-season="winter"] .ft-hello { background: linear-gradient(180deg, rgba(20, 22, 62, .1), rgba(14, 16, 46, .88) 62%), url(winter/isle-discord.webp) 70% 42% / 210%; }
+[data-season="winter"] .ft-discord .ft-isle { background-image: url(winter/isle-discord.webp); }
+@media (max-width: 900px) and (orientation: portrait) { [data-season="winter"] .sv-clouds { background-image: url(winter/isles-tall.webp); } }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

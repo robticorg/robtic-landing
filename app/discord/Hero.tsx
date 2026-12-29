@@ -7,6 +7,7 @@ import { CITY, Layer } from './Night';
 import { NAME, NAME_BOX } from '../robtic-name';
 import { EYES, LINES, OUTLINE, SIZE } from './robot-lines';
 import { useScene } from '../home/scene';
+import { art } from '@/lib/season';
 
 // Robtic Discord's opening: the character stands behind the city, and its eyes follow the visitor.
 //   layers   the sky with the moon (Night.tsx, behind the whole page), the name as a giant faint outline, the character, then the city as its own cut-out picture: whatever stands
@@ -55,7 +56,7 @@ export default function Hero({ addHref }: { addHref: string }) {
                             </svg>
                         </h1>
                         <div className="hh-bot" aria-hidden="true">
-                            <div className="hh-body"><img src={`${ART}/robot.webp`} alt="" width={SIZE.w} height={SIZE.h} fetchPriority="high" /></div>
+                            <div className="hh-body"><img src={art(`${ART}/robot.webp`)} alt="" width={SIZE.w} height={SIZE.h} fetchPriority="high" /></div>
                             <svg className="hh-eyes" viewBox={box}>
                                 <defs>
                                     <radialGradient id="hh-halo"><stop offset=".62" stopColor="#cfe6ff" stopOpacity=".5" /><stop offset="1" stopColor="#5aa8ff" stopOpacity="0" /></radialGradient>

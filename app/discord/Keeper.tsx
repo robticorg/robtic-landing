@@ -1,4 +1,5 @@
 import Add from './Add';
+import { art } from '@/lib/season';
 
 // The second half of the opening: the city is gone and the character holds what the bots do, a shield over one hand and
 // a chat over the other. The scroll moves it (home/scene.ts); with reduced motion it is a still picture under the hero.
@@ -23,8 +24,8 @@ export default function Keeper({ addHref }: { addHref: string }) {
             </div>
             <div className="hk-robot" aria-hidden="true">
                 <picture>
-                    <source media="(orientation: portrait)" srcSet={`${ART}/${ROBOTS[1].file}.webp`} width={ROBOTS[1].w} height={ROBOTS[1].h} />
-                    <img className="hk-body" src={`${ART}/${ROBOTS[0].file}.webp`} alt="" width={ROBOTS[0].w} height={ROBOTS[0].h} />
+                    <source media="(orientation: portrait)" srcSet={art(`${ART}/${ROBOTS[1].file}.webp`)} width={ROBOTS[1].w} height={ROBOTS[1].h} />
+                    <img className="hk-body" src={art(`${ART}/${ROBOTS[0].file}.webp`)} alt="" width={ROBOTS[0].w} height={ROBOTS[0].h} />
                 </picture>
                 {ROBOTS.map((r) => (
                     <svg key={r.name} className={`hk-eyes hk-${r.name}`} viewBox={`0 0 ${r.w} ${r.h}`}>

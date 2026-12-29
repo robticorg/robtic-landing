@@ -5,6 +5,8 @@ import { ArrowRight } from 'lucide-react';
 import HeroCta from '../HeroCta';
 import Sitter from '../Sitter';
 import { useHouse } from '../home/scene';
+import { art } from '@/lib/season';
+import Snow from '../Snow';
 
 // The top of the Hosting page: the data center on its island, from the same painted night as the home page.
 //   layers   the painting with every light off; over it the lit painting once per floor, each cut to its floor
@@ -19,8 +21,8 @@ const FLOORS = [1, 2, 3, 4, 5];
 
 const Paint = ({ lit = false, className = '' }: { lit?: boolean; className?: string }) => (
     <picture className={`hs-paint ${className}`}>
-        <source media={TALL} srcSet={`${ART}/house-tall${lit ? '-lit' : ''}.webp`} />
-        <img src={`${ART}/house-wide${lit ? '-lit' : ''}.webp`} alt="" fetchPriority={lit ? 'auto' : 'high'} />
+        <source media={TALL} srcSet={art(`${ART}/house-tall${lit ? '-lit' : ''}.webp`)} />
+        <img src={art(`${ART}/house-wide${lit ? '-lit' : ''}.webp`)} alt="" fetchPriority={lit ? 'auto' : 'high'} />
     </picture>
 );
 
@@ -36,6 +38,7 @@ export default function House({ appHref }: { appHref: string }) {
                         {FLOORS.map((n) => <Paint key={n} lit className={`hs-lit hs-f${n}`} />)}
                         <div className="hs-roof"><Sitter /></div>
                     </div>
+                    <Snow />
                 </div>
                 <div className="hs-words">
                     <h1 id="rh-title">Hosting for Discord bots and the apps around them.</h1>

@@ -2,6 +2,8 @@
 
 import { useRef } from 'react';
 import { useDoor } from './scene';
+import { art } from '@/lib/season';
+import Snow from '../Snow';
 
 // One account: a door between the two islands of the section above, in the same painted night.
 //   layers   the scene with the door shut and every light off; over it the lit scene three times, each with a wider
@@ -15,8 +17,8 @@ const TALL = '(max-width: 900px) and (orientation: portrait)';
 
 const Paint = ({ lit = false, className = '' }: { lit?: boolean; className?: string }) => (
     <picture className={`ac-paint ${className}`}>
-        <source media={TALL} srcSet={`${ART}/gate-tall${lit ? '-lit' : ''}.webp`} />
-        <img src={`${ART}/gate-wide${lit ? '-lit' : ''}.webp`} alt="" loading="lazy" decoding="async" />
+        <source media={TALL} srcSet={art(`${ART}/gate-tall${lit ? '-lit' : ''}.webp`)} />
+        <img src={art(`${ART}/gate-wide${lit ? '-lit' : ''}.webp`)} alt="" loading="lazy" decoding="async" />
     </picture>
 );
 
@@ -34,6 +36,7 @@ export default function Account() {
                         <Paint lit className="ac-lit ac-l3" />
                         <i className="ac-glow" />
                     </div>
+                    <Snow />
                 </div>
                 <div className="ac-words">
                     <h2 id="ac-title">One account. <span>Every Robtic service.</span></h2>
