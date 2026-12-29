@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ORIGIN } from '@/lib/site';
+import { SHARE } from '@/lib/seo';
 import GiftView from './GiftView';
 
 // robtic.org/gift/<code>: a hosting gift made in Admin → Gifts. The box opens, the ticket rises, and a signed-in
@@ -10,8 +11,8 @@ import GiftView from './GiftView';
 const PANEL_API_ORIGIN = (process.env.PANEL_API_ORIGIN || ORIGIN).replace(/\/$/, '');
 const CODE = /^RB-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/;
 
-const OPEN = { url: '/rl/robtic/gift-og.png', width: 1200, height: 630, alt: 'A gift for you from Robtic Hosting' };
-const CLAIMED = { url: '/rl/robtic/gift-og-claimed.png', width: 1200, height: 630, alt: 'This Robtic Hosting gift was claimed' };
+const OPEN = { ...SHARE.gift, width: 1200, height: 630 };
+const CLAIMED = { ...SHARE.claimed, width: 1200, height: 630 };
 
 /** All claimed? Asked once a minute at most per gift; anything unexpected keeps the normal picture. */
 async function claimed(code: string): Promise<boolean> {

@@ -8,12 +8,13 @@ import Sitter from './Sitter';
 import { NAME, NAME_BOX } from './robtic-name';
 import SiteNav from './SiteNav';
 import { asset } from '@/lib/asset';
+import { SHARE } from '@/lib/seo';
 
 import { SignInLink } from './SignInLink';
 const DESCRIPTION =
     'Robtic makes tools for people who build and run Discord communities: Robtic Hosting runs your own Discord bots, ' +
     'websites and APIs from the browser, and Robtic Discord adds ready-made bots with a web dashboard. One account for both.';
-const IMAGE = `${ORIGIN}/rl/robtic/icon-512.png`;
+const IMAGE = `${ORIGIN}${SHARE.home.url}`;
 
 const BASE_METADATA: Metadata = {
     metadataBase: new URL(ORIGIN),
@@ -31,9 +32,9 @@ const BASE_METADATA: Metadata = {
     },
     openGraph: {
         type: 'website', siteName: 'Robtic', locale: 'en_US', title: 'Robtic', description: DESCRIPTION,
-        url: `${ORIGIN}/`, images: [{ url: IMAGE, width: 512, height: 512, alt: 'The Robtic robot' }],
+        url: `${ORIGIN}/`, images: [{ url: IMAGE, width: 1200, height: 630, alt: SHARE.home.alt }],
     },
-    twitter: { card: 'summary', title: 'Robtic', description: DESCRIPTION, images: [IMAGE] },
+    twitter: { card: 'summary_large_image', title: 'Robtic', description: DESCRIPTION, images: [IMAGE] },
 };
 
 // The share picture can be changed in the admin console (Landing -> Images); the robot is the default.

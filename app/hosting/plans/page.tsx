@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
         'Robtic plans and prices: Personal (free for the first month), Developers, Servers, Communities, Team ' +
         'and Org, with their memory, CPU, storage and databases.',
     path: '/hosting/plans',
-    share: SHARE.hosting,
+    share: SHARE.plans,
 });
 
 export default async function PlansPage() {
