@@ -522,7 +522,7 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
    The name and the character stand on the bottom of the screen, both sized from the screen's height and width, so
    nothing is cut on a low laptop, a tall phone or a wide monitor. */
 .hh { --h: max(100svh, 460px); --f: min(25vw, calc(var(--h) * .43)); --lap: -.27; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; background: var(--bg); isolation: isolate; }
-.hh-view { position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
+.hh-view { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
 .hh-view::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
 /* The sky starts under the top bar's middle, so the moon never sits behind its buttons. */
 .hh-layer { position: absolute; inset: 40px 0 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 90px); mask-image: linear-gradient(180deg, transparent, #000 90px); }
@@ -597,9 +597,7 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 .hk-robot { position: absolute; z-index: 2; left: 50%; bottom: 0; width: var(--rw); margin-left: calc(var(--rw) / -2); aspect-ratio: 1600 / 1051; }
 .hk-body { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(180deg, #000 87%, transparent 99%); mask-image: linear-gradient(180deg, #000 87%, transparent 99%); }
 .hk-eyes { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hk-pupil { transition: transform 550ms cubic-bezier(.3, 0, .2, 1); }
-[data-look="server"] .hk-pupil { transform: translate(-25px, 8px); }
-[data-look="chat"] .hk-pupil { transform: translate(25px, 8px); }
+.hk-tall { display: none; }
 .hk-thing { position: absolute; width: 24%; bottom: 38%; transform-origin: 50% 100%; }
 .hk-server { left: -1.5%; }
 .hk-chat { right: -3%; width: 26.5%; }
@@ -612,15 +610,22 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 .hk-l1 { left: -1.5%; }
 .hk-l2 { right: -1.5%; }
 @media (orientation: portrait) {
-    .hk { --rw: min(100vw, calc(var(--h) * .5)); }
-    .hk-words { height: calc(var(--h) - 76px - var(--rw) * 1.3); }
+    /* Upright screens: his hands are in front of him, so both things stand in them and he can be much bigger. */
+    .hk { --rw: min(88vw, calc(var(--h) * .44)); }
+    .hk::after { height: 5%; }
+    .hk-words { height: calc(var(--h) * .97 - 76px - var(--rw) * 1.4); }
     .hk-words h2 { font-size: clamp(27px, min(9vw, calc(var(--h) * .05)), 64px); }
     .hk-words p { font-size: clamp(15px, calc(var(--h) * .02), 22px); }
-    .hk-robot { bottom: 5%; }
-    .hk-thing { bottom: 95%; }
-    .hk-server { left: 2%; width: 38%; }
-    .hk-chat { right: 1%; width: 43%; }
-    .hk-light { height: 74%; background: radial-gradient(42% 60% at 50% 96%, rgba(120, 235, 255, .7), rgba(60, 160, 255, .22) 45%, transparent); }
+    .hk-robot { bottom: 3%; aspect-ratio: 1080 / 1509; }
+    .hk-body { -webkit-mask-image: linear-gradient(180deg, #000 94%, transparent); mask-image: linear-gradient(180deg, #000 94%, transparent); }
+    .hk-wide { display: none; }
+    .hk-tall { display: block; }
+    .hk-thing { bottom: 14.5%; }
+    .hk-server { left: 0; width: 36%; }
+    .hk-chat { right: -4%; width: 42%; }
+    .hk-light { bottom: 8%; width: 38%; height: 16%; }
+    .hk-l1 { left: 0; }
+    .hk-l2 { right: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
     .js .hh { height: 450vh; height: calc(var(--h) * 4.5); }
@@ -632,14 +637,12 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
     .hk-chat .hk-float { animation-duration: 6.2s; animation-delay: -2s; }
     .hk-server circle { animation: hk-led 3.7s steps(1) infinite; }
     .hk-chat circle { animation: hk-dot 1.5s ease-in-out infinite; }
-    .hk-lid { animation: hk-blink 5.2s 1s infinite; }
 }
 @media not (prefers-reduced-motion: no-preference) { .hk-words { display: flex; justify-content: center; gap: 32px; } .hk-words > * { flex: 1; max-width: 340px; } .hk-words h2 { font-size: 26px; } .hk-words p { font-size: 15px; } }
-@media not (prefers-reduced-motion: no-preference) { @media (orientation: portrait) { .hk { height: auto; min-height: 0; padding-top: 40px; } .hk-words { position: static; height: auto; flex-direction: column; } .hk-robot { position: relative; margin-top: calc(var(--rw) * .72); } } }
+@media not (prefers-reduced-motion: no-preference) { @media (orientation: portrait) { .hk { height: auto; min-height: 0; padding-top: 40px; } .hk-words { position: static; height: auto; flex-direction: column; } .hk-robot { position: relative; margin-top: 24px; } } }
 @keyframes hk-float { from { transform: translateY(-2.5%); } to { transform: translateY(2.5%); } }
 @keyframes hk-led { 0%, 100% { opacity: 0; } 62% { opacity: .75; } 70% { opacity: 0; } }
 @keyframes hk-dot { 0%, 60%, 100% { opacity: .62; } 30% { opacity: 0; } }
-@keyframes hk-blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.06); } }
 
 .hm-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 .hm-ctas .btn-primary, .hm-solid, .hm-ghost {

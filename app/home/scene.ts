@@ -52,8 +52,9 @@ export function useScene(root: RefObject<HTMLElement | null>) {
                 w.style.opacity = String(come * (1 - go));
                 w.style.transform = `translate3d(0, ${(1 - come) * 26 - go * 22}px, 0)`;
             });
-            // Where he looks: at the server, at the chat, then at the visitor.
-            el.dataset.look = u < 1.42 ? '' : u < 2.08 ? 'server' : u < 2.86 ? 'chat' : '';
+            // Which thing is appearing right now: his eyes go to it (home/eyes.ts).
+            const look = u > 1.45 && u < 1.9 ? 'server' : u > 2.1 && u < 2.55 ? 'chat' : '';
+            if ((el.dataset.look ?? '') !== look) el.dataset.look = look;
         };
         const tick = (now: number) => {
             const k = 1 - Math.exp(-Math.min(0.05, (now - last) / 1000) * 9);
