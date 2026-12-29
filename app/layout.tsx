@@ -9,6 +9,7 @@ import { NAME, NAME_BOX } from './robtic-name';
 import SiteNav from './SiteNav';
 import { asset } from '@/lib/asset';
 import { SHARE } from '@/lib/seo';
+import { SEASON } from '@/lib/season';
 
 import { SignInLink } from './SignInLink';
 const DESCRIPTION =
@@ -88,7 +89,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ],
     };
     return (
-        <html lang="en" className="js" suppressHydrationWarning>
+        <html lang="en" className="js" data-season={SEASON} suppressHydrationWarning>
             <head>
                 <link
                     rel="stylesheet"

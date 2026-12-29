@@ -3,6 +3,8 @@
 import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useIslands } from './scene';
+import { art } from '@/lib/season';
+import Snow from '../Snow';
 
 // The top of the home page: Robtic's two services in one painted night, the data center's island on the left, the Discord town's on the right, one
 // line and the two ways in under the same moon.
@@ -15,8 +17,8 @@ const TALL = '(max-width: 900px) and (orientation: portrait)';
 
 const Paint = ({ name, end = '', className }: { name: string; end?: string; className: string }) => (
     <picture className={className}>
-        <source media={TALL} srcSet={`${ART}/${name}-tall${end}.webp`} />
-        <img src={`${ART}/${name}-wide${end}.webp`} alt="" fetchPriority="high" />
+        <source media={TALL} srcSet={art(`${ART}/${name}-tall${end}.webp`)} />
+        <img src={art(`${ART}/${name}-wide${end}.webp`)} alt="" fetchPriority="high" />
     </picture>
 );
 
@@ -45,6 +47,7 @@ export default function Services() {
                     <Paint name="isles" end="-lit" className="sv-paint sv-lit sv-left" />
                     <Paint name="isles" end="-lit" className="sv-paint sv-lit sv-right" />
                 </div>
+                <Snow />
             </div>
         </section>
     );

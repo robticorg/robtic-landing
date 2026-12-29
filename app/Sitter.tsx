@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useEyes } from './home/eyes';
+import { art } from '@/lib/season';
 
 // The Robtic character sitting on the T of the footer's name. Same live eyes as at the top of the home page
 // (home/eyes.ts): they follow the mouse, look around and blink. The picture has no eyes of its own.
@@ -20,7 +21,7 @@ export default function Sitter() {
     return (
         <span ref={root}>
             <span className="sitter">
-                <img src="/rl/robtic/site/robot-sit.webp" alt="" width={W} height={H} loading="lazy" onLoad={() => setHere(true)} />
+                <img src={art('/rl/robtic/site/robot-sit.webp')} alt="" width={W} height={H} loading="lazy" onLoad={() => setHere(true)} />
                 <svg viewBox={`0 0 ${W} ${H}`} style={{ opacity: here ? 1 : 0 }}>
                     {EYES.map(([x, y, rx, ry]) => (
                         <g key={x} transform={`translate(${x} ${y})`}>

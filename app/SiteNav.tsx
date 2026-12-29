@@ -10,6 +10,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { art } from '@/lib/season';
 import {
     Server,
     Gamepad2,
@@ -98,7 +99,7 @@ export default function SiteNav({
             card: {
                 title: 'One account, every platform',
                 text: 'Hosting, servers and Discord bots — all run from the same Robtic account.',
-                img: '/rl/robtic/site/robot-sitting.webp?v=2',
+                img: art('/rl/robtic/site/robot-sitting.webp?v=2'),
             },
         },
         {
@@ -123,7 +124,7 @@ export default function SiteNav({
             card: {
                 title: 'Build with the community',
                 text: 'Docs, live status and an active Discord — everything to get going on Robtic.',
-                img: '/rl/robtic/site/robot-peek.webp?v=2',
+                img: art('/rl/robtic/site/robot-peek.webp?v=2'),
             },
         },
     ];
