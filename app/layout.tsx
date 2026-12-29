@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { ORIGIN, PANEL_URL, SOCIAL_ICONS } from '@/lib/site';
 import { getSiteData, resolveContact, resolveSocials } from '@/lib/site-data';
 import AuthActions from './AuthActions';
+import Sitter from './Sitter';
 import SiteNav from './SiteNav';
 import { asset } from '@/lib/asset';
 
@@ -192,7 +193,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                         </div>
                     </div>
                     <div className="mark-wrap" aria-hidden="true">
-                        <span className="mark">Rob<span className="t">T<img className="sitter" src="/rl/robtic/site/robot-sitting.webp" alt="" /></span>ic</span>
+                        <span className="mark">Rob<span className="t">T<Sitter /></span>ic</span>
                     </div>
                 </footer>
 
