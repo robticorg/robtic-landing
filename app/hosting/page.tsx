@@ -7,7 +7,7 @@ import { SERVICES } from '@/lib/services';
 import HostingLanding from './HostingLanding';
 import Faq from '../Faq';
 
-// Robtic Hosting's own page, in a world of its own: calm black, a serif voice, and the product (console, code, panel)
+// Robtic Hosting's own page, in the home page's painted night: its data center, then the product (code, console, panel)
 // as the pictures (HostingLanding.tsx). Starting Hosting happens in the app (/hosting/dashboard): sign-in, then Hosting's terms the first time.
 
 const S = SERVICES.hosting;

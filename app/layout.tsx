@@ -52,11 +52,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#070b14' };
 
 // The loading screen shows on a first visit or a refresh (or coming from the panel or admin): moving between the site's own
-// pages goes straight to the page. Decided before the first paint; landing-boot.js ends it.
+// pages goes straight to the page. Decided before the first paint; landing-boot.js ends it. /discord has a loading screen of its
+// own, the character being drawn (discord/Hero.tsx); the timer is its way out if the page's own code never arrives.
 const BOOT_RULE =
     `(function(){var d=document.documentElement,n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,f=null;` +
     `try{f=document.referrer?new URL(document.referrer):null}catch(e){}` +
-    `if((!n||n.type!=='reload')&&!/(?:^|; )robtic_transit=1/.test(document.cookie)&&f&&f.origin===location.origin&&!/^\\/(panel|auth|admin)(\\/|$)/.test(f.pathname))d.setAttribute('data-booted','1')})();`;
+    `if((!n||n.type!=='reload')&&!/(?:^|; )robtic_transit=1/.test(document.cookie)&&f&&f.origin===location.origin&&!/^\\/(panel|auth|admin)(\\/|$)/.test(f.pathname)){d.setAttribute('data-booted','1');return}` +
+    `if(/^\\/discord\\/?$/.test(location.pathname)&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='draw';setTimeout(function(){if(d.dataset.intro==='draw')d.dataset.intro='open'},7000)}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
     // Contact email and socials are owned by the panel (set in the admin console, stored in the DB); the landing

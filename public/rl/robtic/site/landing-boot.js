@@ -4,6 +4,12 @@
     if (!boot) return;
     // Moving between the site's own pages (the rule in the page's head, app/layout.tsx): no loading screen.
     if (document.documentElement.hasAttribute('data-booted')) return;
+    // /discord draws the character instead (app/discord/Hero.tsx).
+    if (document.documentElement.hasAttribute('data-intro')) {
+        boot.style.display = 'none';
+        document.documentElement.setAttribute('data-booted', '1');
+        return;
+    }
     var ready = false, drawn = false;
     document.documentElement.style.overflow = 'hidden';
     var hide = function () {
