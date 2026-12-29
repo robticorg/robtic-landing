@@ -147,6 +147,15 @@ export default function SiteNav({
     }, [cancelClose]);
 
     // Escape closes whichever menu is open (desktop mega or the mobile sheet).
+    // In the footer the big name says it already: the logo in the corner steps away, and is back on the way up.
+    useEffect(() => {
+        const foot = document.querySelector('footer.foot');
+        if (!foot) return;
+        const io = new IntersectionObserver(([e]) => document.documentElement.toggleAttribute('data-in-foot', e.isIntersecting), { rootMargin: '0px 0px -45% 0px' });
+        io.observe(foot);
+        return () => io.disconnect();
+    }, []);
+
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {

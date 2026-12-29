@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useEyes } from './home/eyes';
 
 // The Robtic character sitting on the T of the footer's name. Same live eyes as at the top of the home page
@@ -13,12 +13,15 @@ const LIVE = { bot: '.sitter', pupil: '.sit-pupil', lid: '.sit-lid', reach: 13, 
 
 export default function Sitter() {
     const root = useRef<HTMLSpanElement>(null);
+    // No eyes before the body: the picture loads late, near the end of the page.
+    const [here, setHere] = useState(false);
+    useEffect(() => { if (root.current?.querySelector('img')?.complete) setHere(true); }, []);
     useEyes(root, LIVE);
     return (
         <span ref={root}>
             <span className="sitter">
-                <img src="/rl/robtic/site/robot-sit.webp" alt="" width={W} height={H} loading="lazy" />
-                <svg viewBox={`0 0 ${W} ${H}`}>
+                <img src="/rl/robtic/site/robot-sit.webp" alt="" width={W} height={H} loading="lazy" onLoad={() => setHere(true)} />
+                <svg viewBox={`0 0 ${W} ${H}`} style={{ opacity: here ? 1 : 0 }}>
                     {EYES.map(([x, y, rx, ry]) => (
                         <g key={x} transform={`translate(${x} ${y})`}>
                             <g className="sit-lid">
