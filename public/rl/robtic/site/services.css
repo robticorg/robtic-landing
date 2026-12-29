@@ -660,15 +660,21 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 
 @keyframes hm-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-/* ---- Services (app/home/Services.tsx): one painted night, the data center's island left, the Discord town's right. */
-.sv { position: relative; display: grid; align-content: start; justify-items: center; min-height: 100vh; min-height: max(100svh, 460px); overflow: clip; isolation: isolate; background: var(--bg); }
-.sv-art { position: absolute; z-index: -1; inset: 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); }
-.sv-art img, .sv-clouds, .sv-dusk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.sv-clouds { inset: 0 -4%; width: auto; background: url(hero/isles-wide.webp) 50% 62% / cover; -webkit-mask-image: linear-gradient(180deg, transparent 84%, #000 93%); mask-image: linear-gradient(180deg, transparent 84%, #000 93%); }
-.sv-dusk { background: #050a18; opacity: 0; transition: opacity 450ms ease; }
-.sv-lit { position: absolute; inset: 0; opacity: .5; mix-blend-mode: screen; transition: opacity 450ms ease; }
-.sv-hosting { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 56%); mask-image: linear-gradient(90deg, #000 40%, transparent 56%); }
-.sv-discord { -webkit-mask-image: linear-gradient(90deg, transparent 44%, #000 60%); mask-image: linear-gradient(90deg, transparent 44%, #000 60%); }
+/* ---- Services (app/home/Services.tsx): one painted night, the data center's island left, the Discord town's right.
+   From the back: the sky, the words, the islands with the clouds. */
+.sv { --h: max(100svh, 460px); --at: 50% 62%; --on: #000 40%, transparent 56%; position: relative; isolation: isolate; background: var(--bg); }
+.sv-pin { position: relative; height: 100vh; height: var(--h); overflow: hidden; }
+.sv-sky, .sv-isles, .sv-words, .sv-paint { position: absolute; inset: 0; }
+.sv-sky { -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%); mask-image: linear-gradient(180deg, transparent, #000 16%); }
+.sv-pin::before { content: ""; position: absolute; z-index: 2; inset: auto 0 0; height: 17%; background: linear-gradient(180deg, transparent, var(--bg) 96%); pointer-events: none; }
+.sv-isles { transform-origin: 50% 100%; pointer-events: none; }
+.sv-paint img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); }
+.sv-clouds { position: absolute; inset: 0 -4%; background: url(hero/isles-wide.webp) var(--at) / cover; -webkit-mask-image: linear-gradient(180deg, transparent 84%, #000 93%); mask-image: linear-gradient(180deg, transparent 84%, #000 93%); }
+.sv-left { -webkit-mask-image: linear-gradient(90deg, var(--on)); mask-image: linear-gradient(90deg, var(--on)); }
+.sv-right { -webkit-mask-image: linear-gradient(270deg, var(--on)); mask-image: linear-gradient(270deg, var(--on)); }
+.sv-lit { opacity: .5; transition: opacity 450ms ease; }
+.sv-dim { opacity: 0; transition: opacity 450ms ease; }
+.sv-dim img { filter: brightness(.42) saturate(.85); }
 .sv-mid { padding: clamp(84px, 21svh, 300px) 20px 0; text-align: center; }
 .sv h2 { margin: 0; font-size: clamp(34px, min(4.6vw, 9svh), 100px); line-height: 1.06; font-weight: 800; }
 .sv h2 span { display: block; }
@@ -677,16 +683,13 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 .sv-go .hm-solid svg { transition: transform 200ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .sv-go .hm-solid:hover svg { transform: translateX(3px); } }
 /* Pointing at a way in: its island lights up, dusk falls on the other. */
-.sv:has(.sv-go a:is(:hover, :focus-visible)) .sv-dusk { opacity: .62; }
-.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-dusk { -webkit-mask-image: linear-gradient(90deg, transparent 34%, #000 66%); mask-image: linear-gradient(90deg, transparent 34%, #000 66%); }
-.sv:has(.sv-d:is(:hover, :focus-visible)) .sv-dusk { -webkit-mask-image: linear-gradient(270deg, transparent 34%, #000 66%); mask-image: linear-gradient(270deg, transparent 34%, #000 66%); }
-.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-hosting, .sv:has(.sv-d:is(:hover, :focus-visible)) .sv-discord { opacity: 1; }
-.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-discord, .sv:has(.sv-d:is(:hover, :focus-visible)) .sv-hosting { opacity: .1; }
+.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-lit.sv-left, .sv:has(.sv-d:is(:hover, :focus-visible)) .sv-lit.sv-right { opacity: 1; }
+.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-lit.sv-right, .sv:has(.sv-d:is(:hover, :focus-visible)) .sv-lit.sv-left { opacity: .1; }
+.sv:has(.sv-h:is(:hover, :focus-visible)) .sv-dim.sv-right, .sv:has(.sv-d:is(:hover, :focus-visible)) .sv-dim.sv-left { opacity: 1; }
 @media (max-width: 900px) and (orientation: portrait) {
     /* Upright: the words in the sky, the islands one under the other below them. */
-    .sv { min-height: 100vh; min-height: max(100svh, 540px); }
-    .sv-art img { object-position: 50% 78%; }
-    .sv-clouds { background: url(hero/isles-tall.webp) 50% 78% / cover; }
+    .sv { --h: max(100svh, 540px); --at: 50% 78%; }
+    .sv-clouds { background-image: url(hero/isles-tall.webp); }
     .sv-mid { padding-top: 13svh; }
     .sv h2 { font-size: clamp(32px, min(10.4vw, 6svh), 76px); }
     .sv-go { gap: 10px; }
@@ -694,18 +697,21 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 }
 @media (max-width: 350px) { .sv-mid { padding-inline: 8px; } .sv-go { gap: 8px; } .sv-go .hm-solid { padding: 0 12px; font-size: 14px; } }
 @media (prefers-reduced-motion: no-preference) {
+    /* The screen stays for 1.45 more screens of scrolling (home/scene.ts, ISLES); the next section rises into the dark. */
+    .js .sv { height: 245vh; height: calc(var(--h) * 2.45); }
+    .js .sv-pin { position: sticky; top: 0; }
+    .js .sv + .hm-feat { position: relative; z-index: 1; margin-top: -56vh; margin-top: -56svh; }
+    .js :is(.sv-words, .sv-isles) { will-change: transform; }
     .sv-clouds { animation: sv-drift 16s ease-in-out infinite alternate; }
     .sv-lit img { animation: sv-lamp 4.6s ease-in-out infinite alternate; }
-    .sv-hosting img { animation-duration: 3.1s; }
-    /* You come closer as you scroll in, and the lamps come on. */
+    .sv-lit.sv-left img { animation-duration: 3.1s; }
+    /* Dawn as it arrives: out of the dark, then the words. */
     @supports (animation-timeline: view()) {
         .sv { view-timeline: --sv block; }
-        .sv-art { animation: sv-near linear both; animation-timeline: --sv; animation-range: entry 0% exit 100%; }
-        .sv-art::after { content: ""; position: absolute; inset: 0; background: #050a18; opacity: 0; animation: sv-dawn linear both; animation-timeline: --sv; animation-range: entry 30% entry 98%; }
+        .sv-pin::after { content: ""; position: absolute; z-index: 3; inset: 0; background: #050a18; opacity: 0; pointer-events: none; animation: sv-dawn linear both; animation-timeline: --sv; animation-range: entry 30% entry 98%; }
         .sv-mid { animation: sv-mid linear both; animation-timeline: --sv; animation-range: entry 45% entry 90%; }
     }
 }
-@keyframes sv-near { from { transform: scale(1.1) translateY(2.5%); } to { transform: scale(1.02) translateY(-1%); } }
 @keyframes sv-dawn { from { opacity: .7; } }
 @keyframes sv-mid { from { opacity: 0; transform: translateY(34px); } }
 @keyframes sv-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
