@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import type { RefObject } from 'react';
 
 // The scenes that hold the screen while the page scrolls: the two islands (useIslands) and the
-// door of the one account (useDoor).
+// door of the one account (useDoor) on the home page, and the building of the Hosting page (useHouse).
 // Only transform and opacity change.
 
 /** How far u is between a and b, 0 to 1. */
@@ -101,5 +101,37 @@ export function useDoor(root: RefObject<HTMLElement | null>) {
         near.observe(el);
         const stop = follow(el, pin, DOOR, draw);
         return () => { stop(); near.disconnect(); };
+    }, [root]);
+}
+
+// The Hosting page's building (hosting/House.tsx).
+//   0    - 0.85  the floors light up, from the third to the top one (the lowest two are lit from the start)
+//   0.85 - 1.05  held
+//   1.05 - 1.65  closer to the building, and the scene fades into the page while the next section rises
+// HOUSE is also in services.css (.js .hs, height).
+const HOUSE = 1.65;
+
+export function useHouse(root: RefObject<HTMLElement | null>) {
+    useEffect(() => {
+        const el = root.current!;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const get = (s: string) => el.querySelector<HTMLElement>(s)!;
+        const pin = get('.hs-pin'), scene = get('.hs-scene'), words = get('.hs-words');
+        const floors = ['.hs-f3', '.hs-f4', '.hs-f5'].map(get);
+        // Reached with the keyboard after it left: back to where it is whole.
+        const reach = (e: FocusEvent) => {
+            if ((e.target as HTMLElement).matches(':focus-visible')) el.scrollIntoView({ behavior: 'instant' });
+        };
+        el.addEventListener('focusin', reach);
+        const stop = follow(el, pin, HOUSE, (u) => {
+            const out = smooth(part(u, 1.05, 1.65));
+            floors.forEach((f, i) => { f.style.opacity = String(smooth(part(u, 0.08 + i * 0.26, 0.3 + i * 0.26))); });
+            words.style.opacity = String(1 - part(u, 1.05, 1.35));
+            words.style.transform = `translate3d(0, ${out * -9}svh, 0)`;
+            words.style.pointerEvents = u > 1.2 ? 'none' : '';
+            scene.style.transform = `scale(${1 + out * 0.5})`;
+            scene.style.opacity = String(1 - smooth(part(u, 1.15, 1.65)));
+        });
+        return () => { stop(); el.removeEventListener('focusin', reach); };
     }, [root]);
 }

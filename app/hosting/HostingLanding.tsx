@@ -5,10 +5,11 @@ import { Archive, ArrowLeftRight, ArrowRight, Bot, Boxes, Database, FolderUp, Gl
 import HeroCta from '../HeroCta';
 import { afterBoot } from '../after-boot';
 import TypeOnce from '../TypeOnce';
+import House from './House';
 
-// Robtic Hosting, in a world of its own: calm black, a serif voice for the headlines, and the product itself (its
-// console, its code, its panel) as the pictures. Code first, few words. Loops are short (2.5 to 4 s) and rest under
-// reduced motion; the tabs are clicked, never timed.
+// Robtic Hosting: the data center of the home page's painted night first (House.tsx), then the product itself (its code,
+// its console, its panel) as the pictures. Code first, few words. Loops are short (2.5 to 4 s) and rest under reduced
+// motion; the tabs are clicked, never timed.
 
 /** Syntax colours for the code samples. */
 const Kx = ({ children }: { children: ReactNode }) => <span className="k">{children}</span>;
@@ -163,30 +164,7 @@ export default function HostingLanding({ appHref, plans }: { appHref: string; pl
     return (
         <div className="rh" ref={root}>
             {/* -------------------------------------------------------------------------------------------- hero */}
-            <section className="rh-hero" aria-labelledby="rh-title">
-                <div className="rh-beam" aria-hidden="true" />
-                <div className="wrap rh-hero-in">
-                    <div className="rh-hero-txt">
-                        <h1 id="rh-title">Hosting for Discord bots <em>and the apps around them.</em></h1>
-                        <p>Upload your code or bring it from GitHub, press Start, and watch it come online in a live console. Your first month is free.</p>
-                        <div className="rh-ctas">
-                            <HeroCta label="Start hosting free" href={appHref} signedInLabel="Open Hosting" signedInHref={appHref} />
-                            <a className="rh-link" href="/hosting/plans">See the plans <ArrowRight size={15} aria-hidden="true" /></a>
-                        </div>
-                    </div>
-                    <div className="rh-term" aria-hidden="true">
-                        <WinBar title="my-bot · console" />
-                        <pre>
-                            <span className="t t1"><b>$</b> bun start</span>
-                            <span className="t t2 dim">Installing packages… done in 1.4s</span>
-                            <span className="t t3 dim">Logging in to Discord…</span>
-                            <span className="t t4 ok">● my-bot#0420 is online in 3 servers</span>
-                            <span className="t t5 caret"><b>$</b> </span>
-                        </pre>
-                        <div className="rh-term-foot"><span><i /> Running</span><span>256 MB · 0.15 vCPU</span></div>
-                    </div>
-                </div>
-            </section>
+            <House appHref={appHref} />
 
             {/* ---------------------------------------------------------------------------------------- your code */}
             <section className="rh-sec rh-code" aria-labelledby="rh-code-title">

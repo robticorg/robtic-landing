@@ -8,7 +8,7 @@ import { openSettings } from '@/lib/settings-popup';
 import TypeOnce from '../../TypeOnce';
 import { PLANS, PLAN_FEATURE_LABELS, limitRows, featureDetail, type Plan } from '@/lib/plans';
 
-// Robtic Hosting's plans, in the hosting page's own world (services.css .rh): calm black, the serif voice, thin rules,
+// Robtic Hosting's plans, in the hosting page's colours (services.css .rh): deep blue, thin rules,
 // one white pill. Cards first (price, limits, what's included), then every plan of the group side by side. Prices are
 // the panel's live ones; a signed-in visitor sees their own plan marked and no free-month offer (that's for new
 // visitors).
