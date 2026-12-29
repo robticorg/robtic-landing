@@ -1,16 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import {
-    Boxes, CalendarClock, Cpu, Database, GitBranch, Globe, KeyRound, Layers, Lock, Music, ShieldCheck, Sparkles,
-    Terminal, Ticket, Trophy, UserCog, Users, Wand2, ScrollText, MessageSquareReply, Languages, Globe2,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Globe2, KeyRound, Layers, ShieldCheck } from 'lucide-react';
 import { afterBoot } from './after-boot';
 import HeroCta from './HeroCta';
 import TypeOnce from './TypeOnce';
+import Features from './home/Features';
 import Hero from './home/Hero';
-import Marquee from './home/Marquee';
 import Orbit from './home/Orbit';
 import Services from './home/Services';
 
@@ -18,38 +14,10 @@ import Services from './home/Services';
 //   hero      the character behind a night city, drawn as the page loads; scrolling sends him down, clears the city and
 //             brings him back holding what Robtic does (home/Hero.tsx);
 //   services  one screen: a data center on the left, a Discord community on the right, the way into each between them;
-//   features  everything both can do, in two slow rows moving opposite ways;
+//   features  what both can do, as cards with working pieces of the product (home/Features.tsx);
 //   account   "One account. Every Robtic service." typed by the scroll, under a half orbit of Robtic characters;
 //   close     one line and the actions, into the FAQ.
-// Everything shows without JavaScript; reduced motion stops the morph, the rows and the orbit.
-
-
-type Item = readonly [LucideIcon, string];
-
-const HOSTING_ALL: Item[] = [
-    [Boxes, 'Bots, sites and APIs on one canvas'],
-    [Database, 'Your data, right beside your app'],
-    [GitBranch, 'Ship straight from GitHub'],
-    [Terminal, 'A live console in the browser'],
-    [Wand2, 'Edit your code without leaving the page'],
-    [CalendarClock, 'Backups on a schedule'],
-    [Globe, 'Your own domain, secured'],
-    [Lock, 'Secrets kept encrypted'],
-    [Users, 'Build together as a team'],
-    [Cpu, 'Resources shared the way you choose'],
-];
-const DISCORD_ALL: Item[] = [
-    [ShieldCheck, 'Stop raids before anyone notices'],
-    [Trophy, 'Levels, points and streaks'],
-    [Ticket, 'Ticket panels you design'],
-    [UserCog, 'Ranks and promotions for your staff'],
-    [ScrollText, 'Every change in your server, logged'],
-    [MessageSquareReply, 'Replies that answer for you'],
-    [Music, 'Music that stays in your voice channels'],
-    [Sparkles, 'Welcome every new member'],
-    [Languages, 'In English and Arabic'],
-    [Layers, 'One dashboard for every bot'],
-];
+// Everything shows without JavaScript; reduced motion stops the scenes, the cards and the orbit.
 
 const ACCOUNT_POINTS = [
     { icon: KeyRound, t: 'Sign in your way', d: 'Email, a passkey, GitHub or Discord.' },
@@ -57,11 +25,6 @@ const ACCOUNT_POINTS = [
     { icon: Globe2, t: 'In the browser', d: 'Nothing to install, on desktop or phone.' },
     { icon: ShieldCheck, t: 'Secure', d: 'Two-factor, passkeys and your devices list.' },
 ];
-
-
-function Pill({ item: [Icon, text] }: { item: Item }) {
-    return <span className="hm-pill"><Icon size={16} aria-hidden="true" />{text}</span>;
-}
 
 export default function HomeLanding() {
     const root = useRef<HTMLDivElement>(null);
@@ -84,15 +47,7 @@ export default function HomeLanding() {
             <Services />
 
             {/* --------------------------------------------------------------------------------------- features */}
-            <section className="hm-feat" aria-labelledby="hm-feat-title">
-                <div className="wrap reveal">
-                    <h2 id="hm-feat-title">Everything you need, nothing you don&apos;t.</h2>
-                </div>
-                <div className="hm-feat-rows">
-                    <Marquee label="What Robtic Hosting does" seconds={60}>{HOSTING_ALL.map((it) => <Pill key={it[1]} item={it} />)}</Marquee>
-                    <Marquee label="What Robtic Discord does" seconds={60} reverse>{DISCORD_ALL.map((it) => <Pill key={it[1]} item={it} />)}</Marquee>
-                </div>
-            </section>
+            <Features />
 
             {/* ---------------------------------------------------------------------------------------- account */}
             <TypeOnce className="hm-acc" id="hm-acc-title" plain="One account." em="Every Robtic service.">
