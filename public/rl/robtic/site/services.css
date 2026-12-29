@@ -521,13 +521,14 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 /* ---------- Home hero (app/home/Hero.tsx) ----------
    The name and the character stand on the bottom of the screen, both sized from the screen's height and width, so
    nothing is cut on a low laptop, a tall phone or a wide monitor. */
-.hh { --h: max(100svh, 460px); --f: min(25vw, calc(var(--h) * .43)); --lap: -.27; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; background: var(--bg); isolation: isolate; }
-.hh::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
+.hh { --h: max(100svh, 460px); --f: min(25vw, calc(var(--h) * .43)); --lap: -.27; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; background: var(--bg); isolation: isolate; }
+.hh-view { position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
+.hh-view::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
 /* The sky starts under the top bar's middle, so the moon never sits behind its buttons. */
 .hh-layer { position: absolute; inset: 40px 0 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 90px); mask-image: linear-gradient(180deg, transparent, #000 90px); }
 .hh-layer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.hh-sky { z-index: 0; }
-.hh-city { z-index: 3; pointer-events: none; }
+.hh-sky-in { position: absolute; inset: 0; }
+.hh-away { position: absolute; z-index: 3; inset: 0; transform-origin: 50% 100%; pointer-events: none; }
 .hh-city img { object-position: 50% 100%; }
 .hh-stage { position: absolute; left: 0; right: 0; bottom: var(--foot); display: flex; flex-direction: column; align-items: center; }
 /* The name stands in the sky, behind the character's head and the towers: only its outline, faint, fading at its foot. */
@@ -559,7 +560,7 @@ html[data-intro="draw"] { overflow: hidden; }
 html[data-intro="draw"] :is(.hh-layer, .hh-title, .hh-body, .hh-eyes) { opacity: .002; will-change: opacity; }
 html[data-intro="draw"] .bar { opacity: 0; }
 html[data-intro="draw"] .hh-bot::before { opacity: 0; }
-html[data-intro="draw"] .hh::after { opacity: 0; }
+html[data-intro="draw"] .hh-view::after { opacity: 0; }
 html[data-intro="draw"] .hh-lines { opacity: 1; }
 html:is([data-intro="draw"], [data-intro="open"]) .hh-lines > * { stroke-dasharray: 1 1.2; animation: hh-draw 900ms calc(650ms + var(--i, 0) * 26ms) cubic-bezier(.45, 0, .2, 1) both; }
 html:is([data-intro="draw"], [data-intro="open"]) .hh-lines .o { animation-duration: 1900ms; animation-delay: 100ms; }
@@ -582,50 +583,63 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 @keyframes hh-in { from { opacity: 0; } }
 @keyframes hh-up { from { transform: translateY(9%); } }
 @keyframes hh-wake { from { transform: scaleY(0); } }
-/* ---------- What RobTic is (app/home/Brand.tsx) ----------
-   The sections' backgrounds are one long gradient: each starts in the colour the one before ends in (--join-*), and no
-   glow touches an edge, so the colour moves on without a line. */
-.hm { --join-1: #07182b; --join-2: #0a1230; }
-.br { position: relative; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; padding: 88px 0 56px; overflow: clip; background: radial-gradient(52% 38% at 58% 56%, rgba(23, 110, 255, .2), transparent), linear-gradient(180deg, var(--bg), #081428 45%, var(--join-1)); }
-.br-in { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 40px; }
-.br-head { max-width: 1160px; margin: 0 auto; text-align: center; }
-.br h2 { margin: 0; font-size: clamp(34px, 3.9vw, 58px); line-height: 1.05; font-weight: 800; text-wrap: balance; }
-.br h2 em { font-style: normal; color: #6cc0ff; }
-.br-head p { max-width: 560px; margin: 18px auto 0; color: #a9b8d3; font-size: 18px; line-height: 1.55; text-wrap: balance; }
-.br-art { display: block; width: 100%; height: auto; max-height: max(460px, calc(100svh - 310px)); margin-top: 12px; overflow: visible; }
-.br-tall { display: none; }
-.br-route { fill: none; stroke: rgba(150, 200, 255, .55); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.br-light { fill: none; stroke: #8df3ff; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: .022 1.2; stroke-dashoffset: .03; opacity: 0; }
-.br-back { fill: #0a152b; }
-.br-lines { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: 0; }
-.br-label { fill: #e8eefb; font-size: 21px; font-weight: 700; text-anchor: middle; }
-.br-tag { font-size: 14px; font-weight: 700; }
-@media (max-width: 1024px) { .br-in { padding: 0 24px; } .br-wide .br-label { font-size: 23px; } }
-@media (min-width: 2200px) { .br-in { max-width: 1900px; } .br h2 { font-size: 78px; } .br-head { max-width: 1500px; } .br-head p { max-width: 680px; font-size: 22px; } }
-@media (max-width: 900px) and (orientation: portrait) {
-    .br { min-height: 0; padding: 104px 0 88px; }
-    .br-in { padding: 0 20px; }
-    .br-head p { font-size: 17px; }
-    .br-art { max-height: none; margin-top: 36px; }
-    .br-wide { display: none; }
-    .br-tall { display: block; max-width: 420px; margin-inline: auto; }
-    .br-tall .br-label { font-size: 20px; }
+/* ---------- The character with open hands (app/home/Keeper.tsx, moved by home/scene.ts) ----------
+   The first screen stays still for 3.5 more screens of scrolling. With reduced motion
+   this is a still picture under the hero. The sections after it join in the colour the one before ends in (--join-*). */
+.hm { --join-1: var(--bg); --join-2: #0a1230; }
+.hk { --rw: min(94vw, calc(var(--h) * .92)); position: relative; height: 100svh; min-height: 460px; overflow: hidden; }
+.hk::after { content: ""; position: absolute; z-index: 3; inset: auto 0 0; height: 9%; background: linear-gradient(180deg, transparent, var(--bg) 96%); pointer-events: none; }
+.hk::before { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(var(--rw) * 1.7); height: calc(var(--rw) * .8); margin-left: calc(var(--rw) * -.85); background: radial-gradient(closest-side, rgba(38, 120, 255, .3), transparent); }
+.hk-words { position: absolute; z-index: 4; inset: 76px 20px auto; height: calc(var(--h) - 76px - var(--rw) * .7); display: grid; place-items: center; text-align: center; }
+.hk-words > * { grid-area: 1 / 1; }
+.hk-words h2 { margin: 0; font-size: clamp(30px, min(5vw, calc(var(--h) * .088)), 104px); line-height: 1.04; font-weight: 800; text-wrap: balance; }
+.hk-words p { max-width: 34em; margin: calc(var(--h) * .014) auto 0; color: #b7c6e0; font-size: clamp(16px, calc(var(--h) * .023), 28px); line-height: 1.5; text-wrap: balance; }
+.hk-robot { position: absolute; z-index: 2; left: 50%; bottom: 0; width: var(--rw); margin-left: calc(var(--rw) / -2); aspect-ratio: 1600 / 1051; }
+.hk-body { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(180deg, #000 87%, transparent 99%); mask-image: linear-gradient(180deg, #000 87%, transparent 99%); }
+.hk-eyes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hk-pupil { transition: transform 550ms cubic-bezier(.3, 0, .2, 1); }
+[data-look="server"] .hk-pupil { transform: translate(-25px, 8px); }
+[data-look="chat"] .hk-pupil { transform: translate(25px, 8px); }
+.hk-thing { position: absolute; width: 24%; bottom: 38%; transform-origin: 50% 100%; }
+.hk-server { left: -1.5%; }
+.hk-chat { right: -3%; width: 26.5%; }
+.hk-thing img { display: block; width: 100%; height: auto; }
+.hk-thing svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hk-server circle { fill: #06121a; opacity: 0; }
+.hk-chat circle { fill: #060713; opacity: 0; }
+/* The light between a hand and what floats over it. */
+.hk-light { position: absolute; bottom: 22%; width: 24%; height: 26%; background: radial-gradient(50% 60% at 50% 88%, rgba(120, 235, 255, .75), rgba(60, 160, 255, .28) 45%, transparent); }
+.hk-l1 { left: -1.5%; }
+.hk-l2 { right: -1.5%; }
+@media (orientation: portrait) {
+    .hk { --rw: min(100vw, calc(var(--h) * .5)); }
+    .hk-words { height: calc(var(--h) - 76px - var(--rw) * 1.3); }
+    .hk-words h2 { font-size: clamp(27px, min(9vw, calc(var(--h) * .05)), 64px); }
+    .hk-words p { font-size: clamp(15px, calc(var(--h) * .02), 22px); }
+    .hk-robot { bottom: 5%; }
+    .hk-thing { bottom: 95%; }
+    .hk-server { left: 2%; width: 38%; }
+    .hk-chat { right: 1%; width: 43%; }
+    .hk-light { height: 74%; background: radial-gradient(42% 60% at 50% 96%, rgba(120, 235, 255, .7), rgba(60, 160, 255, .22) 45%, transparent); }
 }
-.hm[data-motion] .br:not([data-on]) :is(.br-head > *, .br-robot, .br-route, .br-back, .br-colour, .br-label) { opacity: 0; }
-.hm[data-motion] .br[data-on] .br-head > * { animation: hh-in 800ms ease both, br-up 900ms var(--ease-out) both; }
-.hm[data-motion] .br[data-on] .br-head p { animation-delay: 140ms; }
-.hm[data-motion] .br[data-on] .br-robot { animation: hh-in 700ms 150ms ease both, br-side 900ms 150ms var(--ease-out) both; }
-.hm[data-motion] .br[data-on] .br-route { stroke-dasharray: 1 1.2; animation: hh-draw 3600ms 900ms linear both; }
-.hm[data-motion] .br[data-on] .br-back { animation: hh-in 300ms calc(var(--at) + 900ms) ease both; }
-.hm[data-motion] .br[data-on] .br-lines { animation: hh-out 700ms calc(var(--at) + 2100ms) ease both; }
-.hm[data-motion] .br[data-on] .br-lines > * { stroke-dasharray: 1 1.2; animation: hh-draw 1000ms calc(var(--at) + 900ms) cubic-bezier(.45, 0, .2, 1) both; }
-.hm[data-motion] .br[data-on] .br-colour { animation: hh-in 700ms calc(var(--at) + 1800ms) ease both; }
-.hm[data-motion] .br[data-on] .br-label { animation: hh-in 600ms calc(var(--at) + 1700ms) ease both; }
-.hm[data-motion] .br[data-on] .br-light { animation: br-run 7s 5s linear infinite; }
-.br:not([data-live]) .br-light { animation-play-state: paused !important; }
-@keyframes br-up { from { transform: translateY(18px); } }
-@keyframes br-side { from { transform: translateX(-28px); } }
-@keyframes br-run { from { stroke-dashoffset: 0; opacity: 1; } 96% { opacity: 1; } to { stroke-dashoffset: -.98; opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+    .js .hh { height: 450vh; height: calc(var(--h) * 4.5); }
+    .js .hh-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
+    .js :is(.hh-view, .hk) { position: absolute; inset: 0; height: auto; min-height: 0; }
+    .js .hk { visibility: hidden; }
+    .js :is(.hh-bot, .hh-title, .hh-away, .hk-robot, .hk-thing) { will-change: transform; }
+    .hk-float { animation: hk-float 5s ease-in-out infinite alternate; }
+    .hk-chat .hk-float { animation-duration: 6.2s; animation-delay: -2s; }
+    .hk-server circle { animation: hk-led 3.7s steps(1) infinite; }
+    .hk-chat circle { animation: hk-dot 1.5s ease-in-out infinite; }
+    .hk-lid { animation: hk-blink 5.2s 1s infinite; }
+}
+@media not (prefers-reduced-motion: no-preference) { .hk-words { display: flex; justify-content: center; gap: 32px; } .hk-words > * { flex: 1; max-width: 340px; } .hk-words h2 { font-size: 26px; } .hk-words p { font-size: 15px; } }
+@media not (prefers-reduced-motion: no-preference) { @media (orientation: portrait) { .hk { height: auto; min-height: 0; padding-top: 40px; } .hk-words { position: static; height: auto; flex-direction: column; } .hk-robot { position: relative; margin-top: calc(var(--rw) * .72); } } }
+@keyframes hk-float { from { transform: translateY(-2.5%); } to { transform: translateY(2.5%); } }
+@keyframes hk-led { 0%, 100% { opacity: 0; } 62% { opacity: .75; } 70% { opacity: 0; } }
+@keyframes hk-dot { 0%, 60%, 100% { opacity: .62; } 30% { opacity: 0; } }
+@keyframes hk-blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.06); } }
 
 .hm-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 .hm-ctas .btn-primary, .hm-solid, .hm-ghost {
