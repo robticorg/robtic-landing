@@ -2,116 +2,152 @@
 
 import { useEffect, useRef } from 'react';
 import { afterBoot } from '../after-boot';
+import { EYES, LINES, OUTLINE, SIZE } from './robot-lines';
 
-// Robtic's hero: the character stands in the dark, seen only by the light on its edge, between two rows of towers.
-// A round lens looks it over and shows it lit and closer. One line of words, nothing else.
-//   art     public/rl/robtic/site/hero: robot-dark + robot-lit are the same crop, so the lens lines up with the edge.
-//   lens    a circle that moves one way while the lit picture inside moves the other; transforms only.
-//   mouse   the lens follows it over the hero; without one (touch, idle) it tours the stops below.
-// Without JavaScript or with reduced motion the lens rests on the right eye.
+// Robtic's hero: the character stands behind the city, and its eyes follow the visitor.
+//   layers   the sky with the moon, the words, the character, then the city as its own cut-out picture: whatever stands
+//            in front of the character simply covers it.
+//   opening  the home page's loading screen is this same character, drawn line by line (html[data-intro="draw"], set in
+//            app/layout.tsx before the first paint). When the drawing and the pictures are ready it turns to "open":
+//            the character fills with colour, the city comes up, the eyes open, the words arrive.
+//   eyes     drawn here, not in the picture: they follow the mouse or a finger, look around when nobody moves, blink.
 
 const ART = '/rl/robtic/site/hero';
-const ZOOM = 1.16; // how much closer the lens shows the character
+const REACH = 25; // how far a pupil moves from the middle of its eye, in the picture's pixels
+const WAIT = 4500; // the drawing never waits longer than this for slow pictures
 
-// Where the lens stops, as parts of the character's width and height, and how long it stays (ms).
-const STOPS: ReadonlyArray<readonly [number, number, number]> = [
-    [0.68, 0.4, 2600], [0.335, 0.41, 2400], [0.5, 0.13, 1500], [0.95, 0.42, 1500], [0.68, 0.4, 2400], [0.1, 0.43, 1500], [0.335, 0.41, 2400],
+// Where it looks by itself, from -1 to 1 across and down, and for how long (ms).
+const GLANCES: ReadonlyArray<readonly [number, number, number]> = [
+    [0, 0, 1600], [-0.85, 0.15, 1500], [-0.5, -0.5, 1100], [0.8, -0.1, 1700], [0, 0.55, 1300], [0.55, -0.6, 1200],
 ];
+
+function Layer({ name, size }: { name: 'sky' | 'city'; size: readonly [number, number, number, number] }) {
+    return (
+        <picture className={`hh-layer hh-${name}`} aria-hidden="true">
+            <source media="(orientation: portrait)" srcSet={`${ART}/${name}-tall.webp`} width={size[2]} height={size[3]} />
+            <img src={`${ART}/${name}-wide.webp`} alt="" width={size[0]} height={size[1]} fetchPriority="high" />
+        </picture>
+    );
+}
 
 export default function Hero() {
     const root = useRef<HTMLElement>(null);
-    const stage = useRef<HTMLDivElement>(null);
-    const lens = useRef<HTMLDivElement>(null);
-    const lit = useRef<HTMLImageElement>(null);
+
+    // The opening: wait for the drawing and the pictures, then let the page in.
+    useEffect(() => {
+        const html = document.documentElement, hero = root.current!;
+        if (html.dataset.intro !== 'draw') return;
+        const open = () => { if (html.dataset.intro === 'draw') html.dataset.intro = 'open'; };
+        if (window.scrollY > window.innerHeight / 2) { open(); return; } // refreshed further down the page
+        const drawn = Promise.all(hero.querySelector('.hh-lines')!.getAnimations({ subtree: true }).map((a) => a.finished));
+        const loaded = Promise.all([...hero.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
+        const late = window.setTimeout(open, WAIT);
+        Promise.all([drawn, loaded]).then(open, open);
+        return () => window.clearTimeout(late);
+    }, []);
 
     useEffect(() => {
-        const hero = root.current!, box = stage.current!, glass = lens.current!, picture = lit.current!;
+        const hero = root.current!, bot = hero.querySelector<HTMLElement>('.hh-bot')!;
+        const pupils = [...hero.querySelectorAll<SVGGElement>('.hh-pupil')], lids = [...hero.querySelectorAll<SVGGElement>('.hh-eye')];
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let w = 0, h = 0, size = 0;
-        let x = STOPS[0][0], y = STOPS[0][1], tx = x, ty = y;
-        let stop = 0, until = 0, last = 0, frame = 0, seen = true, ready = false, mouse = false;
+        let x = 0, y = 0, tx = 0, ty = 0, last = 0, frame = 0, glance = 0, seen = true, ready = false;
+        let idle = 0, blink = 0;
 
-        const draw = () => {
-            glass.style.transform = `translate3d(${x * w - size / 2}px, ${y * h - size / 2}px, 0)`;
-            picture.style.transform = `translate3d(${size / 2 - x * w * ZOOM}px, ${size / 2 - y * h * ZOOM}px, 0) scale(${ZOOM})`;
-        };
-        const measure = () => {
-            w = box.offsetWidth; h = box.offsetHeight; size = glass.offsetWidth;
-            picture.style.width = `${w}px`;
-            picture.style.height = `${h}px`;
-            draw();
-        };
+        const draw = () => pupils.forEach((p) => p.setAttribute('transform', `translate(${(x * REACH).toFixed(1)} ${(y * REACH).toFixed(1)})`));
+        // Runs only while the eyes are moving. Eases at the same pace on a 60 Hz and a 144 Hz screen.
         const tick = (now: number) => {
-            frame = requestAnimationFrame(tick);
-            const dt = Math.min(0.05, (now - last) / 1000);
+            const k = 1 - Math.exp(-Math.min(0.05, (now - last) / 1000) * 11);
             last = now;
-            if (!mouse && now > until) {
-                stop = (stop + 1) % STOPS.length;
-                [tx, ty] = STOPS[stop];
-                until = now + STOPS[stop][2] + 1400;
-            }
-            // Ease towards the target at the same pace on a 60 Hz and a 144 Hz screen.
-            const k = 1 - Math.exp(-dt * (mouse ? 7 : 2.4));
             x += (tx - x) * k;
             y += (ty - y) * k;
+            const there = Math.abs(tx - x) + Math.abs(ty - y) < 0.004;
             draw();
+            frame = there ? 0 : requestAnimationFrame(tick);
         };
-        const play = () => {
-            cancelAnimationFrame(frame);
+        const look = (nx: number, ny: number) => {
+            const far = Math.max(1, Math.hypot(nx, ny)); // stay inside the round eye
+            tx = nx / far; ty = ny / far;
+            if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+        };
+        const wander = () => {
+            window.clearTimeout(idle);
             if (still || !ready || !seen || document.hidden) return;
-            last = performance.now();
-            until = Math.max(until, last + 1800);
-            frame = requestAnimationFrame(tick);
+            const [gx, gy, stay] = GLANCES[glance = (glance + 1) % GLANCES.length];
+            look(gx, gy);
+            idle = window.setTimeout(wander, stay);
+        };
+        const shut = () => {
+            window.clearTimeout(blink);
+            if (still || !ready || !seen || document.hidden) return;
+            blink = window.setTimeout(() => {
+                lids.forEach((l) => l.animate({ transform: ['scaleY(1)', 'scaleY(.06)', 'scaleY(1)'] }, { duration: 190, easing: 'ease-in-out' }));
+                shut();
+            }, 2600 + Math.random() * 3600);
+        };
+        const play = () => { wander(); shut(); };
+
+        const follow = (e: PointerEvent) => {
+            if (!ready || !seen) return;
+            const r = bot.getBoundingClientRect();
+            const reach = Math.max(260, Math.min(window.innerWidth, window.innerHeight) * 0.42);
+            look((e.clientX - (r.left + r.width * 0.48)) / reach, (e.clientY - (r.top + r.height * 0.4)) / reach);
+            window.clearTimeout(idle);
+            idle = window.setTimeout(wander, 3500);
         };
 
-        const move = (e: PointerEvent) => {
-            if (e.pointerType !== 'mouse') return;
-            const r = box.getBoundingClientRect();
-            mouse = true;
-            tx = Math.min(1.05, Math.max(-0.05, (e.clientX - r.left) / r.width));
-            ty = Math.min(0.9, Math.max(0, (e.clientY - r.top) / r.height));
-        };
-        const leave = () => { mouse = false; until = performance.now() + 500; };
-
-        measure();
-        const sizes = new ResizeObserver(measure);
-        sizes.observe(box);
-        sizes.observe(glass);
         const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); });
         view.observe(hero);
         document.addEventListener('visibilitychange', play);
-        if (!still) {
-            hero.addEventListener('pointermove', move, { passive: true });
-            hero.addEventListener('pointerleave', leave);
-        }
-        const cancelBoot = afterBoot(() => { ready = true; play(); });
+        window.addEventListener('pointermove', follow, { passive: true });
+        window.addEventListener('pointerdown', follow, { passive: true });
+        const cancelBoot = afterBoot(() => { ready = true; idle = window.setTimeout(wander, 2600); shut(); });
         return () => {
             cancelBoot();
             cancelAnimationFrame(frame);
-            sizes.disconnect();
+            window.clearTimeout(idle);
+            window.clearTimeout(blink);
             view.disconnect();
             document.removeEventListener('visibilitychange', play);
-            hero.removeEventListener('pointermove', move);
-            hero.removeEventListener('pointerleave', leave);
+            window.removeEventListener('pointermove', follow);
+            window.removeEventListener('pointerdown', follow);
         };
     }, []);
 
+    const box = `0 0 ${SIZE.w} ${SIZE.h}`;
     return (
         <section className="hh" ref={root} aria-labelledby="hh-title">
-            <picture className="hh-city" aria-hidden="true">
-                <source media="(orientation: portrait)" srcSet={`${ART}/city-tall.webp`} width={1080} height={1920} />
-                <img src={`${ART}/city-wide.webp`} alt="" width={2560} height={1448} fetchPriority="high" />
-            </picture>
-            <div className="hh-glow" aria-hidden="true" />
-            <div className="hh-stage" ref={stage}>
-                <div className="hh-bot" aria-hidden="true">
-                    <img className="hh-dark" src={`${ART}/robot-dark.webp`} alt="" width={1065} height={1195} fetchPriority="high" />
-                    <div className="hh-lens" ref={lens}>
-                        <div className="hh-glass"><img ref={lit} src={`${ART}/robot-lit.webp`} alt="" width={1065} height={1195} /></div>
-                    </div>
-                </div>
+            <Layer name="sky" size={[1920, 1086, 900, 1592]} />
+            <div className="hh-stage">
                 <h1 id="hh-title" className="hh-title"><span>RobTic</span> <span>your workflow</span></h1>
+                <div className="hh-bot" aria-hidden="true">
+                    <div className="hh-body"><img src={`${ART}/robot.webp`} alt="" width={SIZE.w} height={SIZE.h} fetchPriority="high" /></div>
+                    <svg className="hh-eyes" viewBox={box}>
+                        <defs>
+                            <radialGradient id="hh-halo"><stop offset=".62" stopColor="#cfe6ff" stopOpacity=".5" /><stop offset="1" stopColor="#5aa8ff" stopOpacity="0" /></radialGradient>
+                            <radialGradient id="hh-ink"><stop offset=".72" stopColor="#020308" /><stop offset="1" stopColor="#0b1120" /></radialGradient>
+                            {EYES.map((e, i) => <clipPath key={i} id={`hh-clip-${i}`}><ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} transform={`rotate(${e.turn} ${e.cx} ${e.cy})`} /></clipPath>)}
+                        </defs>
+                        {EYES.map((e, i) => (
+                            <g key={i} className="hh-eye" style={{ transformOrigin: `${e.cx}px ${e.cy}px` }}>
+                                <ellipse cx={e.cx} cy={e.cy} rx={e.rx * 1.42} ry={e.ry * 1.38} fill="url(#hh-halo)" />
+                                <g clipPath={`url(#hh-clip-${i})`}>
+                                    <rect x={e.cx - 110} y={e.cy - 110} width="220" height="220" fill="#fbfcff" />
+                                    <g className="hh-pupil">
+                                        <ellipse cx={e.cx} cy={e.cy} rx="50" ry="60" fill="url(#hh-ink)" transform={`rotate(5 ${e.cx} ${e.cy})`} />
+                                        <circle cx={e.cx + 19} cy={e.cy - 33} r="16" fill="#c3c7cf" />
+                                    </g>
+                                </g>
+                            </g>
+                        ))}
+                    </svg>
+                    <svg className="hh-lines" viewBox={box}>
+                        <path className="o" pathLength={1} d={OUTLINE} />
+                        {EYES.map((e, i) => <ellipse key={i} className="e" pathLength={1} cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} transform={`rotate(${e.turn} ${e.cx} ${e.cy})`} />)}
+                        {LINES.map((d, i) => <path key={i} pathLength={1} d={d} style={{ ['--i' as string]: i }} />)}
+                    </svg>
+                </div>
             </div>
+            <Layer name="city" size={[2560, 1448, 1080, 1910]} />
         </section>
     );
 }

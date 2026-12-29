@@ -2,6 +2,12 @@
 (function () {
     var boot = document.getElementById('robtic-boot');
     if (!boot) return;
+    // The home page draws the character instead (app/home/Hero.tsx).
+    if (document.documentElement.hasAttribute('data-intro')) {
+        boot.style.display = 'none';
+        document.documentElement.setAttribute('data-booted', '1');
+        return;
+    }
     // Only on a refresh or a first visit (or coming from the panel or admin): moving between the site's own
     // pages goes straight to the page.
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
