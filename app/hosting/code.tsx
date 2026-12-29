@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-// The code samples of the Hosting page: the editor over the server hall (Bring.tsx) and the panel's editor (Panel.tsx).
+// The code samples of the Hosting page: the editor in the server hall (Bring.tsx).
 
 /** Syntax colours for the code samples. */
 const Kx = ({ children }: { children: ReactNode }) => <span className="k">{children}</span>;

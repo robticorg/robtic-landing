@@ -3,20 +3,13 @@
 import { useState } from 'react';
 import { CODE, LANGS } from './code';
 
-// Inside the building: after the opening the page is in the data center's server hall, and the visitor's own bot is
-// there, in its language, online. The tabs are clicked, never timed.
-
-const ART = '/rl/robtic/site/hero';
+// The first thing in the server hall (Room.tsx): the visitor's own bot, in its language, online. The tabs are clicked, never timed.
 
 export default function Bring() {
     const [lang, setLang] = useState(LANGS[0]!);
     const code = CODE[lang]!;
     return (
         <section className="hl" aria-labelledby="rh-code-title">
-            <picture className="hl-art" aria-hidden="true">
-                <source media="(max-width: 900px) and (orientation: portrait)" srcSet={`${ART}/hall-tall.webp`} />
-                <img src={`${ART}/hall-wide.webp`} alt="" loading="lazy" decoding="async" />
-            </picture>
             <div className="wrap hl-in">
                 <h2 id="rh-code-title" className="rh-h2">Bring the bot you already have.</h2>
                 <p className="rh-sub">Upload it, start from a ready Discord bot, or clone it from GitHub.</p>

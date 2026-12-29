@@ -136,3 +136,20 @@ export function useHouse(root: RefObject<HTMLElement | null>) {
         return () => { stop(); el.removeEventListener('focusin', reach); };
     }, [root]);
 }
+
+// The Hosting page's server hall (hosting/Room.tsx), on the screen for as long as its sections last (T screens).
+//   0.25 - 0.9   it dims, as the first section leaves; it lights up again around the last one, T - 2.4 to T - 1.6
+//   0    - T     slowly towards the window
+export function useRoom(root: RefObject<HTMLElement | null>) {
+    useEffect(() => {
+        const el = root.current!;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const art = el.querySelector<HTMLElement>('.rm-art')!, img = el.querySelector<HTMLElement>('.rm-art picture')!, dim = el.querySelector<HTMLElement>('.rm-dim')!;
+        return follow(el, art, Infinity, (u) => {
+            const length = Math.max(1, el.offsetHeight / art.offsetHeight - 1);
+            const near = Math.min(1, u / length), tall = art.offsetHeight > art.offsetWidth;
+            img.style.transform = `scale(${1 + near * (tall ? 0.25 : 0.55)})`;
+            dim.style.opacity = String(smooth(part(u, 0.25, 0.9)) * (1 - 0.6 * smooth(part(u, length - 2.4, length - 1.6))));
+        });
+    }, [root]);
+}

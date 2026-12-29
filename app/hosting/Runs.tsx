@@ -4,10 +4,10 @@ import { useRef } from 'react';
 import { Check, Database, GitBranch, Layers, Lock, RotateCw, Square } from 'lucide-react';
 import { Card, Msg, step, useCards } from '../home/cards';
 
-// What keeps an app running, in the home page's cards (home/cards.tsx): the live console big, over the server hall, and
+// What keeps an app running, in the home page's cards (home/cards.tsx): the live console big, and
 // four small working pieces beside it.
 
-const LOG = ['[ready] my-bot#0420 is online', '[cmd] /rank by robo', '[cmd] /ticket by patrike', '[voice] joined Lounge', '[cmd] /play by 3mar'];
+const LOG = ['[ready] my-bot#0420 is online', '[cmd] /rank by robo', '[cmd] /ticket by patrike', '[voice] joined Lounge', '[cmd] /play by 3mar', '[ready] heartbeat 42ms', '[cmd] /warn by lina', '[cmd] /rank by omar'];
 const SECRETS = ['DISCORD_TOKEN', 'MONGO_URI', 'API_KEY'];
 
 export default function Runs() {
@@ -19,10 +19,9 @@ export default function Runs() {
                 <h2 id="rh-live-title">It runs. You’ll know if it stops.</h2>
                 <div className="ft ft-hosting">
                     <Card big title="Live console" text="Start, stop and restart, type commands and read the logs as they happen.">
-                        <i className="ft-isle rn-hall" />
                         <div className="ft-term rn-log">
                             <div className="rn-bar"><b><i />Running</b><span><RotateCw size={14} />Restart</span><span><Square size={13} />Stop</span></div>
-                            {LOG.map((l, i) => <p key={l} className={`ft-step${i === 0 ? ' ok' : ''}`} style={step(i * 1.5)}>{l}</p>)}
+                            {LOG.map((l, i) => <p key={l} className={`ft-step${i === 0 ? ' ok' : ''}`} style={step(i * 0.9)}>{l}</p>)}
                             <p><u>&gt;</u> <i className="ft-caret" /></p>
                         </div>
                     </Card>
