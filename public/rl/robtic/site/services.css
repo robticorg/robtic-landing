@@ -584,7 +584,7 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 @keyframes hh-up { from { transform: translateY(9%); } }
 @keyframes hh-wake { from { transform: scaleY(0); } }
 /* ---------- The character with open hands (app/home/Keeper.tsx, moved by home/scene.ts) ----------
-   The first screen stays still for 3.5 more screens of scrolling. With reduced motion
+   The first screen stays still for 4.3 more screens of scrolling. With reduced motion
    this is a still picture under the hero. */
 .hk { --rw: min(94vw, calc(var(--h) * .92)); position: relative; height: 100svh; min-height: 460px; overflow: hidden; }
 .hk::after { content: ""; position: absolute; z-index: 3; inset: auto 0 0; height: 9%; background: linear-gradient(180deg, transparent, var(--bg) 96%); pointer-events: none; }
@@ -627,7 +627,7 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
     .hk-l2 { right: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .js .hh { height: 450vh; height: calc(var(--h) * 4.5); }
+    .js .hh { height: 530vh; height: calc(var(--h) * 5.3); }
     .js .hh-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
     .js :is(.hh-view, .hk) { position: absolute; inset: 0; height: auto; min-height: 0; }
     .js .hk { visibility: hidden; }
@@ -662,8 +662,9 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 
 /* ---- Services (app/home/Services.tsx): one painted night, the data center's island left, the Discord town's right.
    From the back: the sky, the words, the islands with the clouds. */
-.sv { --h: max(100svh, 460px); --at: 50% 62%; --on: #000 40%, transparent 56%; position: relative; isolation: isolate; background: var(--bg); }
-.sv-pin { position: relative; height: 100vh; height: var(--h); overflow: hidden; }
+.sv { --h: max(100svh, 460px); --at: 50% 62%; --on: #000 40%, transparent 56%; position: relative; isolation: isolate; }
+.sv-pin { position: relative; height: 100vh; height: var(--h); overflow: hidden; background: var(--bg); }
+.sv-here { position: absolute; top: 0; }
 .sv-sky, .sv-isles, .sv-words, .sv-paint { position: absolute; inset: 0; }
 .sv-sky { -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%); mask-image: linear-gradient(180deg, transparent, #000 16%); }
 .sv-pin::before { content: ""; position: absolute; z-index: 2; inset: auto 0 0; height: 17%; background: linear-gradient(180deg, transparent, var(--bg) 96%); pointer-events: none; }
@@ -695,25 +696,19 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
     .sv-go { gap: 10px; }
     .sv-go .hm-solid { padding: 0 18px; font-size: 15px; }
 }
+@media (max-width: 900px) and (max-height: 700px) and (orientation: portrait) { .sv-mid { padding-top: 11.5svh; } .sv-go { margin-top: 16px; } .sv-isles { top: 7%; bottom: -7%; } }
 @media (max-width: 350px) { .sv-mid { padding-inline: 8px; } .sv-go { gap: 8px; } .sv-go .hm-solid { padding: 0 12px; font-size: 14px; } }
 @media (prefers-reduced-motion: no-preference) {
-    /* The screen stays for 1.45 more screens of scrolling (home/scene.ts, ISLES); the next section rises into the dark. */
-    .js .sv { height: 245vh; height: calc(var(--h) * 2.45); }
-    .js .sv-pin { position: sticky; top: 0; }
+    /* It starts over the opening's last part (1 + 4.3 - 3.7 screens back) and stays for 2 screens (home/scene.ts). */
+    .js .sv { z-index: 1; height: 300vh; height: calc(var(--h) * 3); margin-top: -160vh; margin-top: calc(var(--h) * -1.6); pointer-events: none; }
+    .js .sv-pin { position: sticky; top: 0; pointer-events: auto; }
+    .js .sv-here { top: calc(var(--h) * .5); }
     .js .sv + .hm-feat { position: relative; z-index: 1; margin-top: -56vh; margin-top: -56svh; }
     .js :is(.sv-words, .sv-isles) { will-change: transform; }
     .sv-clouds { animation: sv-drift 16s ease-in-out infinite alternate; }
     .sv-lit img { animation: sv-lamp 4.6s ease-in-out infinite alternate; }
     .sv-lit.sv-left img { animation-duration: 3.1s; }
-    /* Dawn as it arrives: out of the dark, then the words. */
-    @supports (animation-timeline: view()) {
-        .sv { view-timeline: --sv block; }
-        .sv-pin::after { content: ""; position: absolute; z-index: 3; inset: 0; background: #050a18; opacity: 0; pointer-events: none; animation: sv-dawn linear both; animation-timeline: --sv; animation-range: entry 30% entry 98%; }
-        .sv-mid { animation: sv-mid linear both; animation-timeline: --sv; animation-range: entry 45% entry 90%; }
-    }
 }
-@keyframes sv-dawn { from { opacity: .7; } }
-@keyframes sv-mid { from { opacity: 0; transform: translateY(34px); } }
 @keyframes sv-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
 @keyframes sv-lamp { from { opacity: .45; } to { opacity: 1; } }
 

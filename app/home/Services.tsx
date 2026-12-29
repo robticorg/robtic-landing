@@ -24,7 +24,8 @@ export default function Services() {
     const root = useRef<HTMLElement>(null);
     useIslands(root);
     return (
-        <section className="sv" id="services" ref={root} aria-labelledby="sv-title">
+        <section className="sv" ref={root} aria-labelledby="sv-title">
+            <i className="sv-here" id="services" />
             <div className="sv-pin">
                 <div className="sv-sky" aria-hidden="true"><Paint name="isles-sky" className="sv-paint" /></div>
                 <div className="sv-words">

@@ -10,10 +10,12 @@ import type { RefObject } from 'react';
 //   0.6  - 1.2   the city moves away and fades into the night sky
 //   1.05 - 1.6   the character comes back up, close and with open hands
 //   1.45 - 1.85  the server lands over one hand, then 2.1 - 2.5 the chat over the other
-//   2.95 - 3.5   both, held together, until the page moves on
+//   2.95 - 3.3   both, held together
+//   3.3  - 3.95  he goes down with what he holds, the words after him; from 3.7 the islands appear over the
+//                same sky (useIslands), and at 4.3 this screen leaves, already covered
 // LENGTH is also in services.css (.js .hh, height).
 
-const LENGTH = 3.5;
+const LENGTH = 4.3;
 /** When each line of words comes in and goes out. */
 const WORDS: ReadonlyArray<readonly [number, number]> = [[1.25, 2.08], [2.12, 2.86], [2.9, 9]];
 
@@ -60,15 +62,16 @@ export function useScene(root: RefObject<HTMLElement | null>) {
         const lights = [...el.querySelectorAll<HTMLElement>('.hk-light')], words = [...el.querySelectorAll<HTMLElement>('.hk-words > *')];
 
         const draw = (u: number) => {
-            const down = smooth(part(u, 0, 0.95)), gone = smooth(part(u, 0.6, 1.2)), up = land(part(u, 1.05, 1.6));
+            const down = smooth(part(u, 0, 0.95)), gone = smooth(part(u, 0.6, 1.2)), up = land(part(u, 1.05, 1.6)), sink = smooth(part(u, 3.3, 3.95));
             bot.style.transform = `translate3d(0, ${down * 105}svh, 0)`;
             title.style.transform = `translate3d(0, ${down * 92}svh, 0)`;
             title.style.opacity = String(1 - part(u, 0.55, 0.9));
             away.style.transform = `translate3d(0, ${gone * 7}%, 0) scale(${1 + gone * 0.14})`;
             away.style.opacity = String(1 - gone);
             sky.style.opacity = String(1 - 0.45 * part(u, 1, 1.6));
+            scene.style.opacity = String(1 - part(u, 3.7, 4)); // his light goes with him
             scene.style.visibility = u > 1.02 ? 'visible' : 'hidden';
-            robot.style.transform = `translate3d(0, ${(1 - up) * 108}%, 0)`;
+            robot.style.transform = `translate3d(0, ${(1 - up + sink) * 108}%, 0)`;
             things.forEach((t, i) => {
                 const k = part(u, i ? 2.1 : 1.45, i ? 2.5 : 1.85), s = land(k);
                 t.style.transform = `translate3d(0, ${(1 - s) * 55}%, 0) scale(${0.35 + 0.65 * s})`;
@@ -77,8 +80,8 @@ export function useScene(root: RefObject<HTMLElement | null>) {
             });
             words.forEach((w, i) => {
                 const come = land(part(u, WORDS[i][0], WORDS[i][0] + 0.22)), go = part(u, WORDS[i][1] - 0.16, WORDS[i][1]);
-                w.style.opacity = String(come * (1 - go));
-                w.style.transform = `translate3d(0, ${(1 - come) * 26 - go * 22}px, 0)`;
+                w.style.opacity = String(come * (1 - go) * (1 - part(u, 3.5, 3.8)));
+                w.style.transform = `translate3d(0, calc(${(1 - come) * 26 - go * 22}px + ${sink * 70}svh), 0)`;
             });
             // Which thing is appearing right now: his eyes go to it (home/eyes.ts).
             const look = u > 1.45 && u < 1.9 ? 'server' : u > 2.1 && u < 2.55 ? 'chat' : '';
@@ -88,25 +91,37 @@ export function useScene(root: RefObject<HTMLElement | null>) {
     }, [root]);
 }
 
-// The two islands (home/Services.tsx), the same way the opening leaves: the words go down behind the islands and the
-// clouds, then the scene comes closer and fades into the page while the next section rises.
-// ISLES is also in services.css (.js .sv, height).
-const ISLES = 1.45;
+// The two islands (home/Services.tsx). They lie over the end of the opening: 0 is its 3.7.
+//   0    - 0.42  the night turns into the painted one, in place, as the character goes; the words come in
+//   0.42 - 0.6   held
+//   0.6  - 1.5   the words go down behind the islands and the clouds
+//   1.2  - 1.85  the scene comes closer and fades into the page while the next section rises
+// ISLES and the 3.7 are also in services.css (.js .sv, height and margin).
+const ISLES = 2;
 
 export function useIslands(root: RefObject<HTMLElement | null>) {
     useEffect(() => {
         const el = root.current!;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const get = (s: string) => el.querySelector<HTMLElement>(s)!;
-        const words = get('.sv-words'), sky = get('.sv-sky'), isles = get('.sv-isles');
-        return follow(el, get('.sv-pin'), ISLES, (u) => {
-            const down = smooth(part(u, 0.04, 0.95)), gone = smooth(part(u, 0.65, 1.25));
-            words.style.transform = `translate3d(0, ${down * 78}svh, 0)`;
-            words.style.opacity = String(1 - part(u, 0.55, 0.85));
-            words.style.pointerEvents = u > 0.5 ? 'none' : '';
-            isles.style.transform = `translate3d(0, ${gone * 7}%, 0) scale(${1 + gone * 0.14})`;
+        const pin = get('.sv-pin'), words = get('.sv-words'), sky = get('.sv-sky'), isles = get('.sv-isles');
+        // Reached with the keyboard before it shows, or after it left: go to where it is whole.
+        const reach = (e: FocusEvent) => {
+            if ((e.target as HTMLElement).matches(':focus-visible')) get('.sv-here').scrollIntoView({ behavior: 'instant' });
+        };
+        el.addEventListener('focusin', reach);
+        const stop = follow(el, pin, ISLES, (u) => {
+            const come = smooth(part(u, 0, 0.42)), said = land(part(u, 0.18, 0.5));
+            const down = smooth(part(u, 0.6, 1.5)), gone = smooth(part(u, 1.2, 1.8));
+            pin.style.opacity = String(come);
+            pin.style.pointerEvents = u < 0.25 ? 'none' : '';
+            words.style.transform = `translate3d(0, calc(${(1 - said) * 34}px + ${down * 78}svh), 0)`;
+            words.style.opacity = String(said * (1 - part(u, 1.1, 1.4)));
+            words.style.pointerEvents = u > 1.05 ? 'none' : '';
+            isles.style.transform = `translate3d(0, ${(1 - come) * 5 + gone * 7}%, 0) scale(${1 + gone * 0.14})`;
             isles.style.opacity = String(1 - gone);
-            sky.style.opacity = String(1 - smooth(part(u, 0.75, 1.3)));
+            sky.style.opacity = String(1 - smooth(part(u, 1.3, 1.85)));
         });
+        return () => { stop(); el.removeEventListener('focusin', reach); };
     }, [root]);
 }
