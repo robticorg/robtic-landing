@@ -518,131 +518,6 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .dl[data-motion]:not([data-entered]) .dl-hero-txt > *, .dl[data-motion]:not([data-entered]) .dl-stage { opacity: 0; }
 
 /* Buttons: one white pill (the main action), one quiet ghost. */
-/* ---------- Home hero (app/home/Hero.tsx) ----------
-   The name and the character stand on the bottom of the screen, both sized from the screen's height and width, so
-   nothing is cut on a low laptop, a tall phone or a wide monitor. */
-.hh { --h: max(100svh, 460px); --f: min(25vw, calc(var(--h) * .43)); --lap: -.27; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; background: var(--bg); isolation: isolate; }
-.hh-view { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
-.hh-view::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
-/* The sky starts under the top bar's middle, so the moon never sits behind its buttons. */
-.hh-layer { position: absolute; inset: 40px 0 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 90px); mask-image: linear-gradient(180deg, transparent, #000 90px); }
-.hh-layer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.hh-sky-in { position: absolute; inset: 0; }
-.hh-away { position: absolute; z-index: 3; inset: 0; transform-origin: 50% 100%; pointer-events: none; }
-.hh-city img { object-position: 50% 100%; }
-.hh-stage { position: absolute; left: 0; right: 0; bottom: var(--foot); display: flex; flex-direction: column; align-items: center; }
-/* The name stands in the sky, behind the character's head and the towers: only its outline, faint, fading at its foot. */
-.hh-title { position: relative; z-index: 1; width: calc(var(--f) * 2.98); margin: 0 0 calc(var(--f) * var(--lap)); -webkit-mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); }
-.hh-title svg { display: block; width: 100%; height: auto; fill: none; stroke: rgba(226, 239, 255, .5); }
-.hh-title path { stroke-width: 7; stroke-linejoin: round; }
-.hh-bot { position: relative; z-index: 2; width: var(--w); aspect-ratio: 1065 / 1195; }
-.hh-bot::before { content: ""; position: absolute; z-index: -1; inset: -16% -32%; background: radial-gradient(closest-side, rgba(74, 144, 255, .3), rgba(74, 144, 255, .1) 52%, transparent); }
-.hh-body { height: 100%; overflow: hidden; }
-.hh-body img { display: block; width: 100%; height: 100%; }
-.hh-eyes, .hh-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hh-lines { fill: none; stroke: #fff; stroke-width: 2.6; opacity: 0; }
-.hh-lines .o { stroke-width: 5; }
-.hh-lines .e { stroke-width: 4; }
-@media (orientation: portrait) {
-    .hh { --foot: calc(var(--h) * .19); --f: min(31vw, calc(var(--h) * .3)); --lap: -.15; --w: min(84vw, calc(var(--h) * .54)); }
-    .hh-layer img { object-position: 50% 22%; }
-    .hh-city img { object-position: 50% 52%; }
-    .hh-title path { stroke-width: 11; }
-}
-@media (max-width: 760px) and (orientation: portrait) {
-    .hh { --foot: calc(var(--h) * .21); }
-}
-
-/* The home page's loading screen: the character is drawn on the dark page, then everything else arrives. */
-html[data-intro] #robtic-boot { display: none; }
-html[data-intro="draw"] { overflow: hidden; }
-/* Not quite 0: the browser paints the pictures now, so nothing stalls when they appear. */
-html[data-intro="draw"] :is(.hh-layer, .hh-title, .hh-body, .hh-eyes) { opacity: .002; will-change: opacity; }
-html[data-intro="draw"] .bar { opacity: 0; }
-html[data-intro="draw"] .hh-bot::before { opacity: 0; }
-html[data-intro="draw"] .hh-view::after { opacity: 0; }
-html[data-intro="draw"] .hh-lines { opacity: 1; }
-html:is([data-intro="draw"], [data-intro="open"]) .hh-lines > * { stroke-dasharray: 1 1.2; animation: hh-draw 900ms calc(650ms + var(--i, 0) * 26ms) cubic-bezier(.45, 0, .2, 1) both; }
-html:is([data-intro="draw"], [data-intro="open"]) .hh-lines .o { animation-duration: 1900ms; animation-delay: 100ms; }
-html:is([data-intro="draw"], [data-intro="open"]) .hh-lines .e { animation-duration: 700ms; animation-delay: 1500ms; }
-html[data-intro="open"] .hh-lines { animation: hh-out 1100ms 700ms ease both; }
-/* The colour rises inside the drawing: the frame moves up while the picture in it stays where it is. */
-html[data-intro="open"] .hh-body { animation: hh-fill 1300ms cubic-bezier(.4, 0, .2, 1) both; }
-html[data-intro="open"] .hh-body img { animation: hh-hold 1300ms cubic-bezier(.4, 0, .2, 1) both; }
-html[data-intro="open"] .hh-bot::before { animation: hh-in 1600ms 500ms ease both; }
-html[data-intro="open"] .hh-eye { animation: hh-wake 520ms 1150ms cubic-bezier(.23, 1, .32, 1) both; }
-html[data-intro="open"] .hh-layer { animation: hh-in 1500ms 250ms ease both; }
-html[data-intro="open"] .hh-city img { animation: hh-up 1700ms 250ms cubic-bezier(.23, 1, .32, 1) both; }
-html[data-intro="open"] .hh-title { animation: hh-in 600ms 700ms ease both; }
-html[data-intro="open"] .hh-title path { stroke-dasharray: 1 1.2; animation: hh-draw 1700ms calc(800ms + var(--i) * 110ms) cubic-bezier(.45, 0, .2, 1) both; }
-html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
-@keyframes hh-draw { from { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes hh-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes hh-fill { from { transform: translateY(100%); } }
-@keyframes hh-hold { from { transform: translateY(-100%); } }
-@keyframes hh-in { from { opacity: 0; } }
-@keyframes hh-up { from { transform: translateY(9%); } }
-@keyframes hh-wake { from { transform: scaleY(0); } }
-/* ---------- The character with open hands (app/home/Keeper.tsx, moved by home/scene.ts) ----------
-   The first screen stays still for 4.3 more screens of scrolling. With reduced motion
-   this is a still picture under the hero. */
-.hk { --rw: min(94vw, calc(var(--h) * .92)); position: relative; height: 100svh; min-height: 460px; overflow: hidden; }
-.hk::after { content: ""; position: absolute; z-index: 3; inset: auto 0 0; height: 9%; background: linear-gradient(180deg, transparent, var(--bg) 96%); pointer-events: none; }
-.hk::before { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(var(--rw) * 1.7); height: calc(var(--rw) * .8); margin-left: calc(var(--rw) * -.85); background: radial-gradient(closest-side, rgba(38, 120, 255, .3), transparent); }
-.hk-words { position: absolute; z-index: 4; inset: 76px 20px auto; height: calc(var(--h) - 76px - var(--rw) * .7); display: grid; place-items: center; text-align: center; }
-.hk-words > * { grid-area: 1 / 1; }
-.hk-words h2 { margin: 0; font-size: clamp(30px, min(5vw, calc(var(--h) * .088)), 104px); line-height: 1.04; font-weight: 800; text-wrap: balance; }
-.hk-words p { max-width: 34em; margin: calc(var(--h) * .014) auto 0; color: #b7c6e0; font-size: clamp(16px, calc(var(--h) * .023), 28px); line-height: 1.5; text-wrap: balance; }
-.hk-robot { position: absolute; z-index: 2; left: 50%; bottom: 0; width: var(--rw); margin-left: calc(var(--rw) / -2); aspect-ratio: 1600 / 1051; }
-.hk-body { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(180deg, #000 87%, transparent 99%); mask-image: linear-gradient(180deg, #000 87%, transparent 99%); }
-.hk-eyes { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hk-tall { display: none; }
-.hk-thing { position: absolute; width: 24%; bottom: 38%; transform-origin: 50% 100%; }
-.hk-server { left: -1.5%; }
-.hk-chat { right: -3%; width: 26.5%; }
-.hk-thing img { display: block; width: 100%; height: auto; }
-.hk-thing svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hk-server circle { fill: #06121a; opacity: 0; }
-.hk-chat circle { fill: #060713; opacity: 0; }
-/* The light between a hand and what floats over it. */
-.hk-light { position: absolute; bottom: 22%; width: 24%; height: 26%; background: radial-gradient(50% 60% at 50% 88%, rgba(120, 235, 255, .75), rgba(60, 160, 255, .28) 45%, transparent); }
-.hk-l1 { left: -1.5%; }
-.hk-l2 { right: -1.5%; }
-@media (orientation: portrait) {
-    /* Upright screens: his hands are in front of him, so both things stand in them and he can be much bigger. */
-    .hk { --rw: min(88vw, calc(var(--h) * .44)); }
-    .hk::after { height: 5%; }
-    .hk-words { height: calc(var(--h) * .97 - 76px - var(--rw) * 1.4); }
-    .hk-words h2 { font-size: clamp(27px, min(9vw, calc(var(--h) * .05)), 64px); }
-    .hk-words p { font-size: clamp(15px, calc(var(--h) * .02), 22px); }
-    .hk-robot { bottom: 3%; aspect-ratio: 1080 / 1509; }
-    .hk-body { -webkit-mask-image: linear-gradient(180deg, #000 94%, transparent); mask-image: linear-gradient(180deg, #000 94%, transparent); }
-    .hk-wide { display: none; }
-    .hk-tall { display: block; }
-    .hk-thing { bottom: 14.5%; }
-    .hk-server { left: 0; width: 36%; }
-    .hk-chat { right: -4%; width: 42%; }
-    .hk-light { bottom: 8%; width: 38%; height: 16%; }
-    .hk-l1 { left: 0; }
-    .hk-l2 { right: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-    .js .hh { height: 530vh; height: calc(var(--h) * 5.3); }
-    .js .hh-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
-    .js :is(.hh-view, .hk) { position: absolute; inset: 0; height: auto; min-height: 0; }
-    .js .hk { visibility: hidden; }
-    .js :is(.hh-bot, .hh-title, .hh-away, .hk-robot, .hk-thing) { will-change: transform; }
-    .hk-float { animation: hk-float 5s ease-in-out infinite alternate; }
-    .hk-chat .hk-float { animation-duration: 6.2s; animation-delay: -2s; }
-    .hk-server circle { animation: hk-led 3.7s steps(1) infinite; }
-    .hk-chat circle { animation: hk-dot 1.5s ease-in-out infinite; }
-}
-@media not (prefers-reduced-motion: no-preference) { .hk-words { display: flex; justify-content: center; gap: 32px; } .hk-words > * { flex: 1; max-width: 340px; } .hk-words h2 { font-size: 26px; } .hk-words p { font-size: 15px; } }
-@media not (prefers-reduced-motion: no-preference) { @media (orientation: portrait) { .hk { height: auto; min-height: 0; padding-top: 40px; } .hk-words { position: static; height: auto; flex-direction: column; } .hk-robot { position: relative; margin-top: 24px; } } }
-@keyframes hk-float { from { transform: translateY(-2.5%); } to { transform: translateY(2.5%); } }
-@keyframes hk-led { 0%, 100% { opacity: 0; } 62% { opacity: .75; } 70% { opacity: 0; } }
-@keyframes hk-dot { 0%, 60%, 100% { opacity: .62; } 30% { opacity: 0; } }
-
 .hm-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 .hm-ctas .btn-primary, .hm-solid, .hm-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px;
@@ -677,8 +552,8 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 .sv-dim { opacity: 0; transition: opacity 450ms ease; }
 .sv-dim img { filter: brightness(.42) saturate(.85); }
 .sv-mid { padding: clamp(84px, 21svh, 300px) 20px 0; text-align: center; }
-.sv h2 { margin: 0; font-size: clamp(34px, min(4.6vw, 9svh), 100px); line-height: 1.06; font-weight: 800; }
-.sv h2 span { display: block; }
+.sv h1 { margin: 0; font-size: clamp(34px, min(4.6vw, 9svh), 100px); line-height: 1.06; font-weight: 800; }
+.sv h1 span { display: block; }
 .sv-go { display: flex; justify-content: center; gap: 14px; margin-top: clamp(20px, 4svh, 42px); }
 .sv-go .hm-solid { min-height: 52px; white-space: nowrap; }
 .sv-go .hm-solid svg { transition: transform 200ms var(--ease-out); }
@@ -692,17 +567,21 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
     .sv { --h: max(100svh, 540px); --at: 50% 78%; }
     .sv-clouds { background-image: url(hero/isles-tall.webp); }
     .sv-mid { padding-top: 13svh; }
-    .sv h2 { font-size: clamp(32px, min(10.4vw, 6svh), 76px); }
+    .sv h1 { font-size: clamp(32px, min(10.4vw, 6svh), 76px); }
     .sv-go { gap: 10px; }
     .sv-go .hm-solid { padding: 0 18px; font-size: 15px; }
 }
 @media (max-width: 900px) and (max-height: 700px) and (orientation: portrait) { .sv-mid { padding-top: 11.5svh; } .sv-go { margin-top: 16px; } .sv-isles { top: 7%; bottom: -7%; } }
 @media (max-width: 350px) { .sv-mid { padding-inline: 8px; } .sv-go { gap: 8px; } .sv-go .hm-solid { padding: 0 12px; font-size: 14px; } }
 @media (prefers-reduced-motion: no-preference) {
-    /* It starts over the opening's last part (1 + 4.3 - 3.7 screens back) and stays for 2 screens (home/scene.ts). */
-    .js .sv { z-index: 1; height: 300vh; height: calc(var(--h) * 3); margin-top: -160vh; margin-top: calc(var(--h) * -1.6); pointer-events: none; }
+    /* It stays for 1.4 screens (home/scene.ts). */
+    .js .sv { z-index: 1; height: 240vh; height: calc(var(--h) * 2.4); pointer-events: none; }
     .js .sv-pin { position: sticky; top: 0; pointer-events: auto; }
-    .js .sv-here { top: calc(var(--h) * .5); }
+    /* Its entrance, once the loading screen is gone: the islands come up out of the clouds, the lamps go on, the words land. */
+    .hm[data-motion]:not([data-entered]) :is(.sv-mid > *, .sv-isles > *) { opacity: 0; }
+    .hm[data-entered] .sv-isles > .sv-paint:first-child { animation: sv-up 1500ms var(--ease-out) backwards; }
+    .hm[data-entered] .sv-mid > * { animation: hm-rise 800ms 260ms var(--ease-out) backwards; }
+    .hm[data-entered] .sv-mid > .sv-go { animation-delay: 420ms; }
     .js .sv + .hm-feat { position: relative; z-index: 1; margin-top: -56vh; margin-top: -56svh; }
     .js :is(.sv-words, .sv-isles) { will-change: transform; }
     .sv-clouds { animation: sv-drift 16s ease-in-out infinite alternate; }
@@ -710,6 +589,7 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
     .sv-lit.sv-left img { animation-duration: 3.1s; }
 }
 @keyframes sv-drift { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+@keyframes sv-up { from { opacity: 0; transform: translateY(7%); } }
 @keyframes sv-lamp { from { opacity: .45; } to { opacity: 1; } }
 
 /* ---- Features (app/home/Features.tsx): what both services do, as cards. */
@@ -871,7 +751,7 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 @keyframes ft-hop { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-7px); } }
 
 /* ---- One account (app/home/Account.tsx): the door between the islands. The stage keeps the painting's shape and stands
-   on the bottom of the screen, so everything placed in it (.ac-door, the light's masks) stays on the same painted spot. */
+   on the bottom of the screen, so everything placed in it (the light and its masks) stays on the same painted spot. */
 .ac { --h: max(100svh, 340px); --ratio: 1.7684; position: relative; }
 .ac-pin { position: relative; height: 100vh; height: var(--h); overflow: hidden; background: var(--bg); }
 .ac-scene { position: absolute; inset: 0; transform-origin: 50% 70%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent 99%); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent 99%); }
@@ -879,55 +759,32 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 .ac-paint, .ac-paint img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
 .ac-l1 { -webkit-mask-image: radial-gradient(17% 34% at 50% 72%, #000 55%, transparent); mask-image: radial-gradient(17% 34% at 50% 72%, #000 55%, transparent); }
 .ac-l2 { -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 24%, #000 76%, transparent 88%); mask-image: linear-gradient(90deg, transparent 12%, #000 24%, #000 76%, transparent 88%); }
-.ac-door { position: absolute; left: 50%; top: 70%; width: 2px; height: 2px; }
 .ac-glow { position: absolute; left: 50%; top: 68.5%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 190, 92, .5), rgba(255, 170, 70, .15) 45%, transparent); mix-blend-mode: screen; }
 .ac-words { position: relative; z-index: 1; padding: clamp(76px, 13svh, 200px) 20px 0; text-align: center; }
 .ac h2 { margin: 0; font-size: clamp(34px, min(4.8vw, 9svh), 104px); line-height: 1.05; font-weight: 800; }
 .ac h2 span { display: block; }
-.ac-slot { display: grid; justify-items: center; gap: 26px; margin-top: clamp(18px, 3.6svh, 44px); }
-.ac-ways { --coin: clamp(54px, min(4vw, 6.6svh), 90px); display: flex; justify-content: center; gap: clamp(20px, 2.6vw, 44px); margin: 0; padding: 0; list-style: none; }
-.ac-ways li { display: grid; justify-items: center; gap: 9px; min-width: 60px; }
-.ac-ways span { display: grid; place-items: center; width: var(--coin); height: var(--coin); border-radius: 50%; color: #2b1a02; background: radial-gradient(circle at 34% 26%, #fff3d2, #ffd07a 46%, #f0a63f); box-shadow: inset 0 0 0 2px rgba(255, 244, 214, .65), 0 0 34px rgba(255, 184, 84, .45); }
-.ac-ways svg { width: 42%; height: 42%; }
-.ac-ways b { font-size: clamp(15.5px, 1vw, 21px); font-weight: 600; }
 .ac-said span { white-space: nowrap; }
-.ac-said { max-width: 33em; margin: 0; color: #d5e1f6; font-size: clamp(16.5px, min(1.35vw, 2.6svh), 30px); line-height: 1.5; text-wrap: balance; }
-.ac-tag { position: absolute; z-index: 1; bottom: clamp(20px, 6svh, 70px); display: flex; align-items: center; gap: 9px; margin: 0; padding: 11px 18px 11px 14px; border-radius: 99px; background: rgba(9, 18, 40, .86); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 14px 34px -12px #000; font-size: clamp(16px, 1vw, 22px); font-weight: 700; white-space: nowrap; }
-.ac-tag svg { box-sizing: content-box; padding: 4px; border-radius: 50%; background: #34d399; color: #03130d; }
-.ac-tag-d svg { background: #a7a9ff; color: #0c0b2b; }
-.ac-tag-h { left: max(20px, 9vw); } .ac-tag-d { right: max(20px, 9vw); }
+.ac-said { max-width: 33em; margin: clamp(14px, 2.6svh, 32px) auto 0; color: #d5e1f6; font-size: clamp(16.5px, min(1.35vw, 2.6svh), 30px); line-height: 1.5; text-wrap: balance; }
 @media (max-width: 900px) and (orientation: portrait) {
     .ac { --ratio: .5655; }
     .ac-l1 { -webkit-mask-image: radial-gradient(28% 17% at 50% 75%, #000 55%, transparent); mask-image: radial-gradient(28% 17% at 50% 75%, #000 55%, transparent); }
     .ac-l2 { -webkit-mask-image: linear-gradient(180deg, transparent 63%, #000 69%); mask-image: linear-gradient(180deg, transparent 63%, #000 69%); }
-    .ac-door { top: 73.5%; } .ac-glow { top: 73%; width: 62%; }
     .ac-words { padding-top: clamp(64px, 11svh, 150px); }
     .ac h2 { font-size: clamp(30px, min(9.6vw, 6svh), 76px); }
-    .ac-ways { gap: clamp(6px, 3vw, 34px); }
-    .ac-tag { bottom: 88px; padding: 9px 13px 9px 9px; font-size: 14.5px; } /* over the back-to-top button */
-    .ac-tag-h { left: 14px; } .ac-tag-d { right: 14px; }
 }
-@media (max-width: 350px) { .ac-tag { bottom: 74px; font-size: 13px; padding: 6px 11px 6px 6px; gap: 6px; } .ac-tag-h { left: 10px; } .ac-tag-d { right: 10px; } }
 @media (max-height: 480px) and (orientation: landscape) { /* a phone on its side */
     .ac-words { padding-top: 48px; }
     .ac h2 { font-size: 30px; } .ac h2 span { display: inline; }
-    .ac-slot { margin-top: 12px; }
-    .ac-ways { --coin: 42px; } .ac-ways b { display: none; } .ac-said { font-size: 16px; }
-    .ac-tag { bottom: 16px; font-size: 14px; padding: 7px 12px 7px 7px; } .ac-tag-d { right: 84px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .js .ac { height: 360vh; height: calc(var(--h) * 3.6); }
+    .js .ac { height: 295vh; height: calc(var(--h) * 2.95); }
     .js .ac-pin { position: sticky; top: 0; }
     .js .ac + .hm-close { z-index: 1; margin-top: -50vh; margin-top: -50svh; }
-    /* The words after the door opened take the place of the ways that went in. */
-    .js .ac-slot { gap: 0; } .js .ac-slot > * { grid-area: 1 / 1; } .js .ac-said { opacity: 0; }
-    .js .ac-tag, .js .ac-lit, .js .ac-glow { opacity: 0; }
-    .ac-ways span { animation: ac-bob 3.4s calc(var(--i) * -.8s) ease-in-out infinite alternate; }
+    .js .ac-lit, .js .ac-glow { opacity: 0; }
     .ac-l1 img { animation: sv-lamp 4.2s ease-in-out infinite alternate; }
 }
 /* Without the motion the ways and the words show together, so the door stands lower. */
-@media (prefers-reduced-motion: reduce) and (min-height: 481px) and (min-aspect-ratio: 1/1) { .ac { --h: max(100svh, 780px); } .ac-stage { bottom: -11%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%); mask-image: linear-gradient(180deg, transparent, #000 34%); } .ac-slot { gap: 16px; } }
-@keyframes ac-bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) and (min-height: 481px) and (min-aspect-ratio: 1/1) { .ac { --h: max(100svh, 780px); } .ac-stage { bottom: -11%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%); mask-image: linear-gradient(180deg, transparent, #000 34%); } }
 
 /* ---- Close: one line and the actions, in the light that leads into the FAQ. */
 .hm-close { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 90vh; padding: 0 20px; text-align: center; overflow: hidden; }

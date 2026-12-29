@@ -5,6 +5,7 @@ import { ORIGIN, PANEL_URL, SOCIAL_ICONS } from '@/lib/site';
 import { getSiteData, resolveContact, resolveSocials } from '@/lib/site-data';
 import AuthActions from './AuthActions';
 import Sitter from './Sitter';
+import { NAME, NAME_BOX } from './robtic-name';
 import SiteNav from './SiteNav';
 import { asset } from '@/lib/asset';
 
@@ -50,13 +51,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: '#070b14' };
 
-// Same rule as landing-boot.js. The timer is the way out if the page's own code never arrives.
-const HOME_INTRO =
-    `(function(){if(location.pathname!=='/')return;var d=document.documentElement,n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,f=null;` +
+// The loading screen shows on a first visit or a refresh (or coming from the panel or admin): moving between the site's own
+// pages goes straight to the page. Decided before the first paint; landing-boot.js ends it.
+const BOOT_RULE =
+    `(function(){var d=document.documentElement,n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,f=null;` +
     `try{f=document.referrer?new URL(document.referrer):null}catch(e){}` +
-    `var inside=(!n||n.type!=='reload')&&!/(?:^|; )robtic_transit=1/.test(document.cookie)&&f&&f.origin===location.origin&&!/^\\/(panel|auth|admin)(\\/|$)/.test(f.pathname);` +
-    `if(inside||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='off';return}` +
-    `d.dataset.intro='draw';setTimeout(function(){if(d.dataset.intro==='draw')d.dataset.intro='open'},7000)})();`;
+    `if((!n||n.type!=='reload')&&!/(?:^|; )robtic_transit=1/.test(document.cookie)&&f&&f.origin===location.origin&&!/^\\/(panel|auth|admin)(\\/|$)/.test(f.pathname))d.setAttribute('data-booted','1')})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
     // Contact email and socials are owned by the panel (set in the admin console, stored in the DB); the landing
@@ -102,18 +102,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
-                {/* The home page has its own loading screen, the character being drawn (app/home/Hero.tsx), on a first visit
-                    or a refresh; coming from another page of the site it simply shows. Decided before the first paint. */}
-                <script dangerouslySetInnerHTML={{ __html: HOME_INTRO }} />
+                <script dangerouslySetInnerHTML={{ __html: BOOT_RULE }} />
             </head>
             <body>
-                {/* The eyes while the page loads: they blink once, then fade out once the page is there (landing-boot.js:
-                    a first visit or a refresh only; moving between the site's own pages goes straight to the page). */}
+                {/* While the page loads: the name RobTic is drawn as an outline, letter by letter, and fills once the page is there. */}
                 <div id="robtic-boot" aria-hidden="true">
-                    <video autoPlay muted loop playsInline disablePictureInPicture preload="auto" poster="/rl/robtic/loading.jpg">
-                        <source src="/rl/robtic/loading.webm" type="video/webm" />
-                        <source src="/rl/robtic/loading.mp4" type="video/mp4" />
-                    </video>
+                    <svg viewBox={NAME_BOX.join(' ')}>
+                        {[NAME.slice(0, 3), NAME.slice(3)].map((part, n) => (
+                            <g key={n} className={n ? 'tic' : undefined}>
+                                {part.map((d, i) => <path key={i} d={d} pathLength={1} style={{ ['--i' as string]: n * 3 + i }} />)}
+                            </g>
+                        ))}
+                    </svg>
                 </div>
                 <TopProgress />
 

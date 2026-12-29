@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useIslands } from './scene';
 
-// Robtic's two services in one painted night: the data center's island on the left, the Discord town's on the right, one
+// The top of the home page: Robtic's two services in one painted night, the data center's island on the left, the Discord town's on the right, one
 // line and the two ways in under the same moon.
 //   layers   the sky with the moon, the words, then the islands and the clouds as their own cut-out picture, so the words
 //            go down behind them. Pointing at a button lights its island (services.css, .sv).
@@ -16,7 +16,7 @@ const TALL = '(max-width: 900px) and (orientation: portrait)';
 const Paint = ({ name, end = '', className }: { name: string; end?: string; className: string }) => (
     <picture className={className}>
         <source media={TALL} srcSet={`${ART}/${name}-tall${end}.webp`} />
-        <img src={`${ART}/${name}-wide${end}.webp`} alt="" loading="lazy" />
+        <img src={`${ART}/${name}-wide${end}.webp`} alt="" fetchPriority="high" />
     </picture>
 );
 
@@ -30,7 +30,7 @@ export default function Services() {
                 <div className="sv-sky" aria-hidden="true"><Paint name="isles-sky" className="sv-paint" /></div>
                 <div className="sv-words">
                     <div className="sv-mid">
-                        <h2 id="sv-title">Host your apps. <span>Run your Discord.</span></h2>
+                        <h1 id="sv-title">Host your apps. <span>Run your Discord.</span></h1>
                         <div className="sv-go">
                             <a className="hm-solid sv-h" href="/hosting">Explore Hosting <ArrowRight size={17} aria-hidden="true" /></a>
                             <a className="hm-solid sv-d" href="/discord">Explore Discord <ArrowRight size={17} aria-hidden="true" /></a>
