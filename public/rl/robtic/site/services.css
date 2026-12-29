@@ -378,7 +378,7 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 /* ---------- The Discord page's opening (app/discord/Hero.tsx) ----------
    The name and the character stand on the bottom of the screen, both sized from the screen's height and width, so
    nothing is cut on a low laptop, a tall phone or a wide monitor. */
-.hh { --h: max(100svh, 460px); --f: min(24vw, calc(var(--h) * .38)); --lap: -.36; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; background: var(--bg); isolation: isolate; }
+.hh { --h: max(100svh, 460px); --f: min(24vw, calc(var(--h) * .38)); --lap: -.25; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; background: var(--bg); isolation: isolate; }
 .hh-view { position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; }
 .hh-view::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
 /* The sky starts under the top bar's middle, so the moon never sits behind its buttons. */
@@ -389,7 +389,7 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .hh-city img { object-position: 50% 100%; }
 .hh-stage { position: absolute; left: 0; right: 0; bottom: var(--foot); display: flex; flex-direction: column; align-items: center; }
 /* The name stands in the sky, behind the character's head and the towers: only its outline, faint, fading at its foot. */
-.hh-title { position: relative; z-index: 1; width: calc(var(--f) * 2.98); margin: 0 0 calc(var(--f) * var(--lap)); -webkit-mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); }
+.hh .hh-title { position: relative; z-index: 1; width: calc(var(--f) * 2.98); margin: 0 0 calc(var(--f) * var(--lap)); -webkit-mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); }
 .hh-title svg { display: block; width: 100%; height: auto; fill: none; stroke: rgba(226, 239, 255, .5); }
 .hh-title path { stroke-width: 7; stroke-linejoin: round; }
 .hh-bot { position: relative; z-index: 2; width: var(--w); aspect-ratio: 1065 / 1195; }
@@ -415,6 +415,7 @@ html[data-intro] #robtic-boot { display: none; }
 html[data-intro="draw"] { overflow: hidden; }
 /* Not quite 0: the browser paints the pictures now, so nothing stalls when they appear. */
 html[data-intro="draw"] :is(.hh-layer, .hh-title, .hh-body, .hh-eyes) { opacity: .002; will-change: opacity; }
+html[data-intro="draw"] .hh-title { visibility: hidden; } /* the scene sets its opacity: only the character is drawn while loading */
 html[data-intro="draw"] .bar { opacity: 0; }
 html[data-intro="draw"] .hh-bot::before { opacity: 0; }
 html[data-intro="draw"] .hh-view::after { opacity: 0; }
