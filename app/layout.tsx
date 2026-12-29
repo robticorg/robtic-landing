@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { ORIGIN, PANEL_URL, SOCIAL_ICONS } from '@/lib/site';
 import { getSiteData, resolveContact, resolveSocials } from '@/lib/site-data';
 import AuthActions from './AuthActions';
+import Sitter from './Sitter';
 import SiteNav from './SiteNav';
 import { asset } from '@/lib/asset';
 
@@ -49,6 +50,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: '#070b14' };
 
+// Same rule as landing-boot.js. The timer is the way out if the page's own code never arrives.
+const HOME_INTRO =
+    `(function(){if(location.pathname!=='/')return;var d=document.documentElement,n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,f=null;` +
+    `try{f=document.referrer?new URL(document.referrer):null}catch(e){}` +
+    `var inside=(!n||n.type!=='reload')&&!/(?:^|; )robtic_transit=1/.test(document.cookie)&&f&&f.origin===location.origin&&!/^\\/(panel|auth|admin)(\\/|$)/.test(f.pathname);` +
+    `if(inside||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='off';return}` +
+    `d.dataset.intro='draw';setTimeout(function(){if(d.dataset.intro==='draw')d.dataset.intro='open'},7000)})();`;
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
     // Contact email and socials are owned by the panel (set in the admin console, stored in the DB); the landing
     // only reads them. getSiteData is cached (ISR), so this doesn't hit the panel on every render.
@@ -76,7 +85,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ],
     };
     return (
-        <html lang="en" className="js">
+        <html lang="en" className="js" suppressHydrationWarning>
             <head>
                 <link
                     rel="stylesheet"
@@ -93,6 +102,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
+                {/* The home page has its own loading screen, the character being drawn (app/home/Hero.tsx), on a first visit
+                    or a refresh; coming from another page of the site it simply shows. Decided before the first paint. */}
+                <script dangerouslySetInnerHTML={{ __html: HOME_INTRO }} />
             </head>
             <body>
                 {/* The eyes while the page loads: they blink once, then fade out once the page is there (landing-boot.js:
@@ -181,7 +193,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                         </div>
                     </div>
                     <div className="mark-wrap" aria-hidden="true">
-                        <span className="mark">Rob<span className="t">T<img className="sitter" src="/rl/robtic/site/robot-sitting.webp" alt="" /></span>ic</span>
+                        <span className="mark">Rob<span className="t">T<Sitter /></span>ic</span>
                     </div>
                 </footer>
 

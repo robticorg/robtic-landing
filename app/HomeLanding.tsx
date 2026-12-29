@@ -1,81 +1,21 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import {
-    ArrowRight, Bell, Boxes, CalendarClock, Cpu, Database, GitBranch, Globe, KeyRound, Layers, Lock, Music, Gavel,
-    ShieldCheck, Sparkles, Terminal, Ticket, Trophy, UserCog, Users, Wand2, ScrollText, MessageSquareReply, Languages, Globe2,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
 import { afterBoot } from './after-boot';
 import HeroCta from './HeroCta';
-import TypeOnce from './TypeOnce';
-import Hexagons from './home/Hexagons';
-import MorphTitle from './home/MorphTitle';
-import Marquee from './home/Marquee';
-import Orbit from './home/Orbit';
-import { DiscordScene, HostingScene } from './home/Scenes';
+import Account from './home/Account';
+import Features from './home/Features';
+import Hero from './home/Hero';
+import Services from './home/Services';
 
-// Robtic's home: about Robtic, then its two services, each in a world of its own, told in what you can do with them.
-//   hero      a honeycomb background and a title that morphs "Your Life" ⇄ "Your Community";
-//   worlds    Hosting (emerald) and Discord (blurple), each one screen: a promise, three outcomes, a small live scene;
-//   features  everything both can do, in two slow rows moving opposite ways;
-//   account   "One account. Every Robtic service." typed by the scroll, under a half orbit of Robtic characters;
+// Robtic's home: about Robtic, then its two services and what you can do with them.
+//   hero      the character behind a night city, drawn as the page loads; scrolling sends him down, clears the city and
+//             brings him back holding what Robtic does (home/Hero.tsx);
+//   services  one screen: a data center on the left, a Discord community on the right, the way into each between them;
+//   features  what both can do, as cards with working pieces of the product (home/Features.tsx);
+//   account   one door between the two islands: every way to sign in opens it, and it lights both (home/Account.tsx);
 //   close     one line and the actions, into the FAQ.
-// Everything shows without JavaScript; reduced motion stops the morph, the rows and the orbit.
-
-const MORPHS = ['Your Life', 'Your Community'];
-
-type Item = readonly [LucideIcon, string];
-
-const HOSTING_DOES: Item[] = [
-    [Database, 'Install your data directly with your app'],
-    [GitBranch, 'Deploy from GitHub in one click'],
-    [Bell, 'Get told on Discord when something breaks'],
-];
-const DISCORD_DOES: Item[] = [
-    [Gavel, 'Full moderation system to control your community'],
-    [Trophy, 'Levels and rewards that keep members active'],
-    [Ticket, 'Tickets and support that stay organised'],
-];
-
-const HOSTING_ALL: Item[] = [
-    [Boxes, 'Bots, sites and APIs on one canvas'],
-    [Database, 'Your data, right beside your app'],
-    [GitBranch, 'Ship straight from GitHub'],
-    [Terminal, 'A live console in the browser'],
-    [Wand2, 'Edit your code without leaving the page'],
-    [CalendarClock, 'Backups on a schedule'],
-    [Globe, 'Your own domain, secured'],
-    [Lock, 'Secrets kept encrypted'],
-    [Users, 'Build together as a team'],
-    [Cpu, 'Resources shared the way you choose'],
-];
-const DISCORD_ALL: Item[] = [
-    [ShieldCheck, 'Stop raids before anyone notices'],
-    [Trophy, 'Levels, points and streaks'],
-    [Ticket, 'Ticket panels you design'],
-    [UserCog, 'Ranks and promotions for your staff'],
-    [ScrollText, 'Every change in your server, logged'],
-    [MessageSquareReply, 'Replies that answer for you'],
-    [Music, 'Music that stays in your voice channels'],
-    [Sparkles, 'Welcome every new member'],
-    [Languages, 'In English and Arabic'],
-    [Layers, 'One dashboard for every bot'],
-];
-
-const ACCOUNT_POINTS = [
-    { icon: KeyRound, t: 'Sign in your way', d: 'Email, a passkey, GitHub or Discord.' },
-    { icon: Layers, t: 'You choose', d: 'A service starts only when you start it.' },
-    { icon: Globe2, t: 'In the browser', d: 'Nothing to install, on desktop or phone.' },
-    { icon: ShieldCheck, t: 'Secure', d: 'Two-factor, passkeys and your devices list.' },
-];
-
-// The few honeycomb cells that glow in turn, around (not under) the title.
-const LIT: Array<[number, number]> = [[3, 2], [6, 5], [9, 1], [13, 6], [17, 2], [20, 5], [24, 1], [27, 4], [31, 2], [34, 6], [2, 8], [29, 8]];
-
-function Pill({ item: [Icon, text] }: { item: Item }) {
-    return <span className="hm-pill"><Icon size={16} aria-hidden="true" />{text}</span>;
-}
+// Everything shows without JavaScript; reduced motion stops the scenes and the cards.
 
 export default function HomeLanding() {
     const root = useRef<HTMLDivElement>(null);
@@ -85,114 +25,23 @@ export default function HomeLanding() {
         if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         el.dataset.motion = 'on';
         // The hero's entrance plays once the eye loading screen has gone, so it's seen.
-        // The honeycomb lights up under the pointer (a mouse only; touch has nothing to follow).
-        const hero = el.querySelector<HTMLElement>('.hm-hero')!;
-        let frame = 0;
-        const move = (e: PointerEvent) => {
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-                frame = 0;
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                hero.style.setProperty('--my', `${e.clientY - r.top}px`);
-            });
-        };
-        const leave = () => { hero.style.removeProperty('--mx'); hero.style.removeProperty('--my'); };
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-            hero.addEventListener('pointermove', move, { passive: true });
-            hero.addEventListener('pointerleave', leave);
-        }
         const stop = afterBoot(() => { el.dataset.entered = 'on'; });
-        return () => { stop(); cancelAnimationFrame(frame); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); };
+        return stop;
     }, []);
 
     return (
         <div className="hm" ref={root}>
             {/* ------------------------------------------------------------------------------------------- hero */}
-            <section className="hm-hero" aria-labelledby="hm-title">
-                <Hexagons lit={LIT} />
-                <Hexagons className="hm-hex-spot" />
-                <div className="hm-hero-glow" aria-hidden="true" />
-                <div className="hm-hero-txt">
-                    <MorphTitle id="hm-title" lead="RobTic" texts={MORPHS} />
-                    <p>Hosting for your apps and bots for your server. One account for both.</p>
-                    <div className="hm-ctas">
-                        <HeroCta label="Create your Robtic account" href="/auth/register" signedInLabel="Choose a service" signedInHref="#services" />
-                        <a className="hm-ghost" href="#services">See the services</a>
-                    </div>
-                </div>
-                <nav className="hm-jump" aria-label="The services">
-                    <a href="#hm-w-hosting" className="hm-jump-h">
-                        <span className="hm-jump-ic"><Boxes size={18} aria-hidden="true" /></span>
-                        <span><b>Robtic Hosting</b><small>Bots, sites and APIs, always on</small></span>
-                        <ArrowRight size={16} aria-hidden="true" />
-                    </a>
-                    <a href="#hm-w-discord" className="hm-jump-d">
-                        <span className="hm-jump-ic"><Gavel size={18} aria-hidden="true" /></span>
-                        <span><b>Robtic Discord</b><small>Bots that run your server for you</small></span>
-                        <ArrowRight size={16} aria-hidden="true" />
-                    </a>
-                </nav>
-            </section>
+            <Hero />
 
-            {/* ----------------------------------------------------------------------------------------- worlds */}
-            <div id="services">
-                <section className="hm-world hm-w-hosting" id="hm-w-hosting" aria-labelledby="hm-hosting">
-                    <div className="wrap hm-world-in">
-                        <div className="hm-world-txt reveal">
-                            <h2 id="hm-hosting">Run your bots, sites and APIs. Always on.</h2>
-                            <ul className="hm-does">
-                                {HOSTING_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
-                            </ul>
-                            <div className="hm-links-row">
-                                <a className="hm-solid" href="/hosting">Explore Hosting <ArrowRight size={16} aria-hidden="true" /></a>
-                                <span className="hm-note">Free for your first month</span>
-                            </div>
-                        </div>
-                        <div className="reveal"><HostingScene /></div>
-                    </div>
-                </section>
-
-                <section className="hm-world hm-w-discord" id="hm-w-discord" aria-labelledby="hm-discord">
-                    <div className="wrap hm-world-in">
-                        <div className="hm-world-txt reveal">
-                            <h2 id="hm-discord">Everything your server needs, ready in minutes.</h2>
-                            <ul className="hm-does">
-                                {DISCORD_DOES.map(([Icon, t], i) => <li key={t} style={{ ['--k' as string]: i }}><span><Icon size={18} aria-hidden="true" /></span>{t}</li>)}
-                            </ul>
-                            <div className="hm-links-row">
-                                <a className="hm-solid" href="/discord">Explore Discord <ArrowRight size={16} aria-hidden="true" /></a>
-                            </div>
-                        </div>
-                        <div className="reveal"><DiscordScene /></div>
-                    </div>
-                </section>
-            </div>
+            {/* --------------------------------------------------------------------------------------- services */}
+            <Services />
 
             {/* --------------------------------------------------------------------------------------- features */}
-            <section className="hm-feat" aria-labelledby="hm-feat-title">
-                <div className="wrap reveal">
-                    <h2 id="hm-feat-title">Everything you need, nothing you don&apos;t.</h2>
-                </div>
-                <div className="hm-feat-rows">
-                    <Marquee label="What Robtic Hosting does" seconds={60}>{HOSTING_ALL.map((it) => <Pill key={it[1]} item={it} />)}</Marquee>
-                    <Marquee label="What Robtic Discord does" seconds={60} reverse>{DISCORD_ALL.map((it) => <Pill key={it[1]} item={it} />)}</Marquee>
-                </div>
-            </section>
+            <Features />
 
             {/* ---------------------------------------------------------------------------------------- account */}
-            <TypeOnce className="hm-acc" id="hm-acc-title" plain="One account." em="Every Robtic service.">
-                <Orbit />
-                <ul className="hm-points">
-                    {ACCOUNT_POINTS.map(({ icon: Icon, t, d }) => (
-                        <li key={t}>
-                            <span className="hm-pt-ic"><Icon size={18} aria-hidden="true" /></span>
-                            <b>{t}</b>
-                            <span>{d}</span>
-                        </li>
-                    ))}
-                </ul>
-            </TypeOnce>
+            <Account />
 
             {/* ------------------------------------------------------------------------------------------ close */}
             <section className="hm-close" aria-labelledby="hm-close-title">
