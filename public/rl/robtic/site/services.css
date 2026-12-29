@@ -751,7 +751,7 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 @keyframes ft-hop { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-7px); } }
 
 /* ---- One account (app/home/Account.tsx): the door between the islands. The stage keeps the painting's shape and stands
-   on the bottom of the screen, so everything placed in it (.ac-door, the light's masks) stays on the same painted spot. */
+   on the bottom of the screen, so everything placed in it (the light and its masks) stays on the same painted spot. */
 .ac { --h: max(100svh, 340px); --ratio: 1.7684; position: relative; }
 .ac-pin { position: relative; height: 100vh; height: var(--h); overflow: hidden; background: var(--bg); }
 .ac-scene { position: absolute; inset: 0; transform-origin: 50% 70%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent 99%); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 82%, transparent 99%); }
@@ -759,55 +759,32 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 .ac-paint, .ac-paint img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
 .ac-l1 { -webkit-mask-image: radial-gradient(17% 34% at 50% 72%, #000 55%, transparent); mask-image: radial-gradient(17% 34% at 50% 72%, #000 55%, transparent); }
 .ac-l2 { -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 24%, #000 76%, transparent 88%); mask-image: linear-gradient(90deg, transparent 12%, #000 24%, #000 76%, transparent 88%); }
-.ac-door { position: absolute; left: 50%; top: 70%; width: 2px; height: 2px; }
 .ac-glow { position: absolute; left: 50%; top: 68.5%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 190, 92, .5), rgba(255, 170, 70, .15) 45%, transparent); mix-blend-mode: screen; }
 .ac-words { position: relative; z-index: 1; padding: clamp(76px, 13svh, 200px) 20px 0; text-align: center; }
 .ac h2 { margin: 0; font-size: clamp(34px, min(4.8vw, 9svh), 104px); line-height: 1.05; font-weight: 800; }
 .ac h2 span { display: block; }
-.ac-slot { display: grid; justify-items: center; gap: 26px; margin-top: clamp(18px, 3.6svh, 44px); }
-.ac-ways { --coin: clamp(54px, min(4vw, 6.6svh), 90px); display: flex; justify-content: center; gap: clamp(20px, 2.6vw, 44px); margin: 0; padding: 0; list-style: none; }
-.ac-ways li { display: grid; justify-items: center; gap: 9px; min-width: 60px; }
-.ac-ways span { display: grid; place-items: center; width: var(--coin); height: var(--coin); border-radius: 50%; color: #2b1a02; background: radial-gradient(circle at 34% 26%, #fff3d2, #ffd07a 46%, #f0a63f); box-shadow: inset 0 0 0 2px rgba(255, 244, 214, .65), 0 0 34px rgba(255, 184, 84, .45); }
-.ac-ways svg { width: 42%; height: 42%; }
-.ac-ways b { font-size: clamp(15.5px, 1vw, 21px); font-weight: 600; }
 .ac-said span { white-space: nowrap; }
-.ac-said { max-width: 33em; margin: 0; color: #d5e1f6; font-size: clamp(16.5px, min(1.35vw, 2.6svh), 30px); line-height: 1.5; text-wrap: balance; }
-.ac-tag { position: absolute; z-index: 1; bottom: clamp(20px, 6svh, 70px); display: flex; align-items: center; gap: 9px; margin: 0; padding: 11px 18px 11px 14px; border-radius: 99px; background: rgba(9, 18, 40, .86); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 14px 34px -12px #000; font-size: clamp(16px, 1vw, 22px); font-weight: 700; white-space: nowrap; }
-.ac-tag svg { box-sizing: content-box; padding: 4px; border-radius: 50%; background: #34d399; color: #03130d; }
-.ac-tag-d svg { background: #a7a9ff; color: #0c0b2b; }
-.ac-tag-h { left: max(20px, 9vw); } .ac-tag-d { right: max(20px, 9vw); }
+.ac-said { max-width: 33em; margin: clamp(14px, 2.6svh, 32px) auto 0; color: #d5e1f6; font-size: clamp(16.5px, min(1.35vw, 2.6svh), 30px); line-height: 1.5; text-wrap: balance; }
 @media (max-width: 900px) and (orientation: portrait) {
     .ac { --ratio: .5655; }
     .ac-l1 { -webkit-mask-image: radial-gradient(28% 17% at 50% 75%, #000 55%, transparent); mask-image: radial-gradient(28% 17% at 50% 75%, #000 55%, transparent); }
     .ac-l2 { -webkit-mask-image: linear-gradient(180deg, transparent 63%, #000 69%); mask-image: linear-gradient(180deg, transparent 63%, #000 69%); }
-    .ac-door { top: 73.5%; } .ac-glow { top: 73%; width: 62%; }
     .ac-words { padding-top: clamp(64px, 11svh, 150px); }
     .ac h2 { font-size: clamp(30px, min(9.6vw, 6svh), 76px); }
-    .ac-ways { gap: clamp(6px, 3vw, 34px); }
-    .ac-tag { bottom: 88px; padding: 9px 13px 9px 9px; font-size: 14.5px; } /* over the back-to-top button */
-    .ac-tag-h { left: 14px; } .ac-tag-d { right: 14px; }
 }
-@media (max-width: 350px) { .ac-tag { bottom: 74px; font-size: 13px; padding: 6px 11px 6px 6px; gap: 6px; } .ac-tag-h { left: 10px; } .ac-tag-d { right: 10px; } }
 @media (max-height: 480px) and (orientation: landscape) { /* a phone on its side */
     .ac-words { padding-top: 48px; }
     .ac h2 { font-size: 30px; } .ac h2 span { display: inline; }
-    .ac-slot { margin-top: 12px; }
-    .ac-ways { --coin: 42px; } .ac-ways b { display: none; } .ac-said { font-size: 16px; }
-    .ac-tag { bottom: 16px; font-size: 14px; padding: 7px 12px 7px 7px; } .ac-tag-d { right: 84px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .js .ac { height: 360vh; height: calc(var(--h) * 3.6); }
+    .js .ac { height: 295vh; height: calc(var(--h) * 2.95); }
     .js .ac-pin { position: sticky; top: 0; }
     .js .ac + .hm-close { z-index: 1; margin-top: -50vh; margin-top: -50svh; }
-    /* The words after the door opened take the place of the ways that went in. */
-    .js .ac-slot { gap: 0; } .js .ac-slot > * { grid-area: 1 / 1; } .js .ac-said { opacity: 0; }
-    .js .ac-tag, .js .ac-lit, .js .ac-glow { opacity: 0; }
-    .ac-ways span { animation: ac-bob 3.4s calc(var(--i) * -.8s) ease-in-out infinite alternate; }
+    .js .ac-lit, .js .ac-glow { opacity: 0; }
     .ac-l1 img { animation: sv-lamp 4.2s ease-in-out infinite alternate; }
 }
 /* Without the motion the ways and the words show together, so the door stands lower. */
-@media (prefers-reduced-motion: reduce) and (min-height: 481px) and (min-aspect-ratio: 1/1) { .ac { --h: max(100svh, 780px); } .ac-stage { bottom: -11%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%); mask-image: linear-gradient(180deg, transparent, #000 34%); } .ac-slot { gap: 16px; } }
-@keyframes ac-bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) and (min-height: 481px) and (min-aspect-ratio: 1/1) { .ac { --h: max(100svh, 780px); } .ac-stage { bottom: -11%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%); mask-image: linear-gradient(180deg, transparent, #000 34%); } }
 
 /* ---- Close: one line and the actions, in the light that leads into the FAQ. */
 .hm-close { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 90vh; padding: 0 20px; text-align: center; overflow: hidden; }

@@ -427,16 +427,18 @@ html { scrollbar-width: thin; scrollbar-color: #1f6fc4 #070b14; }
 
 /* While the page loads: RobTic drawn as an outline, letter by letter; then it fills and everything fades (landing-boot.js). */
 #robtic-boot { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--bg); transition: opacity .45s .28s ease; }
-#robtic-boot svg { width: min(74vw, 620px); height: auto; overflow: visible; fill: #e8eefb; fill-opacity: 0; stroke: #e8eefb; stroke-width: 9; stroke-linejoin: round; transition: fill-opacity .3s ease, transform .75s cubic-bezier(.4, 0, .2, 1); }
+#robtic-boot svg { flex: none; width: min(88vw, 210svh); height: auto; overflow: visible; fill: #e8eefb; fill-rule: evenodd; fill-opacity: 0; stroke: #e8eefb; stroke-width: 7; stroke-linejoin: round; transition: fill-opacity .3s ease, scale .75s cubic-bezier(.4, 0, .2, 1); }
 #robtic-boot path { stroke-dasharray: 1 1.2; animation: robtic-boot-draw 1s calc(var(--i) * 110ms) cubic-bezier(.45, 0, .2, 1) both; }
 #robtic-boot.done { opacity: 0; pointer-events: none; }
-#robtic-boot.done svg { fill-opacity: 1; transform: scale(1.05); }
+#robtic-boot.done svg { fill-opacity: 1; scale: 1.04; }
+/* Upright screens: Rob over Tic, so the name stays big. */
+@media (orientation: portrait) { #robtic-boot { overflow: hidden; } #robtic-boot svg { width: min(156vw, 200svh); translate: 22.8% -55.7%; transform-origin: 27% 106%; } #robtic-boot .tic { transform: translate(-1731px, 860px); } }
 html[data-booted] #robtic-boot { display: none !important; }
 @keyframes robtic-boot-draw { from { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
 /* Safety net with no script at all: it steps aside after 6 seconds anyway. */
 #robtic-boot { animation: robtic-boot-out 0.4s ease 6s forwards; }
 @keyframes robtic-boot-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-@media (prefers-reduced-motion: reduce) { #robtic-boot path { animation: none; stroke-dasharray: none; } #robtic-boot.done svg { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #robtic-boot path { animation: none; stroke-dasharray: none; } #robtic-boot.done svg { scale: none; } }
 
 /* 404 */
 .lost { min-height: 100vh; display: flex; align-items: center; }

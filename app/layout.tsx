@@ -108,7 +108,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 {/* While the page loads: the name RobTic is drawn as an outline, letter by letter, and fills once the page is there. */}
                 <div id="robtic-boot" aria-hidden="true">
                     <svg viewBox={NAME_BOX.join(' ')}>
-                        {NAME.map((d, i) => <path key={i} d={d} pathLength={1} style={{ ['--i' as string]: i }} />)}
+                        {[NAME.slice(0, 3), NAME.slice(3)].map((part, n) => (
+                            <g key={n} className={n ? 'tic' : undefined}>
+                                {part.map((d, i) => <path key={i} d={d} pathLength={1} style={{ ['--i' as string]: n * 3 + i }} />)}
+                            </g>
+                        ))}
                     </svg>
                 </div>
                 <TopProgress />
