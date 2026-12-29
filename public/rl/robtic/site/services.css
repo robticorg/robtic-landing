@@ -519,9 +519,9 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 
 /* Buttons: one white pill (the main action), one quiet ghost. */
 /* ---------- Home hero (app/home/Hero.tsx) ----------
-   The words, then the character, stand on the bottom of the screen; the character takes the height that is left under
-   the top bar and the words, so nothing is cut on a low laptop, a tall phone or a wide monitor. */
-.hh { --h: max(100svh, 460px); --f: min(7vw, calc(var(--h) * .135), 170px); --words: var(--f); --foot: calc(var(--h) * -.05); --w: min(86vw, calc(var(--h) * .66), calc((var(--h) - 104px - var(--words) * 1.16 - var(--foot)) / 1.122)); position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; background: var(--bg); isolation: isolate; }
+   The name and the character stand on the bottom of the screen, both sized from the screen's height and width, so
+   nothing is cut on a low laptop, a tall phone or a wide monitor. */
+.hh { --h: max(100svh, 460px); --f: min(25vw, calc(var(--h) * .43)); --lap: -.27; --foot: calc(var(--h) * -.07); --w: min(86vw, calc(var(--h) * .68)); position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; background: var(--bg); isolation: isolate; }
 .hh::after { content: ""; position: absolute; z-index: 4; inset: auto 0 0; height: 20%; background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; }
 /* The sky starts under the top bar's middle, so the moon never sits behind its buttons. */
 .hh-layer { position: absolute; inset: 40px 0 0; -webkit-mask-image: linear-gradient(180deg, transparent, #000 90px); mask-image: linear-gradient(180deg, transparent, #000 90px); }
@@ -530,7 +530,10 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .hh-city { z-index: 3; pointer-events: none; }
 .hh-city img { object-position: 50% 100%; }
 .hh-stage { position: absolute; left: 0; right: 0; bottom: var(--foot); display: flex; flex-direction: column; align-items: center; }
-.hh-title { position: relative; z-index: 5; margin: 0 0 calc(var(--f) * .16); color: #fff; font-size: var(--f); font-weight: 800; line-height: 1; letter-spacing: -.035em; text-align: center; white-space: nowrap; text-shadow: 0 2px 40px rgba(7, 11, 20, .7); }
+/* The name stands in the sky, behind the character's head and the towers: only its outline, faint, fading at its foot. */
+.hh-title { position: relative; z-index: 1; width: calc(var(--f) * 2.98); margin: 0 0 calc(var(--f) * var(--lap)); -webkit-mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); mask-image: linear-gradient(180deg, #000 45%, rgba(0, 0, 0, .3)); }
+.hh-title svg { display: block; width: 100%; height: auto; fill: none; stroke: rgba(226, 239, 255, .5); }
+.hh-title path { stroke-width: 7; stroke-linejoin: round; }
 .hh-bot { position: relative; z-index: 2; width: var(--w); aspect-ratio: 1065 / 1195; }
 .hh-bot::before { content: ""; position: absolute; z-index: -1; inset: -16% -32%; background: radial-gradient(closest-side, rgba(74, 144, 255, .3), rgba(74, 144, 255, .1) 52%, transparent); }
 .hh-body { height: 100%; overflow: hidden; }
@@ -540,13 +543,13 @@ img.rx-ds-inv-ic { width: 72px; height: 72px; padding: 0; border-radius: 22px; o
 .hh-lines .o { stroke-width: 5; }
 .hh-lines .e { stroke-width: 4; }
 @media (orientation: portrait) {
-    .hh { --foot: calc(var(--h) * .19); --f: min(9.8vw, calc(var(--h) * .13)); }
+    .hh { --foot: calc(var(--h) * .19); --f: min(31vw, calc(var(--h) * .3)); --lap: -.15; --w: min(84vw, calc(var(--h) * .54)); }
     .hh-layer img { object-position: 50% 22%; }
     .hh-city img { object-position: 50% 52%; }
+    .hh-title path { stroke-width: 11; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
-    .hh { --f: min(14.6vw, 104px); --words: calc(var(--f) * 2); --foot: calc(var(--h) * .21); }
-    .hh-title span { display: block; }
+    .hh { --foot: calc(var(--h) * .21); }
 }
 
 /* The home page's loading screen: the character is drawn on the dark page, then everything else arrives. */
@@ -569,7 +572,8 @@ html[data-intro="open"] .hh-bot::before { animation: hh-in 1600ms 500ms ease bot
 html[data-intro="open"] .hh-eye { animation: hh-wake 520ms 1150ms cubic-bezier(.23, 1, .32, 1) both; }
 html[data-intro="open"] .hh-layer { animation: hh-in 1500ms 250ms ease both; }
 html[data-intro="open"] .hh-city img { animation: hh-up 1700ms 250ms cubic-bezier(.23, 1, .32, 1) both; }
-html[data-intro="open"] .hh-title { animation: hh-words 1000ms 1050ms cubic-bezier(.23, 1, .32, 1) both; }
+html[data-intro="open"] .hh-title { animation: hh-in 600ms 700ms ease both; }
+html[data-intro="open"] .hh-title path { stroke-dasharray: 1 1.2; animation: hh-draw 1700ms calc(800ms + var(--i) * 110ms) cubic-bezier(.45, 0, .2, 1) both; }
 html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 @keyframes hh-draw { from { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
 @keyframes hh-out { from { opacity: 1; } to { opacity: 0; } }
@@ -578,7 +582,6 @@ html[data-intro="open"] .bar { animation: hh-in 800ms 1200ms ease both; }
 @keyframes hh-in { from { opacity: 0; } }
 @keyframes hh-up { from { transform: translateY(9%); } }
 @keyframes hh-wake { from { transform: scaleY(0); } }
-@keyframes hh-words { from { opacity: 0; transform: translateY(26px); } }
 .hm-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 .hm-ctas .btn-primary, .hm-solid, .hm-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px;

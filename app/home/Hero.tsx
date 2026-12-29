@@ -2,14 +2,14 @@
 
 import { useEffect, useRef } from 'react';
 import { afterBoot } from '../after-boot';
-import { EYES, LINES, OUTLINE, SIZE } from './robot-lines';
+import { EYES, LINES, NAME, NAME_BOX, OUTLINE, SIZE } from './robot-lines';
 
 // Robtic's hero: the character stands behind the city, and its eyes follow the visitor.
-//   layers   the sky with the moon, the words, the character, then the city as its own cut-out picture: whatever stands
+//   layers   the sky with the moon, the name as a giant faint outline, the character, then the city as its own cut-out picture: whatever stands
 //            in front of the character simply covers it.
 //   opening  the home page's loading screen is this same character, drawn line by line (html[data-intro="draw"], set in
 //            app/layout.tsx before the first paint). When the drawing and the pictures are ready it turns to "open":
-//            the character fills with colour, the city comes up, the eyes open, the words arrive.
+//            the character fills with colour, the city comes up, the eyes open, the name is drawn behind it.
 //   eyes     drawn here, not in the picture: they follow the mouse or a finger, look around when nobody moves, blink.
 
 const ART = '/rl/robtic/site/hero';
@@ -118,7 +118,11 @@ export default function Hero() {
         <section className="hh" ref={root} aria-labelledby="hh-title">
             <Layer name="sky" size={[1920, 1086, 900, 1592]} />
             <div className="hh-stage">
-                <h1 id="hh-title" className="hh-title"><span>RobTic</span> <span>your workflow</span></h1>
+                <h1 id="hh-title" className="hh-title">
+                    <svg viewBox={NAME_BOX.join(' ')} role="img" aria-label="RobTic">
+                        {NAME.map((d, i) => <path key={i} d={d} pathLength={1} style={{ ['--i' as string]: i }} />)}
+                    </svg>
+                </h1>
                 <div className="hh-bot" aria-hidden="true">
                     <div className="hh-body"><img src={`${ART}/robot.webp`} alt="" width={SIZE.w} height={SIZE.h} fetchPriority="high" /></div>
                     <svg className="hh-eyes" viewBox={box}>
