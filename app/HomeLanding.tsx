@@ -9,13 +9,15 @@ import type { LucideIcon } from 'lucide-react';
 import { afterBoot } from './after-boot';
 import HeroCta from './HeroCta';
 import TypeOnce from './TypeOnce';
+import Brand from './home/Brand';
 import Hero from './home/Hero';
 import Marquee from './home/Marquee';
 import Orbit from './home/Orbit';
 import { DiscordScene, HostingScene } from './home/Scenes';
 
 // Robtic's home: about Robtic, then its two services, each in a world of its own, told in what you can do with them.
-//   hero      the character in the dark between two rows of towers, one line of words (home/Hero.tsx);
+//   hero      the character behind a night city, drawn as the page loads (home/Hero.tsx);
+//   brand     one line from his fingertip draws an app, a server and a team (home/Brand.tsx);
 //   worlds    Hosting (emerald) and Discord (blurple), each one screen: a promise, three outcomes, a small live scene;
 //   features  everything both can do, in two slow rows moving opposite ways;
 //   account   "One account. Every Robtic service." typed by the scroll, under a half orbit of Robtic characters;
@@ -89,6 +91,9 @@ export default function HomeLanding() {
         <div className="hm" ref={root}>
             {/* ------------------------------------------------------------------------------------------- hero */}
             <Hero />
+
+            {/* ------------------------------------------------------------------------------------------ brand */}
+            <Brand />
 
             {/* ----------------------------------------------------------------------------------------- worlds */}
             <div id="services">
