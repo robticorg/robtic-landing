@@ -4,16 +4,16 @@ import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import HeroCta from '../HeroCta';
 import { afterBoot } from '../after-boot';
+import Room from '../home/Room';
 import TypeOnce from '../TypeOnce';
 import Bring from './Bring';
 import House from './House';
 import Panel from './Panel';
-import Room from './Room';
 import Runs from './Runs';
 
 // Robtic Hosting, in the home page's painted night.
 //   house   the data center, lighting up floor by floor (House.tsx);
-//   room    inside it, down to the FAQ: the server hall stays while these pass (Room.tsx):
+//   room    inside it, down to the FAQ: the server hall stays while these pass (home/Room.tsx):
 //     bring   the visitor's own code (Bring.tsx);
 //     runs    what keeps an app running, as cards with working pieces (Runs.tsx);
 //     panel   what one panel holds, as four wide cards (Panel.tsx);
@@ -37,7 +37,7 @@ export default function HostingLanding({ appHref, plans }: { appHref: string; pl
             {/* -------------------------------------------------------------------------------------------- hero */}
             <House appHref={appHref} />
 
-            <Room>
+            <Room art="hall">
                 <Bring />
 
                 <Runs />

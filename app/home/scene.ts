@@ -137,9 +137,9 @@ export function useHouse(root: RefObject<HTMLElement | null>) {
     }, [root]);
 }
 
-// The Hosting page's server hall (hosting/Room.tsx), on the screen for as long as its sections last (T screens).
+// The place around a page's sections (home/Room.tsx), on the screen for as long as its sections last (T screens).
 //   0.25 - 0.9   it dims, as the first section leaves; it lights up again around the last one, T - 2.4 to T - 1.6
-//   0    - T     slowly towards the window
+//   0    - T     slowly deeper into it
 export function useRoom(root: RefObject<HTMLElement | null>) {
     useEffect(() => {
         const el = root.current!;
@@ -151,5 +151,59 @@ export function useRoom(root: RefObject<HTMLElement | null>) {
             img.style.transform = `scale(${1 + near * (tall ? 0.25 : 0.55)})`;
             dim.style.opacity = String(smooth(part(u, 0.25, 0.9)) * (1 - 0.6 * smooth(part(u, length - 2.4, length - 1.6))));
         });
+    }, [root]);
+}
+
+// The Discord page's opening (discord/Hero.tsx), moved by the scroll. The screen stays still (.hh-pin is sticky) while u, the distance scrolled in
+// screens, runs from 0 to LENGTH:
+//   0    - 0.95  the character and the name go down behind the city
+//   0.6  - 1.2   the city moves away and fades into the night sky
+//   1.05 - 1.6   the character comes back up, close and with open hands
+//   1.45 - 1.85  the shield lands over one hand, then 2.1 - 2.5 the chat over the other
+//   2.95 - 3.3   both, held together
+//   3.3  - 3.95  he goes down with what he holds, the words after him, while the town's square comes up (.js .hh + .rm)
+// LENGTH is also in services.css (.js .hh, height).
+
+const LENGTH = 4.3;
+/** When each line of words comes in and goes out. */
+const WORDS: ReadonlyArray<readonly [number, number]> = [[1.25, 2.08], [2.12, 2.86], [2.9, 9]];
+
+export function useScene(root: RefObject<HTMLElement | null>) {
+    useEffect(() => {
+        const el = root.current!;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const get = (s: string) => el.querySelector<HTMLElement>(s)!;
+        const bot = get('.hh-bot'), title = get('.hh-title'), away = get('.hh-away'), sky = get('.hh-sky-in');
+        const scene = get('.hk'), robot = get('.hk-robot'), things = [get('.hk-shield'), get('.hk-chat')];
+        const lights = [...el.querySelectorAll<HTMLElement>('.hk-light')], words = [...el.querySelectorAll<HTMLElement>('.hk-words > *')];
+
+        const draw = (u: number) => {
+            const down = smooth(part(u, 0, 0.95)), gone = smooth(part(u, 0.6, 1.2)), up = land(part(u, 1.05, 1.6)), sink = smooth(part(u, 3.3, 3.95));
+            bot.style.transform = `translate3d(0, ${down * 105}svh, 0)`;
+            title.style.transform = `translate3d(0, ${down * 92}svh, 0)`;
+            title.style.opacity = String(1 - part(u, 0.55, 0.9));
+            away.style.transform = `translate3d(0, ${gone * 7}%, 0) scale(${1 + gone * 0.14})`;
+            away.style.opacity = String(1 - gone);
+            sky.style.opacity = String(1 - 0.45 * part(u, 1, 1.6));
+            scene.style.opacity = String(1 - part(u, 3.7, 4)); // his light goes with him
+            scene.style.visibility = u > 1.02 ? 'visible' : 'hidden';
+            robot.style.transform = `translate3d(0, ${(1 - up + sink) * 108}%, 0)`;
+            things.forEach((t, i) => {
+                const k = part(u, i ? 2.1 : 1.45, i ? 2.5 : 1.85), s = land(k);
+                t.style.transform = `translate3d(0, ${(1 - s) * 55}%, 0) scale(${0.35 + 0.65 * s})`;
+                t.style.opacity = String(part(k, 0, 0.45));
+                lights[i].style.opacity = String(s);
+            });
+            words.forEach((w, i) => {
+                const come = land(part(u, WORDS[i][0], WORDS[i][0] + 0.22)), go = part(u, WORDS[i][1] - 0.16, WORDS[i][1]);
+                w.style.opacity = String(come * (1 - go) * (1 - part(u, 3.5, 3.8)));
+                w.style.transform = `translate3d(0, calc(${(1 - come) * 26 - go * 22}px + ${sink * 70}svh), 0)`;
+            });
+            words[2].style.pointerEvents = u > 2.95 && u < 3.6 ? '' : 'none';
+            // Which thing is appearing right now: his eyes go to it (home/eyes.ts).
+            const look = u > 1.45 && u < 1.9 ? 'shield' : u > 2.1 && u < 2.55 ? 'chat' : '';
+            if ((el.dataset.look ?? '') !== look) el.dataset.look = look;
+        };
+        return follow(el, get('.hh-pin'), LENGTH, draw);
     }, [root]);
 }

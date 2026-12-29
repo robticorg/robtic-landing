@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { CODE, LANGS } from './code';
 
-// The first thing in the server hall (Room.tsx): the visitor's own bot, in its language, online. The tabs are clicked, never timed.
+// The first thing in the server hall (home/Room.tsx): the visitor's own bot, in its language, online. The tabs are clicked, never timed.
 
 export default function Bring() {
     const [lang, setLang] = useState(LANGS[0]!);
