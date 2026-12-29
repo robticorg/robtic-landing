@@ -107,7 +107,8 @@ export function useDoor(root: RefObject<HTMLElement | null>) {
 // The Hosting page's building (hosting/House.tsx).
 //   0    - 0.85  the floors light up, from the third to the top one (the lowest two are lit from the start)
 //   0.85 - 1.05  held
-//   1.05 - 1.65  closer to the building, and the scene fades into the page while the next section rises
+//   0.95 - 1.2   the words leave
+//   1.05 - 1.65  closer to the building, and the scene fades while its server hall (hosting/Bring.tsx) rises over it
 // HOUSE is also in services.css (.js .hs, height).
 const HOUSE = 1.65;
 
@@ -126,9 +127,9 @@ export function useHouse(root: RefObject<HTMLElement | null>) {
         const stop = follow(el, pin, HOUSE, (u) => {
             const out = smooth(part(u, 1.05, 1.65));
             floors.forEach((f, i) => { f.style.opacity = String(smooth(part(u, 0.08 + i * 0.26, 0.3 + i * 0.26))); });
-            words.style.opacity = String(1 - part(u, 1.05, 1.35));
+            words.style.opacity = String(1 - part(u, 0.95, 1.2));
             words.style.transform = `translate3d(0, ${out * -9}svh, 0)`;
-            words.style.pointerEvents = u > 1.2 ? 'none' : '';
+            words.style.pointerEvents = u > 1.1 ? 'none' : '';
             scene.style.transform = `scale(${1 + out * 0.5})`;
             scene.style.opacity = String(1 - smooth(part(u, 1.15, 1.65)));
         });
