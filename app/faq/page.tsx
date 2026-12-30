@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta, SHARE } from '@/lib/seo';
 import { getSiteData, landingFaq } from '@/lib/site-data';
 import { DISCORD_FAQ, ROBTIC_FAQ } from '@/lib/faqs';
-import Faq from '../Faq';
+import FaqView from './FaqView';
 
 export const metadata: Metadata = pageMeta({
     title: 'Robtic FAQ: hosting, Discord bots and your account',
@@ -13,9 +13,9 @@ export const metadata: Metadata = pageMeta({
 
 export default async function FaqPage() {
     const groups = [
-        { id: 'robtic', title: 'Robtic and your account', items: ROBTIC_FAQ },
-        { id: 'hosting', title: 'Robtic Hosting', items: landingFaq(await getSiteData()) },
-        { id: 'discord', title: 'Robtic Discord', items: DISCORD_FAQ },
+        { id: 'robtic', tab: 'Your account', title: 'Robtic and your account', items: ROBTIC_FAQ },
+        { id: 'hosting', tab: 'Hosting', title: 'Robtic Hosting', items: landingFaq(await getSiteData()) },
+        { id: 'discord', tab: 'Discord', title: 'Robtic Discord', items: DISCORD_FAQ },
     ];
 
     // JSON-LD so the questions can show as rich results in search.
@@ -32,22 +32,7 @@ export default async function FaqPage() {
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-            <section className="page-head faq-top">
-                <div className="wrap">
-                    <h1>Questions, answered</h1>
-                    <p>About Robtic and your account, and about each of our services.</p>
-                </div>
-            </section>
-
-            {groups.map((g, i) => (
-                <section className="block faq-sec faq-page" id={g.id} key={g.id}>
-                    <div className="wrap reveal">
-                        <h2 className="rx-faq-h">{g.title}</h2>
-                        <Faq items={g.items} showImage={i === 0} />
-                    </div>
-                </section>
-            ))}
+            <FaqView groups={groups} />
         </>
     );
 }

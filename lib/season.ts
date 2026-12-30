@@ -14,6 +14,7 @@ const TWINS = new Set([
     'gate-wide', 'gate-wide-lit', 'gate-tall', 'gate-tall-lit',
     'house-wide', 'house-wide-lit', 'house-tall', 'house-tall-lit', 'hall-wide', 'hall-tall',
     'city-wide', 'city-tall', 'robot', 'robot-hold', 'robot-hold-tall',
+    'plan-personal', 'plan-developers', 'plan-servers', 'plan-communities', 'plan-team', 'plan-org', 'ask',
     'robot-sit', 'robot-sitting', 'robot-peek', '404',
 ]);
 

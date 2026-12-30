@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { ORIGIN } from '@/lib/site';
-import { faqLd, pageMeta, SHARE } from '@/lib/seo';
-import { getSiteData, landingFaq, priceMap } from '@/lib/site-data';
+import { pageMeta, SHARE } from '@/lib/seo';
+import { getSiteData, priceMap } from '@/lib/site-data';
 import { PLANS, limitRows } from '@/lib/plans';
 import { SERVICES } from '@/lib/services';
 import HostingLanding from './HostingLanding';
-import Faq from '../Faq';
 
 // Robtic Hosting's own page, in the home page's painted night: its data center, then the product (code, console, panel)
 // as the pictures (HostingLanding.tsx). Starting Hosting happens in the app (/hosting/dashboard): sign-in, then Hosting's terms the first time.
@@ -26,7 +25,6 @@ export const metadata: Metadata = pageMeta({
 
 export default async function HostingPage() {
     const site = await getSiteData();
-    const faq = landingFaq(site);
     const prices = priceMap(site);
     const plans = PLANS.filter((p) => p.group === 'individual');
 
@@ -52,7 +50,7 @@ export default async function HostingPage() {
 
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, crumbs, faqLd(faq.slice(0, 6))]) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, crumbs]) }} />
 
             <HostingLanding
                 appHref={S.app}
@@ -64,18 +62,6 @@ export default async function HostingPage() {
                     free: !!p.trialDays,
                 }))}
             />
-
-            <section className="block faq-sec" id="faq">
-                <div className="wrap reveal">
-                    <div className="faq-head">
-                        <span className="pill">FAQ</span>
-                        <h2>Hosting questions</h2>
-                        <p className="sub">The things people ask most before they start hosting.</p>
-                    </div>
-                    <Faq items={faq} limit={6} moreHref="/faq" />
-                </div>
-            </section>
-
         </>
     );
 }

@@ -13,7 +13,7 @@ import Runs from './Runs';
 
 // Robtic Hosting, in the home page's painted night.
 //   house   the data center, lighting up floor by floor (House.tsx);
-//   room    inside it, down to the FAQ: the server hall stays while these pass (home/Room.tsx):
+//   room    inside it, down to the last line: the server hall stays while these pass (home/Room.tsx):
 //     bring   the visitor's own code (Bring.tsx);
 //     runs    what keeps an app running, as cards with working pieces (Runs.tsx);
 //     panel   what one panel holds, as four wide cards (Panel.tsx);

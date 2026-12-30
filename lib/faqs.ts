@@ -1,7 +1,7 @@
 import type { FaqItem } from './site-data';
 
-// The questions on the home page (about Robtic and the account) and on the Discord page. Hosting's questions are the
-// admin console's FAQ (lib/site-data.ts, BUILTIN_FAQ when unset), shown on /hosting.
+// The questions about Robtic and the account (home page and /faq) and about Robtic Discord (/faq). Hosting's questions are
+// the admin console's FAQ (lib/site-data.ts, BUILTIN_FAQ when unset), also on /faq.
 
 export const ROBTIC_FAQ: FaqItem[] = [
     {

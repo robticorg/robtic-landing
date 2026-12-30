@@ -5,11 +5,13 @@ import { ArrowRight, Check, Minus } from 'lucide-react';
 import { PANEL_URL } from '@/lib/site';
 import { openPay } from '@/lib/pay-popup';
 import { openSettings } from '@/lib/settings-popup';
+import { art } from '@/lib/season';
+import NightSky from '../../NightSky';
 import TypeOnce from '../../TypeOnce';
 import { PLANS, PLAN_FEATURE_LABELS, limitRows, featureDetail, type Plan } from '@/lib/plans';
 
-// Robtic Hosting's plans, in the hosting page's colours (services.css .rh): deep blue, thin rules,
-// one white pill. Cards first (price, limits, what's included), then every plan of the group side by side. Prices are
+// Robtic Hosting's plans under the painted night of the Hosting page: every plan is a data center standing on its card, and it
+// grows with the plan. Cards first (price, limits), then every plan of the group side by side, line by line. Prices are
 // the panel's live ones; a signed-in visitor sees their own plan marked and no free-month offer (that's for new
 // visitors).
 //
@@ -18,6 +20,11 @@ import { PLANS, PLAN_FEATURE_LABELS, limitRows, featureDetail, type Plan } from 
 // Team and Org keep their own flow.
 
 const panelRoot = PANEL_URL.replace(/\/panel$/, '');
+/** Each plan's building: its picture's size, and its width as a part of its card, so all of a group stand at one scale. */
+const BUILDINGS: Record<string, readonly [number, number, number]> = {
+    personal: [516, 484, 53], developers: [560, 614, 59], servers: [560, 668, 67], communities: [560, 687, 82],
+    team: [760, 545, 74], org: [760, 663, 85],
+};
 type Group = 'individual' | 'business';
 const GROUPS: Array<[Group, string]> = [['individual', 'Individual'], ['business', 'Business']];
 const CARD_PLANS = ['personal', 'developers', 'servers', 'communities'];
@@ -133,11 +140,11 @@ export default function PlansView({ prices = {} }: { prices?: Record<string, str
     const limits = plans[0] ? limitRows(plans[0]).map(([label]) => label) : [];
 
     return (
+        <NightSky>
         <div className="rh rhp">
             <section className="rh-hero rhp-hero" aria-labelledby="rhp-title">
-                <div className="rh-beam" aria-hidden="true" />
                 <div className="wrap">
-                    <h1 id="rhp-title">Plans <em>that grow with your bots.</em></h1>
+                    <h1 id="rhp-title">Plans that grow with your bots.</h1>
                     <p className="rh-sub">Every plan runs Discord bots, websites and APIs with a live console, a code editor, databases and backups. Start free for a month.</p>
                     <div className="rh-ptabs" role="tablist" aria-label="Plans for">
                         {GROUPS.map(([key, label]) => (
@@ -152,28 +159,25 @@ export default function PlansView({ prices = {} }: { prices?: Record<string, str
                     {plans.map((plan, i) => {
                         const mine = myPlans.get(plan.key);
                         const recommended = plan.key === 'developers';
+                        const building = BUILDINGS[plan.key];
                         return (
                             <article key={plan.key} id={`plan-${plan.key}`} className={`rhp-card${recommended ? ' pick' : ''}${mine ? ' is-mine' : ''}`} style={{ ['--i' as string]: i }}>
-                                <header>
-                                    <h2>{plan.name}</h2>
-                                    {mine ? <span className="rhp-tag is-mine">{mine === 'team' ? 'Your team’s plan' : 'Your plan'}</span> : recommended ? <span className="rhp-tag">Most picked</span> : null}
-                                </header>
-                                <p className="rhp-price"><Price plan={plan} prices={prices} signedIn={signedIn} /></p>
-                                {action(plan, recommended)}
-                                <ul className="rhp-limits">
-                                    {limitRows(plan).map(([label, value]) => <li key={label}><span>{label}</span><b>{value}</b></li>)}
-                                </ul>
-                                <ul className="rhp-feats">
-                                    {PLAN_FEATURE_LABELS.map(([key, name]) => {
-                                        const detail = featureDetail(plan, key);
-                                        return (
-                                            <li key={key} className={detail === null ? 'no' : ''}>
-                                                {detail === null ? <Minus size={15} aria-label="Not included" /> : <Check size={15} aria-label="Included" />}
-                                                <span>{name}{detail ? <small> · {detail}</small> : null}</span>
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
+                                {building ? (
+                                    <div className="rhp-house" aria-hidden="true">
+                                        <img src={art(`/rl/robtic/site/hero/plan-${plan.key}.webp`)} alt="" width={building[0]} height={building[1]} style={{ width: `${building[2]}%` }} />
+                                    </div>
+                                ) : null}
+                                <div className="rhp-in">
+                                    <header>
+                                        <h2>{plan.name}</h2>
+                                        {mine ? <span className="rhp-tag is-mine">{mine === 'team' ? 'Your team’s plan' : 'Your plan'}</span> : recommended ? <span className="rhp-tag">Most picked</span> : null}
+                                    </header>
+                                    <p className="rhp-price"><Price plan={plan} prices={prices} signedIn={signedIn} /></p>
+                                    {action(plan, recommended)}
+                                    <ul className="rhp-limits">
+                                        {limitRows(plan).map(([label, value]) => <li key={label}><span>{label}</span><b>{value}</b></li>)}
+                                    </ul>
+                                </div>
                             </article>
                         );
                     })}
@@ -184,7 +188,7 @@ export default function PlansView({ prices = {} }: { prices?: Record<string, str
             {/* Every plan of the group, line by line. */}
             <section className="rh-sec rhp-compare-sec" aria-labelledby="rhp-compare-title">
                 <div className="wrap">
-                    <h2 id="rhp-compare-title" className="rh-h2">Side by side, <em>line by line.</em></h2>
+                    <h2 id="rhp-compare-title" className="rh-h2">Side by side, line by line.</h2>
                     <div className="rhp-scroll" tabIndex={0} role="region" aria-label="Plan comparison (scrolls sideways on small screens)">
                         <table className="rhp-table">
                             <thead>
@@ -226,5 +230,6 @@ export default function PlansView({ prices = {} }: { prices?: Record<string, str
                 </div>
             </TypeOnce>
         </div>
+        </NightSky>
     );
 }

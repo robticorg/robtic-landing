@@ -6,7 +6,7 @@ import { useNight } from '../home/scene';
 import { art } from '@/lib/season';
 import Snow from '../Snow';
 
-// One night behind the whole Discord page: the sky of the opening stays on the screen from the first frame to the FAQ,
+// One night behind the whole Discord page: the sky of the opening stays on the screen from the first frame to the last line,
 // quieter behind the sections, and the city comes up again around the last line (home/scene.ts, useNight).
 
 const ART = '/rl/robtic/site/hero';
