@@ -815,16 +815,11 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 /* Without the motion the ways and the words show together, so the door stands lower. */
 @media (prefers-reduced-motion: reduce) and (min-height: 481px) and (min-aspect-ratio: 1/1) { .ac { --h: max(100svh, 780px); } .ac-stage { bottom: -11%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%); mask-image: linear-gradient(180deg, transparent, #000 34%); } }
 
-/* ---- Close: one line and the actions, in the light that leads into the FAQ. */
+/* ---- Close: one line and the actions, in the light that leads into the questions. */
 .hm-close { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 90vh; padding: 0 20px; text-align: center; overflow: hidden; }
 .hm-close-glow { position: absolute; inset: auto -10% 0; height: 85%; background: radial-gradient(60% 70% at 50% 100%, rgba(23, 147, 255, .6), rgba(23, 147, 255, .16) 48%, transparent 74%); pointer-events: none; }
 .hm-close h2 { position: relative; margin: 0; font-size: clamp(44px, 7vw, 100px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
 .hm-close .hm-ctas { position: relative; }
-.hm + .faq-sec {
-    background:
-        radial-gradient(72% 59.5vh at 50% 0%, rgba(23, 147, 255, .6), rgba(23, 147, 255, .16) 48%, transparent 74%),
-        linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, var(--bg-2) 100%);
-}
 
 /* ---- Smaller screens. */
 @media (max-width: 960px) {
@@ -921,8 +916,8 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 @keyframes rh-line { to { opacity: 1; transform: none; } }
 @keyframes rh-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
-/* The painted place (home/Room.tsx): one screen of it stays behind all its sections, from the opening to the FAQ. */
-.rm { position: relative; isolation: isolate; }
+/* The painted place (home/Room.tsx): one screen of it stays behind all its sections, from the opening to the last line. */
+.rm { position: relative; isolation: isolate; background: linear-gradient(180deg, transparent calc(100% - 40vh), var(--bg-2)); }
 .rm-bg { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .rm-art { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 84%, transparent); mask-image: linear-gradient(180deg, transparent, #000 24%, #000 84%, transparent); }
 .rm-art picture { position: absolute; inset: 0; transform-origin: 50% 85%; }
@@ -1046,7 +1041,6 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 }
 
 /* The painted sky behind a whole page (app/NightSky.tsx): the plans and the FAQ. */
-.sk { background: linear-gradient(180deg, transparent 80%, var(--bg-2)); }
 .sk-art { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
 .sk-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
 /* On a phone the moon would sit behind the bar's button: it goes out of the frame. */
@@ -1062,27 +1056,41 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 .fq h1 { font-size: clamp(38px, 4.8vw, 72px); }
 .sk .fq-head .rh-ptabs { margin-top: 28px; }
 .fq-lists { grid-area: list; margin-top: 26px; }
-.fq .faq-list { max-width: none; }
-.fq .faq-item, .fq .faq-item.is-open { border: 0; border-radius: 18px; background: linear-gradient(180deg, rgba(15, 29, 61, .9), rgba(10, 19, 38, .9)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .11), inset 0 0 0 1px rgba(255, 255, 255, .06); }
-.fq .faq-item.is-open { background: radial-gradient(120% 130% at 50% 0%, rgba(28, 78, 158, .85), transparent 78%), linear-gradient(180deg, #12264f, #0a1530); }
-.fq .faq-q { min-height: 60px; padding: 17px 22px; font-size: 17px; }
-.fq .faq-item.is-open .faq-chev { color: #fff; }
-.fq .faq-a p { padding: 0 22px 22px; color: #c3d1ea; font-size: 16px; line-height: 1.6; }
-.fq .faq-item:not(.is-open) .faq-a-in { visibility: hidden; }
+.fq-lists .faq-list { max-width: none; }
+.fq-lists .faq-item, .fq-lists .faq-item.is-open { border: 0; border-radius: 18px; background: linear-gradient(180deg, rgba(15, 29, 61, .9), rgba(10, 19, 38, .9)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .11), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.fq-lists .faq-item.is-open { background: radial-gradient(120% 130% at 50% 0%, rgba(28, 78, 158, .85), transparent 78%), linear-gradient(180deg, #12264f, #0a1530); }
+.fq-lists .faq-q { min-height: 60px; padding: 17px 22px; font-size: 17px; }
+.fq-lists .faq-item.is-open .faq-chev { color: #fff; }
+.fq-lists .faq-a p { padding: 0 22px 22px; color: #c3d1ea; font-size: 16px; line-height: 1.6; }
+.fq-lists .faq-item:not(.is-open) .faq-a-in { visibility: hidden; }
 .fq-art { grid-area: art; }
-.fq-mark { position: sticky; top: calc(var(--bar) + 13svh); width: min(100%, calc((85svh - var(--bar)) * .604 - 20px)); margin: 9svh auto 0; }
-.fq-mark > img { display: block; width: 100%; height: auto; }
-.fq-seat { position: absolute; left: 45%; top: 3%; width: 25%; }
-.fq-seat .sitter { left: 0; bottom: auto; top: 0; width: 100%; transform: translate(-50%, -70.4%); }
+.fq .ask { position: sticky; top: calc(var(--bar) + 13svh); width: min(100%, calc((85svh - var(--bar)) * .604 - 20px)); margin: 9svh auto 0; }
+/* The question-mark island (app/AskIsland.tsx) floats, with whoever sits on it. */
+.ask-float { position: relative; }
+.ask-float > img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) { .ask-float { animation: ask-float 3.6s ease-in-out infinite alternate; } }
+@keyframes ask-float { from { transform: translateY(-1.3%); } to { transform: translateY(1.7%); } }
+.ask-seat { position: absolute; left: 45%; top: 3%; width: 25%; }
+.ask-seat .sitter { left: 0; bottom: auto; top: 0; width: 100%; transform: translate(-50%, -70.4%); }
+
+/* The home page's questions (app/home/Questions.tsx): the light of the last line above goes on into the painted sky. */
+.hq { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; padding: 110px 0; background: radial-gradient(72% 59.5vh at 50% 0%, rgba(23, 147, 255, .6), rgba(23, 147, 255, .16) 48%, transparent 74%), linear-gradient(180deg, var(--bg) 55%, var(--bg-2)); }
+.hq-sky { position: absolute; z-index: -1; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 34%, #000 74%, transparent); mask-image: linear-gradient(180deg, transparent, #000 34%, #000 74%, transparent); }
+.hq-sky img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hq-in { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: clamp(32px, 7vw, 110px); }
+.hq .ask { width: min(100%, 46svh); min-width: 220px; margin: 0 auto; }
+.hq .fq-lists { grid-area: auto; margin: 0; }
+.hq .rh-h2 { margin-bottom: 28px; }
 @media (max-width: 820px) {
     .fq { grid-template: "head" auto "art" auto "list" auto / minmax(0, 1fr); padding-top: calc(var(--bar) + 28px); padding-bottom: 70px; }
     .fq-head { display: contents; }
     .fq h1 { grid-row: 1; text-align: center; }
     .fq-art { grid-row: 2; }
-    .fq-mark { position: relative; top: auto; width: 168px; margin-top: 66px; }
+    .fq .ask { position: relative; top: auto; width: 168px; margin-top: 66px; }
     .sk .fq-head .rh-ptabs { grid-row: 3; justify-self: center; margin-top: 18px; }
-    .fq-lists { grid-row: 4; margin-top: 18px; }
-    .fq .faq-q { padding: 15px 18px; font-size: 16px; } .fq .faq-a p { padding: 0 18px 20px; }
+    .fq .fq-lists { grid-row: 4; margin-top: 18px; }
+    .hq { padding: 96px 0 70px; } .hq-in { grid-template-columns: minmax(0, 1fr); gap: 30px; } .hq .ask { width: 150px; min-width: 0; } .hq .rh-h2 { text-align: center; }
+    .fq-lists .faq-q { padding: 15px 18px; font-size: 16px; } .fq-lists .faq-a p { padding: 0 18px 20px; }
 }
 
 /* Robtic Hosting plans (app/hosting/plans/PlansView.tsx): each plan's building stands on its card, then a side-by-side table. */

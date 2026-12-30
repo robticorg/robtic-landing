@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import type { FaqItem } from '@/lib/site-data';
-import { art } from '@/lib/season';
+import AskIsland from '../AskIsland';
 import Faq from '../Faq';
 import NightSky from '../NightSky';
-import Sitter from '../Sitter';
 
 // The FAQ under the painted night: the questions of one subject at a time on the left, and on the right the character
 // sitting on a question mark. A link to a subject (/faq#hosting) opens it.
@@ -41,18 +40,13 @@ export default function FaqView({ groups }: { groups: FaqGroup[] }) {
                         ))}
                     </div>
                 </div>
-                <div className="fq-art" aria-hidden="true">
-                    <div className="fq-mark">
-                        <img src={art('/rl/robtic/site/hero/ask.webp')} alt="" width={900} height={1490} />
-                        <div className="fq-seat"><Sitter /></div>
-                    </div>
-                </div>
+                <div className="fq-art"><AskIsland sitter /></div>
                 {/* Every subject is in the page, so search engines and "find" on the page can read them all. */}
                 <div className="fq-lists">
                     {groups.map((g) => (
                         <div key={g.id} hidden={g.id !== on}>
                             <h2 className="sr-only">{g.title}</h2>
-                            <Faq items={g.items} showImage={false} />
+                            <Faq items={g.items} />
                         </div>
                     ))}
                 </div>

@@ -5,7 +5,7 @@ import { faqLd, pageMeta, SHARE } from '@/lib/seo';
 import { ROBTIC_FAQ } from '@/lib/faqs';
 import { SERVICES, SERVICE_ORDER } from '@/lib/services';
 import HomeLanding from './HomeLanding';
-import Faq from './Faq';
+import Questions from './home/Questions';
 
 // The home page is about Robtic itself: who we are and what we make. Each service has its own landing page
 // (/hosting, /discord) with its own words, plans and terms; this page only introduces them.
@@ -45,16 +45,7 @@ export default function Home() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, faqLd(ROBTIC_FAQ.slice(0, 6))]) }} />
             <HomeLanding />
 
-            <section className="block faq-sec" id="faq">
-                <div className="wrap reveal">
-                    <div className="faq-head">
-                        <span className="pill">FAQ</span>
-                        <h2>Questions, answered</h2>
-                        <p className="sub">About Robtic and your account. Each service answers its own on its page.</p>
-                    </div>
-                    <Faq items={ROBTIC_FAQ} limit={6} moreHref="/faq" />
-                </div>
-            </section>
+            <Questions items={ROBTIC_FAQ} />
         </>
     );
 }

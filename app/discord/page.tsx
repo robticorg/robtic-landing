@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { ORIGIN } from '@/lib/site';
-import { faqLd, pageMeta, SHARE } from '@/lib/seo';
-import { DISCORD_FAQ } from '@/lib/faqs';
+import { pageMeta, SHARE } from '@/lib/seo';
 import { DISCORD_BOTS, DISCORD_STEPS, SERVICES } from '@/lib/services';
-import Faq from '../Faq';
 import DiscordLanding from './DiscordLanding';
 
 // Robtic Discord's own page (DiscordLanding.tsx). The dashboard itself is /discord/public (robtic-discord):
@@ -56,20 +54,9 @@ export default function DiscordPage() {
 
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, crumbs, howTo, faqLd(DISCORD_FAQ.slice(0, 5))]) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, crumbs, howTo]) }} />
             {/* Signed out, the dashboard sends this straight to Discord's sign-in (no Robtic page in between). */}
             <DiscordLanding addHref={`${S.app}?signin=discord`} />
-
-            <section className="block faq-sec" id="faq">
-                <div className="wrap reveal">
-                    <div className="faq-head">
-                        <span className="pill">FAQ</span>
-                        <h2>Discord questions</h2>
-                        <p className="sub">About adding and setting up the bots.</p>
-                    </div>
-                    <Faq items={DISCORD_FAQ} limit={5} moreHref="/faq" />
-                </div>
-            </section>
         </>
     );
 }

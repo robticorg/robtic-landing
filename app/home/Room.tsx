@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { useRoom } from './scene';
 import { art } from '@/lib/season';
 
-// The data center's hall around everything between the Hosting page's opening and its FAQ: the visitor walks in once,
+// The data center's hall around everything between the Hosting page's opening and the footer: the visitor walks in once,
 // the hall stays on the screen while the sections pass through it, and the scroll goes slowly deeper (home/scene.ts,
 // useRoom). It dims behind the sections, so they read well, and lights up again for the last line.
 
