@@ -1,10 +1,8 @@
-> **Draft.** These terms are a first version for review and may change.
-
 These terms cover adding and using **Scam Guard**, Robtic's bot that stops scam raids, and its dashboard at robtic.org/discord/public. They add to the [Robtic Discord Terms](/terms/discord) and the [Robtic Terms](/terms/robtic), which cover your Robtic account. What the bot keeps, and why, is in [Scam Guard Privacy](/privacy/scam-guard).
 
 ## 1. Who can add and configure it
 
-- Only a server **Administrator** can add the bot or open its dashboard for a server.
+- To add the bot to a server, Discord asks for its **Manage Server** permission. Only the server's owner and **Administrators** can open its dashboard.
 - To use the dashboard you need a Robtic account with your Discord account linked; see [Account Privacy](/privacy/account).
 
 ## 2. What the bot does
@@ -27,7 +25,7 @@ We work to keep the bot online, but can't promise it will always be available or
 
 ## 6. Removing the bot
 
-You can remove the bot at any time. Your server's settings and its list of stopped raids are kept for 30 days in case you add it back, then deleted.
+You can remove the bot at any time. Each stopped raid is deleted 30 days after it happened. Your server's settings are not deleted automatically: the server's owner can ask us to delete them at [contact@robtic.org](mailto:contact@robtic.org).
 
 ## 7. Changes
 

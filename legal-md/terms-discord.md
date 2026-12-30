@@ -4,16 +4,16 @@ These terms cover **Robtic Discord**: Robtic's Discord bots (Robtic System, Robt
 
 - Robtic Discord is turned on once per Robtic account, by accepting these terms.
 - To manage a server you also link your Discord account. We only read which servers you are in and which you manage.
-- Only a server **Administrator** can add a bot or open the dashboard for that server.
+- To add a bot to a server, Discord asks for its **Manage Server** permission. Only the server's owner and **Administrators** can open the dashboard for that server.
 
 ## 2. What you get
 
-Ready-made bots you add to your servers and configure from the dashboard: levels and points, staff management, tickets, voice, protection, logs and more. Some bots or features work only in servers on an allowlist while they are not open to everyone. Features can be switched on or off per server and may change as the bots grow.
+Ready-made bots you add to your servers and configure from the dashboard: levels and points, staff management, tickets, voice, protection, logs and more. Some features may be limited to some servers while we test them. Features can be switched on or off per server and may change as the bots grow.
 
 ## 3. Your responsibilities
 
 - You decide how the bots are configured in your server and are responsible for using them within [Discord's Terms of Service](https://discord.com/terms) and Community Guidelines.
-- Tell your members what the bots record in your server (for example activity for levels, or ticket transcripts).
+- Tell your members what the bots record in your server (for example activity for levels, deleted messages in the logs, or ticket transcripts).
 - Don't use the bots to harass members, punish people unfairly, or break the [acceptable use rules](/terms/robtic#3-acceptable-use).
 
 ## 4. Plugins
