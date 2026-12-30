@@ -186,8 +186,6 @@
     .rx-msg { animation: none; opacity: 1; transform: none; }
 }
 
-/* /faq: one heading per group */
-.rx-faq-h { margin: 0 0 22px; font-size: clamp(24px, 3vw, 32px); }
 .rx-d-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(180deg, transparent, var(--bg)); pointer-events: none; }
 .rx-dc-head { position: relative; z-index: 1; background: #313338; }
 .rx-canvas .rx-term { bottom: -56px; }
@@ -916,13 +914,6 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
     .rh[data-entered] .hs-words > .hs-go { animation-delay: 420ms; }
 }
 
-/* The plain top of the plans page. */
-.rh-hero { position: relative; padding: calc(var(--bar) + 110px) 0 40px; overflow: clip; }
-.rh-beam {
-    position: absolute; inset: -30% -20% auto auto; width: 90vw; height: 120vh; pointer-events: none;
-    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .07) 48%, rgba(23, 147, 255, .08) 52%, transparent 62%);
-    filter: blur(30px);
-}
 .rh h1 { margin: 0; font-size: clamp(38px, 5vw, 80px); line-height: 1.04; text-wrap: balance; }
 .rh h1 em { display: block; }
 @keyframes rh-blink { 50% { opacity: 0; } }
@@ -1044,7 +1035,6 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 @media (prefers-reduced-motion: reduce) {
 }
 @media (max-width: 900px) {
-    .rh-hero { padding-top: calc(var(--bar) + 56px); }
     .rh-sec { padding-top: 110px; }
     .rh-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1055,25 +1045,70 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
     .rh-close { padding: 140px 20px 100px; }
 }
 
-/* Robtic Hosting plans (app/hosting/plans/PlansView.tsx), in the hosting page's colours: the title under a
-   diagonal light, the same tabs, cards like the landing's plan cards with everything in them, then a side-by-side table. */
-.rhp-hero { padding-bottom: 34px; }
-.rhp h1 { margin: 0; max-width: 900px; font-size: clamp(48px, 7vw, 96px); line-height: .98; text-wrap: balance; }
-.rhp h1 em { display: block; }
-.rhp .rh-ptabs { margin-top: 34px; }
-.rhp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.rhp-cards.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+/* The painted sky behind a whole page (app/NightSky.tsx): the plans and the FAQ. */
+.sk { background: linear-gradient(180deg, transparent 80%, var(--bg-2)); }
+.sk-art { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+.sk-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
+/* On a phone the moon would sit behind the bar's button: it goes out of the frame. */
+@media (max-width: 820px) and (orientation: portrait) { .sk-art picture { display: block; height: 100%; transform: scale(1.4); transform-origin: 0 0; } }
+.sk .rh-ptabs { gap: 4px; width: max-content; max-width: 100%; margin-top: 0; padding: 5px; border-radius: 999px; background: rgba(6, 14, 34, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.sk .rh-ptabs button { min-height: 40px; padding: 0 20px; border-radius: 999px; color: #c9d8f3; font-size: 15px; }
+.sk .rh-ptabs button.on { background: #fff; color: #070b14; }
+
+@media (max-width: 360px) { .sk .rh-ptabs button { padding: 0 13px; font-size: 14px; } }
+/* The FAQ (app/faq/FaqView.tsx): the questions, and the character on the question mark, which stays while they scroll. */
+.fq { display: grid; grid-template: "head art" auto "list art" 1fr / minmax(0, 1fr) minmax(0, 400px); column-gap: clamp(32px, 6vw, 96px); min-height: 100vh; min-height: 100svh; padding-top: calc(var(--bar) + clamp(36px, 8svh, 84px)); padding-bottom: 110px; }
+.fq-head { grid-area: head; }
+.fq h1 { font-size: clamp(38px, 4.8vw, 72px); }
+.sk .fq-head .rh-ptabs { margin-top: 28px; }
+.fq-lists { grid-area: list; margin-top: 26px; }
+.fq .faq-list { max-width: none; }
+.fq .faq-item, .fq .faq-item.is-open { border: 0; border-radius: 18px; background: linear-gradient(180deg, rgba(15, 29, 61, .9), rgba(10, 19, 38, .9)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .11), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.fq .faq-item.is-open { background: radial-gradient(120% 130% at 50% 0%, rgba(28, 78, 158, .85), transparent 78%), linear-gradient(180deg, #12264f, #0a1530); }
+.fq .faq-q { min-height: 60px; padding: 17px 22px; font-size: 17px; }
+.fq .faq-item.is-open .faq-chev { color: #fff; }
+.fq .faq-a p { padding: 0 22px 22px; color: #c3d1ea; font-size: 16px; line-height: 1.6; }
+.fq .faq-item:not(.is-open) .faq-a-in { visibility: hidden; }
+.fq-art { grid-area: art; }
+.fq-mark { position: sticky; top: calc(var(--bar) + 13svh); width: min(100%, calc((85svh - var(--bar)) * .604 - 20px)); margin: 9svh auto 0; }
+.fq-mark > img { display: block; width: 100%; height: auto; }
+.fq-seat { position: absolute; left: 45%; top: 3%; width: 25%; }
+.fq-seat .sitter { left: 0; bottom: auto; top: 0; width: 100%; transform: translate(-50%, -70.4%); }
+@media (max-width: 820px) {
+    .fq { grid-template: "head" auto "art" auto "list" auto / minmax(0, 1fr); padding-top: calc(var(--bar) + 28px); padding-bottom: 70px; }
+    .fq-head { display: contents; }
+    .fq h1 { grid-row: 1; text-align: center; }
+    .fq-art { grid-row: 2; }
+    .fq-mark { position: relative; top: auto; width: 168px; margin-top: 66px; }
+    .sk .fq-head .rh-ptabs { grid-row: 3; justify-self: center; margin-top: 18px; }
+    .fq-lists { grid-row: 4; margin-top: 18px; }
+    .fq .faq-q { padding: 15px 18px; font-size: 16px; } .fq .faq-a p { padding: 0 18px 20px; }
+}
+
+/* Robtic Hosting plans (app/hosting/plans/PlansView.tsx): each plan's building stands on its card, then a side-by-side table. */
+.rhp-hero { padding: calc(var(--bar) + clamp(30px, 5.5svh, 64px)) 0 0; text-align: center; }
+.rhp-hero .wrap { display: grid; justify-items: center; }
+.rhp h1 { margin: 0; font-size: clamp(38px, 4.8vw, 72px); line-height: 1.04; text-wrap: balance; }
+.rhp-hero .rh-sub { max-width: 620px; margin-top: 16px; color: #d5e1f6; text-wrap: balance; }
+.sk .rhp-hero .rh-ptabs { margin-top: 24px; }
+.rhp-cards { display: grid; grid-template: auto 1fr / repeat(4, minmax(0, 1fr)); column-gap: 18px; margin-top: clamp(10px, 2svh, 24px); }
+.rhp-cards.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 820px; margin-inline: auto; }
 .rhp-card {
-    display: flex; flex-direction: column; gap: 6px; padding: 24px 22px 26px; border: 1px solid var(--rh-line); border-radius: 18px;
-    background: linear-gradient(180deg, #0f1d3d, #0a1326); scroll-margin-top: calc(var(--bar) + 24px);
-    transition: border-color 200ms ease, transform 200ms var(--ease-out);
-    animation: rhp-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms);
+    position: relative; isolation: isolate; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; scroll-margin-top: calc(var(--bar) + 12px);
+    transition: transform 240ms var(--ease-out); animation: rhp-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms);
+}
+/* The building stands on the card's edge; the rock under it goes down behind the card. */
+.rhp-house { z-index: -1; align-self: end; margin-bottom: -20%; }
+.rhp-house img { display: block; height: auto; max-width: none; margin: 0 auto; }
+.rhp-in {
+    display: flex; flex-direction: column; gap: 6px; padding: 24px 24px 26px; border-radius: 22px;
+    background: radial-gradient(120% 90% at 50% 0%, #14376f, transparent 75%), linear-gradient(180deg, #0f1d3d, #0a1326);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 -18px 40px -22px rgba(4, 9, 24, .9); transition: box-shadow 240ms ease;
 }
 @keyframes rhp-in { from { opacity: 0; transform: translateY(10px); } }
-@media (hover: hover) and (pointer: fine) { .rhp-card:hover { border-color: rgba(255, 255, 255, .2); transform: translateY(-2px); } }
-.rhp-card.pick { border-color: rgba(255, 255, 255, .24); background: linear-gradient(180deg, #162851, #0d1a35); }
-.rhp-card.is-mine { border-color: rgba(255, 255, 255, .5); }
-.rhp-card:target { border-color: #f3f6ff; }
+@media (hover: hover) and (pointer: fine) { .rhp-card:hover { transform: translateY(-4px); } .rhp-card:hover .rhp-in { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .14), 0 -18px 40px -22px rgba(4, 9, 24, .9); } }
+.rhp-card.pick .rhp-in { background: radial-gradient(130% 100% at 50% 0%, #1769bd, transparent 78%), linear-gradient(180deg, #12306a, #0b1732); }
+.rhp-card.is-mine .rhp-in, .rhp-card:target .rhp-in { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
 .rhp-card header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .rhp-card h2 { margin: 0; font-size: 17px; font-weight: 700; }
 .rhp-tag { flex: none; white-space: nowrap; padding: 3px 10px; border-radius: 999px; background: rgba(170, 200, 255, .14); color: #d2ddf2; font-size: 12px; font-weight: 600; }
@@ -1081,37 +1116,33 @@ a.ft-card:focus-visible { outline: 2px solid rgb(var(--acc)); outline-offset: 3p
 .rhp-price { margin: 4px 0 14px; font-weight: 800; letter-spacing: -.02em; font-size: 32px; line-height: 1.05; }
 .rhp-price small { font-family: var(--font, inherit); color: var(--rh-mute); font-size: 14px; }
 .rhp-btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 999px; color: #f3f6ff; font-weight: 700; font-size: 14.5px; text-decoration: none;
-    transition: background-color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out);
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 0;
+    border-radius: 999px; background: rgba(255, 255, 255, .09); color: #fff; font-weight: 700; font-size: 15.5px; text-decoration: none;
+    transition: background-color 200ms ease, transform 160ms var(--ease-out);
 }
-.rhp-btn:hover { border-color: rgba(255, 255, 255, .36); text-decoration: none; }
+.rhp-btn:hover { background: rgba(255, 255, 255, .16); text-decoration: none; }
 .rhp-btn:active { transform: scale(.97); }
-.rhp-btn.main { border-color: transparent; background: #fff; color: #070b14; }
+.rhp-btn.main { background: #fff; color: #070b14; }
 .rhp-btn.main:hover { background: #fff; }
 .rhp-btn.current { opacity: .55; cursor: default; }
 /* Plans bought here are <button>s: same look as the links. */
-button.rhp-btn { background: transparent; font-family: inherit; cursor: pointer; }
+button.rhp-btn { font-family: inherit; cursor: pointer; }
 button.rhp-btn[disabled] { opacity: .6; cursor: default; transform: none; }
 .rhp-pay-err { margin: 14px 0 0; text-align: center; color: #f87171; font-size: 14px; }
-.rhp-limits, .rhp-feats { display: grid; gap: 9px; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rh-line); list-style: none; font-size: 14px; }
-.rhp-limits li { display: flex; justify-content: space-between; gap: 10px; color: var(--rh-mute); }
-.rhp-limits b { color: #e4ebfa; font-weight: 600; text-align: end; }
-.rhp-feats li { display: flex; align-items: flex-start; gap: 9px; color: #d2ddf2; }
-.rhp-feats li svg { flex: none; margin-top: 2px; color: #f3f6ff; }
-.rhp-feats li small { color: var(--rh-mute); font-size: 13px; }
-.rhp-feats li.no { color: #6f83ad; }
-.rhp-feats li.no svg { color: #3a5082; }
+.rhp-limits { display: grid; gap: 11px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 15.5px; }
+.rhp-limits li { display: flex; justify-content: space-between; gap: 10px; color: #b7c6e0; }
+.rhp-limits b { color: #fff; font-weight: 600; text-align: end; }
 
 /* Side by side. */
 .rhp-compare-sec { padding-top: 130px; }
-.rhp-scroll { margin-top: 40px; overflow-x: auto; border: 1px solid var(--rh-line); border-radius: 16px; background: #0a1429; }
+.rhp-compare-sec .rh-h2 { max-width: none; text-align: center; text-shadow: 0 2px 26px rgba(4, 9, 24, .85); }
+.rhp-scroll { margin-top: 40px; overflow-x: auto; border-radius: 22px; background: #0c1831; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px rgba(255, 255, 255, .06); }
 .rhp-scroll:focus-visible { outline: 2px solid #f3f6ff; outline-offset: 2px; }
 .rhp-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
 /* The feature names get a wider column; every plan gets the same width, so the columns line up. */
 .rhp-table thead th:first-child { width: 28%; }
 .rhp-table th, .rhp-table td { padding: 13px 18px; border-bottom: 1px solid var(--rh-line); text-align: start; vertical-align: top; }
-.rhp-table thead th { position: sticky; top: 0; padding-top: 20px; padding-bottom: 16px; background: #0a1429; color: #f3f6ff; font-size: 15px; }
+.rhp-table thead th { position: sticky; top: 0; padding-top: 20px; padding-bottom: 16px; background: #0c1831; color: #f3f6ff; font-size: 15px; }
 .rhp-table thead th small { display: block; margin-top: 4px; font-size: 18px; font-weight: 800; }
 .rhp-table thead th small small { display: inline; margin: 0; font-family: inherit; font-size: 13px; color: var(--rh-mute); }
 .rhp-table tbody th { color: var(--rh-mute); font-weight: 500; }
@@ -1121,12 +1152,13 @@ button.rhp-btn[disabled] { opacity: .6; cursor: default; transform: none; }
 .rhp-group th { padding-top: 22px; color: #f3f6ff !important; font-size: 12px; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; }
 .rhp-table tr:last-child th, .rhp-table tr:last-child td { border-bottom: 0; }
 /* The feature names stay put while the plans scroll sideways. */
-.rhp-table tbody tr:not(.rhp-group) th, .rhp-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: #0a1429; }
+.rhp-table tbody tr:not(.rhp-group) th, .rhp-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: #0c1831; }
 .rhp-table thead th:first-child { z-index: 2; }
 
-@media (max-width: 1000px) { .rhp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .rhp-cards { grid-template: none / repeat(2, minmax(0, 1fr)); row-gap: 0; } .rhp-card { margin-top: 28px; } }
 @media (max-width: 600px) {
-    .rhp-cards, .rhp-cards.n2 { grid-template-columns: 1fr; }
+    .rhp-cards, .rhp-cards.n2 { grid-template-columns: minmax(0, 1fr); }
+    .rhp-house { width: 78%; margin: 0 auto -15.5%; }
     .rhp-compare-sec { padding-top: 96px; }
     .rhp-table th, .rhp-table td { padding: 11px 14px; }
 }

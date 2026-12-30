@@ -861,8 +861,6 @@ body:has(.st-app) .foot-wave, body:has(.st-state) .foot-wave, body:has(.st-app) 
 }
 @media (prefers-reduced-motion: reduce) { .faq-q-img { animation: none; } }
 
-/* /faq page: a flat header (no glow), so it reads as one surface with the list below. */
-.page-head.faq-top { background: var(--bg); }
 
 /* ---- FAQ polish -------------------------------------------------------- */
 /* A soft round glow that sits BEHIND the question mark and follows it — light, but never a rectangular panel. */
