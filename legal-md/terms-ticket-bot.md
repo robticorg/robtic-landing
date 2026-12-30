@@ -1,11 +1,8 @@
-> **Draft.** These terms are a first version for review and may change before Robtic Ticket opens to everyone.
-
 These terms cover adding and using **Robtic Ticket**, Robtic's support-ticket bot (ticket panels, forms, staff controls and transcripts), and its dashboard at robtic.org/discord/public. They add to the [Robtic Discord Terms](/terms/discord) and the [Robtic Terms](/terms/robtic), which cover your Robtic account. What the bot keeps, and why, is in [Robtic Ticket Privacy](/privacy/ticket-bot).
 
 ## 1. Who can add and configure it
 
-- Only a server **Administrator** can add the bot or open its dashboard for a server.
-- While Robtic Ticket is not open to everyone, it only works in servers on its allowlist.
+- To add the bot to a server, Discord asks for its **Manage Server** permission. Only the server's owner and **Administrators** can open its dashboard.
 - To use the dashboard you need a Robtic account with your Discord account linked; see [Account Privacy](/privacy/account).
 
 ## 2. What the bot does
@@ -20,7 +17,7 @@ Your server's staff decide how each ticket is handled, who is blocked from openi
 
 - Use the bot within [Discord's Terms of Service](https://discord.com/terms) and Community Guidelines.
 - Don't ask members for passwords, payment details or other sensitive data in ticket forms.
-- Tell your members that ticket conversations are saved as transcripts your staff can read.
+- Tell your members that ticket conversations are recorded, including edited and deleted messages, and saved as transcripts your server's administrators can read and share.
 - Don't use the bot (including its direct-message "come to your ticket" notice) to spam or harass anyone, or to break the [acceptable use rules](/terms/robtic#3-acceptable-use).
 
 ## 5. Availability
@@ -29,7 +26,7 @@ We work to keep the bot online, but can't promise it will always be available or
 
 ## 6. Removing the bot
 
-You can remove the bot at any time. Your server's settings, tickets and transcripts are kept for 30 days in case you add it back, then deleted (see [How long we keep it](/privacy/ticket-bot#how-long-we-keep-it)).
+You can remove the bot at any time. What it saved in your server, including transcripts, is not deleted automatically: the server's owner can ask us to delete it at [contact@robtic.org](mailto:contact@robtic.org) (see [How long we keep it](/privacy/ticket-bot#how-long-we-keep-it)).
 
 ## 7. Changes
 

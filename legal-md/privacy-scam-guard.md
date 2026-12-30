@@ -1,5 +1,3 @@
-> **Draft.** This page is a first version for review and may change.
-
 This page explains what **Scam Guard** keeps about the servers it is in and their members, why, and what you can do about it. Using the bot follows the [Scam Guard Terms](/terms/scam-guard); your Robtic account itself is covered in [Account Privacy](/privacy/account).
 
 ## What we collect
@@ -25,12 +23,13 @@ The bot does not keep the text of messages or the images themselves.
 
 - Recent posts: under 10 minutes, in memory.
 - Stopped raids: 30 days, then deleted.
-- When the bot is removed, the server's settings are kept for 30 days in case it is added back, then deleted.
+- Server settings: when the bot is removed, they are not deleted automatically. The server's owner can ask us to delete them at [contact@robtic.org](mailto:contact@robtic.org).
 
 ## Your choices
 
 - Administrators can turn the bot off, ignore channels and trust roles, which stops collecting for them.
-- Members can ask the server's administrators, or us, for a copy of what is kept about them, or to remove it from a server.
+- To get a copy of the data this bot keeps about you, contact the Robtic team at [contact@robtic.org](mailto:contact@robtic.org). This is the only way to request a copy.
+- Members can ask the server's administrators, or us, to remove what is kept about them from a server.
 
 ## Changes
 
