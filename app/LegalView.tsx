@@ -6,6 +6,7 @@ import { ORIGIN } from '@/lib/site';
 import {
     LEGAL_GROUP_TITLE, getLegalPage, getSiteData, legalGroupOf, legalHref, legalPages, type LegalGroup,
 } from '@/lib/site-data';
+import NightSky from './NightSky';
 
 // Shared rendering for every legal page. Terms live at /terms/<name> and privacy pages at /privacy/<name>; each
 // group's route (app/terms/[slug], app/privacy/[slug]) hands its address here. The Markdown is written in the admin
@@ -78,12 +79,10 @@ export default async function LegalView({ group, slug }: { group: LegalGroup; sl
     const { html, toc } = renderLegal(page.markdown);
 
     return (
-        <>
-            <div className="page-head">
-                <div className="wrap">
-                    <h1>{page.title}</h1>
-                    <p>Last updated {page.updated}</p>
-                </div>
+        <NightSky>
+            <div className="legal-head wrap">
+                <h1>{page.title}</h1>
+                <p>Last updated {page.updated}</p>
             </div>
 
             <div className="legal-wrap">
@@ -112,6 +111,6 @@ export default async function LegalView({ group, slug }: { group: LegalGroup; sl
                     </aside>
                 ) : null}
             </div>
-        </>
+        </NightSky>
     );
 }
