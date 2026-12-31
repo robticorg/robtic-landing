@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation';
 import { marked } from 'marked';
 import { ORIGIN } from '@/lib/site';
 import {
-    LEGAL_GROUPS, LEGAL_GROUP_TITLE, getLegalPage, getSiteData, legalGroupOf, legalHref, legalPages, type LegalGroup,
+    LEGAL_GROUP_TITLE, getLegalPage, getSiteData, legalGroupOf, legalHref, legalPages, type LegalGroup,
 } from '@/lib/site-data';
+import NightSky from './NightSky';
 
 // Shared rendering for every legal page. Terms live at /terms/<name> and privacy pages at /privacy/<name>; each
 // group's route (app/terms/[slug], app/privacy/[slug]) hands its address here. The Markdown is written in the admin
@@ -70,8 +71,6 @@ export default async function LegalView({ group, slug }: { group: LegalGroup; sl
 
     // Every legal page, in the admin console's order, at its /terms/* or /privacy/* address.
     const pages = legalPages(await getSiteData());
-    const inGroup = pages.filter((p) => legalGroupOf(p.path) === group);
-    const groups = LEGAL_GROUPS.map((g) => ({ g, first: pages.find((p) => legalGroupOf(p.path) === g) })).filter((x) => x.first);
     // The pages to read alongside this one, as picked in the admin console.
     const me = pages.find((p) => p.path === here) ?? { ...page, path: legalHref(page), related: [] };
     const related = (me.related ?? [])
@@ -80,32 +79,10 @@ export default async function LegalView({ group, slug }: { group: LegalGroup; sl
     const { html, toc } = renderLegal(page.markdown);
 
     return (
-        <>
-            <div className="page-head">
-                <div className="wrap">
-                    <h1>{page.title}</h1>
-                    <p>Last updated {page.updated}</p>
-                    <div className="legal-nav">
-                        {groups.length > 1 ? (
-                            <nav className="legal-groups" aria-label="Terms or privacy">
-                                {groups.map(({ g, first }) => (
-                                    <a key={g} href={`/${first!.path}`} className={g === group ? 'on' : ''} aria-current={g === group ? 'true' : undefined}>
-                                        {LEGAL_GROUP_TITLE[g]}
-                                    </a>
-                                ))}
-                            </nav>
-                        ) : null}
-                        {inGroup.length > 1 ? (
-                            <nav className="legal-tabs" aria-label={`${LEGAL_GROUP_TITLE[group]} pages`}>
-                                {inGroup.map((p) => (
-                                    <a key={p.key} href={`/${p.path}`} className={p.path === here ? 'on' : ''} aria-current={p.path === here ? 'page' : undefined}>
-                                        {p.title}
-                                    </a>
-                                ))}
-                            </nav>
-                        ) : null}
-                    </div>
-                </div>
+        <NightSky>
+            <div className="legal-head wrap">
+                <h1>{page.title}</h1>
+                <p>Last updated {page.updated}</p>
             </div>
 
             <div className="legal-wrap">
@@ -134,6 +111,6 @@ export default async function LegalView({ group, slug }: { group: LegalGroup; sl
                     </aside>
                 ) : null}
             </div>
-        </>
+        </NightSky>
     );
 }
