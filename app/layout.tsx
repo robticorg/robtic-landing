@@ -180,7 +180,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                             </div>
                             <div className="foot-col">
                                 <h4>Terms &amp; Service</h4>
-                                {/* Only the four main pages; each links to the rest (the bots' own terms, teams, hosting privacy). */}
+                                {/* Only the four main pages. The bots' own pages open from their direct links (the legal pages have no menu). */}
                                 <a href="/terms/robtic">Robtic Terms</a>
                                 <a href="/privacy/account">Robtic Privacy</a>
                                 <a href="/terms/discord">Robtic Discord Terms</a>
